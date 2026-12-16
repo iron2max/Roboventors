@@ -1,8 +1,8 @@
-const TEACHER_EMAIL = 'info@roboventors.in';
+const TEACHER_EMAIL = 'roboventors@roboventors.in';
 
 function copyTeacherEmail() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => {});
+    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => { });
   }
   const statusEl = document.getElementById('mailStatusMsg');
   if (statusEl) {
@@ -64,8 +64,8 @@ async function sendTeacherEmailDirect(event) {
     const data = await res.json();
 
     if (res.ok && data.ok) {
-      if (statusEl) statusEl.textContent = 'Mail sent to teacher.';
-      if (typeof showToast === 'function') showToast('Mail sent to teacher.');
+      if (statusEl) statusEl.textContent = 'Mail sent to Roboventor.';
+      if (typeof showToast === 'function') showToast('Mail sent to Roboventor.');
       form.reset();
     } else {
       if (statusEl) {

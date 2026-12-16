@@ -5,8 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Roboventors | Robotics, Coding &amp; Innovation</title>
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 144'%3E%3Crect x='57' y='4' width='6' height='16' rx='3' fill='%23F58220'/%3E%3Ccircle cx='60' cy='30' r='7' fill='%2303254C'/%3E%3Cpath d='M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z' fill='%2303254C'/%3E%3Cpath d='M60 49C40.7 49 25 64.1 25 82.5C25 94.6 31.8 105.2 42 111V115H78V111C88.2 105.2 95 94.6 95 82.5C95 64.1 79.3 49 60 49Z' fill='%23FFB84D'/%3E%3Crect x='32' y='66' width='56' height='24' rx='12' fill='%2303254C'/%3E%3Ccircle cx='46' cy='78' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='74' cy='78' r='6' fill='%23FFFFFF'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,18 +27,25 @@
                 <span id="liveDate">Loading date...</span>
             </div>
             <div class="ticker-right" id="nextClassStatus">
-                Checking next weekend session...
+                Offline &amp; Online Robotics Sessions Open
             </div>
         </div>
     </div>
 
-    <!-- NAVBAR -->
+    <!-- NAVBAR (CONSOLIDATED TO 7 LINKS) -->
     <header class="navbar">
         <div class="container nav-container">
             <a href="#home" class="brand">
                 <svg class="brand-logo" viewBox="0 0 120 144" fill="none" xmlns="http://www.w3.org/2000/svg"
                     aria-label="Roboventors Logo">
+                    <defs>
+                        <linearGradient id="rvGoldGrad" x1="25" y1="49" x2="95" y2="115" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFD07B" />
+                            <stop offset="100%" stop-color="#F58220" />
+                        </linearGradient>
+                    </defs>
                     <rect x="57" y="4" width="6" height="16" rx="3" fill="#F58220" />
+                    <circle cx="60" cy="4" r="4" fill="#FFB84D" />
                     <rect x="36" y="12" width="6" height="15" rx="3" transform="rotate(-35 36 12)" fill="#F58220" />
                     <rect x="78" y="9" width="6" height="15" rx="3" transform="rotate(35 78 9)" fill="#F58220" />
                     <rect x="24" y="29" width="14" height="5" rx="2.5" fill="#F58220" />
@@ -48,19 +55,20 @@
                     <path
                         d="M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z"
                         fill="#03254C" />
-                    <rect x="9" y="72" width="11" height="24" rx="5.5" fill="#03254C" />
-                    <rect x="100" y="72" width="11" height="24" rx="5.5" fill="#03254C" />
+                    <rect x="9" y="72" width="11" height="24" rx="5.5" fill="#F58220" />
+                    <rect x="100" y="72" width="11" height="24" rx="5.5" fill="#F58220" />
                     <path
                         d="M60 49C40.7 49 25 64.1 25 82.5C25 94.6 31.8 105.2 42 111V115H78V111C88.2 105.2 95 94.6 95 82.5C95 64.1 79.3 49 60 49Z"
-                        fill="#FFB84D" />
-                    <path d="M32 64C37.5 54.8 48 49 60 49C72 49 82.5 54.8 88 64H32Z" fill="#FFFFFF" />
-                    <path d="M88 94C84 102 77 108 68 111V115H54L49 108C66 108 79 101 88 94Z" fill="#F58220" />
+                        fill="url(#rvGoldGrad)" />
+                    <path d="M32 64C37.5 54.8 48 49 60 49C72 49 82.5 54.8 88 64H32Z" fill="#FFFFFF" opacity="0.9" />
                     <rect x="32" y="66" width="56" height="24" rx="12" fill="#03254C" />
-                    <circle cx="46" cy="78" r="6" fill="#FFFFFF" />
-                    <circle cx="74" cy="78" r="6" fill="#FFFFFF" />
-                    <path d="M51 96C51 96 55 102 60 102C65 102 69 96 69 96H51Z" fill="#F58220" />
+                    <circle cx="46" cy="78" r="6" fill="#38BDF8" />
+                    <circle cx="44" cy="76" r="2" fill="#FFFFFF" />
+                    <circle cx="74" cy="78" r="6" fill="#38BDF8" />
+                    <circle cx="72" cy="76" r="2" fill="#FFFFFF" />
+                    <path d="M50 96C50 96 54.5 103 60 103C65.5 103 70 96 70 96H50Z" fill="#03254C" />
                     <rect x="41" y="119" width="38" height="6" rx="3" fill="#03254C" />
-                    <rect x="45" y="128" width="30" height="6" rx="3" fill="#03254C" />
+                    <rect x="45" y="128" width="30" height="6" rx="3" fill="#F58220" />
                 </svg>
                 <div class="brand-text">
                     <span class="brand-title">Roboventors</span>
@@ -70,19 +78,27 @@
 
             <nav class="nav-links" id="navLinks">
                 <a href="#classes">Classes</a>
-                <a href="#innovation-lab">Lab</a>
-                <a href="#key-projects">Projects</a>
+                <a href="#innovation-lab">Lab &amp; Projects</a>
                 <a href="#game">Robo Games</a>
-                <a href="#quests">10 Quests</a>
-                <a href="#youtube">YouTube</a>
-                <a href="#competitions">Avishkar</a>
-                <a href="#contact-teacher">Mail Teacher</a>
+                <a href="#quests">Quests</a>
+                <a href="#social">Social</a>
+                <a href="#competitions">Competitions</a>
+                <a href="#contact-teacher">Contact Us</a>
             </nav>
 
-            <button id="accountBtn" type="button" class="btn btn-primary" onclick="openAccountModal('login')">
-                Sign In / Register
-            </button>
-        </div>
+            <div class="nav-actions">
+                <button id="accountBtn" type="button" class="btn btn-primary btn-sm"
+                    onclick="openAccountModal('login')">
+                    Sign In / Register
+                </button>
+                <button id="logoutBtn" type="button" class="btn btn-outline btn-sm" style="display:none;"
+                    onclick="logoutUser()">
+                    Log Out
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openAdminModal()">
+                    Admin
+                </button>
+            </div>
         </div>
     </header>
 
@@ -95,7 +111,7 @@
                         class="highlight-gold">Ideas</span> with Robo.</h1>
                 <p class="tagline-sub">
                     <strong>Turn screen time into build time.</strong> Offline &amp; online classes, 3 robot games
-                    (<strong>5% off</strong> each), 10 video-verified quests (<strong>5% off</strong> each), and
+                    (<strong>5% off</strong> each), 5 video-verified quests (<strong>5% off</strong> each), and
                     <strong>3× Avishkar Gold</strong> runs.
                 </p>
 
@@ -119,9 +135,10 @@
                 </div>
 
                 <div class="hero-buttons">
-                    <a href="#quests" class="btn btn-primary">Start Quest 1 (5% Off)</a>
-                    <a href="#game" class="btn btn-secondary">🎮 Play Robot Games (5% Off)</a>
-                    <a href="#store" class="btn btn-outline">Shop Kits</a>
+                    <button type="button" class="btn btn-primary" onclick="openBookingModal('Free Trial Class')">🎓 Book
+                        a Free Trial Class</button>
+                    <a href="#quests" class="btn btn-secondary">Start Quest 1 (5% Off)</a>
+                    <a href="#store" class="btn btn-outline">Shop Kits &amp; Parts</a>
                 </div>
             </div>
 
@@ -131,7 +148,7 @@
                     <p>Proven competition builds tested across real challenges.</p>
                 </div>
                 <div class="stat-box interactive-tilt">
-                    <h3>🎯 10 Quests · 5% Off Each</h3>
+                    <h3>🎯 5 Quests · 5% Off Each</h3>
                     <p>Start with the Object Avoider bot and verify each step by video.</p>
                 </div>
                 <div class="stat-box interactive-tilt">
@@ -153,19 +170,23 @@
                         <strong>Weekday</strong> and <strong>Weekend</strong> batches.
                     </p>
                 </div>
-                <span class="pill pill-orange">Flexible Make-Up Slots</span>
+                <button type="button" class="btn btn-primary" onclick="openBookingModal('Free Trial Class')">🎓 Book a
+                    Free Trial Class</button>
             </div>
 
             <div class="classes-horizontal-row">
                 <div class="card interactive-card">
                     <span class="pill pill-gold">Flexible Learning</span>
                     <h3 style="margin-top: 10px;">Offline &amp; Online Modes</h3>
-                    <p>Attend in person at our Tech Innovation Lab or join live online sessions with build kits.</p>
+                    <p style="margin-bottom: 14px;">Attend in person at our Tech Innovation Lab or join live online
+                        sessions with build kits.</p>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         <button type="button" class="btn btn-primary btn-sm"
-                            onclick="bookClass('Offline Lab Session')">Book Offline</button>
+                            onclick="openBookingModal('Offline Lab Session')">Book Offline</button>
                         <button type="button" class="btn btn-outline btn-sm"
-                            onclick="bookClass('Live Online Session')">Book Online</button>
+                            onclick="openBookingModal('Live Online Session')">Book Online</button>
+                        <button type="button" class="btn btn-secondary btn-sm"
+                            onclick="openBookingModal('Free Trial Class')">Free Trial Class</button>
                     </div>
                 </div>
 
@@ -176,18 +197,14 @@
                         <div class="schedule-row">
                             <div>
                                 <strong>Weekday Batch (Mon / Wed / Fri)</strong>
-                                <span>4:30 PM – 6:00 PM or 6:00 PM – 7:30 PM</span>
+                                <span>Hands-on lab &amp; live guided robotics sessions</span>
                             </div>
-                            <button type="button" class="btn btn-outline btn-sm"
-                                onclick="bookClass('Weekday Batch')">Reserve</button>
                         </div>
                         <div class="schedule-row">
                             <div>
                                 <strong>Weekend Batch (Sat &amp; Sun)</strong>
-                                <span>11:00 AM – 1:00 PM or 3:00 PM – 5:00 PM</span>
+                                <span>Deep-dive project builds, coding &amp; competition prep</span>
                             </div>
-                            <button type="button" class="btn btn-primary btn-sm"
-                                onclick="bookClass('Weekend Batch')">Reserve</button>
                         </div>
                     </div>
                 </div>
@@ -195,7 +212,7 @@
         </div>
     </section>
 
-    <!-- TECH INNOVATION LAB (HOVER-TO-FLIP TOOL CARDS) -->
+    <!-- TECH INNOVATION LAB -->
     <section id="innovation-lab" class="section bg-light-blue">
         <div class="container">
             <div class="section-header">
@@ -317,7 +334,7 @@
         </div>
     </section>
 
-    <!-- KEY PROJECTS (ARROW-KEY & SWIPE CAROUSEL + FLIP ON EACH PROJECT) -->
+    <!-- KEY PROJECTS -->
     <section id="key-projects" class="section bg-white-section" tabindex="0">
         <div class="container">
             <div class="section-header">
@@ -469,7 +486,7 @@
         </div>
     </section>
 
-    <!-- PROJECT PROBLEMS, TEAMWORK & LAB FUN (SINGLE CLICK-TO-ADVANCE CARD — NO CAROUSEL, NO FLIP) -->
+    <!-- PROJECT PROBLEMS, TEAMWORK & LAB FUN (WITH VISUALS & CUSTOM TRANSITIONS) -->
     <section id="lab-life" class="section bg-light-orange">
         <div class="container">
             <div class="section-header">
@@ -482,18 +499,40 @@
                 <span id="labLifeStepIndicator" class="pill pill-navy">1 of 3 • Click card to switch</span>
             </div>
 
-            <div id="labLifeSingleCard" class="single-story-card" onclick="advanceLabLifeCard()" role="button"
-                tabindex="0">
+            <div id="labLifeSingleCard" class="single-story-card story-anim-slide" onclick="advanceLabLifeCard()"
+                role="button" tabindex="0">
                 <div class="single-story-top">
                     <span id="labLifePill" class="pill pill-orange">1 / 3 • Project Problems</span>
                     <span class="click-next-hint">Click to switch to "Work Together" →</span>
                 </div>
-                <h3 id="labLifeTitle">Real Bugs &amp; Fixes</h3>
-                <p id="labLifeBody">
-                    During projects, things rarely work on the first try: loose jumper wires, low batteries, sensors
-                    reading the wrong distance, or code typos stall a build—and kids love hunting down the bug and
-                    watching the fix click!
-                </p>
+                <div class="story-visual-grid">
+                    <div id="labLifeVisualBox" class="story-visual-box">
+                        <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C" />
+                            <rect x="34" y="42" width="66" height="46" rx="8" fill="#0A3A70" stroke="#FFB84D"
+                                stroke-width="3" />
+                            <circle cx="52" cy="65" r="7" fill="#38BDF8" />
+                            <circle cx="82" cy="65" r="7" fill="#38BDF8" />
+                            <path d="M100 65 C125 65, 120 45, 145 45" stroke="#F58220" stroke-width="4"
+                                stroke-dasharray="6 4" />
+                            <circle cx="152" cy="45" r="9" fill="#EF4444" />
+                            <path d="M148 41 L156 49 M156 41 L148 49" stroke="#FFF" stroke-width="2.5" />
+                            <rect x="122" y="82" width="62" height="28" rx="8" fill="#22C55E" />
+                            <path d="M138 96 L148 104 L168 88" stroke="#FFF" stroke-width="4" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="labLifeTitle">Real Bugs &amp; Fixes</h3>
+                        <p id="labLifeBody">
+                            During projects, things rarely work on the first try: loose jumper wires, low batteries,
+                            sensors
+                            reading the wrong distance, or code typos stall a build—and kids love hunting down the bug
+                            and
+                            watching the fix click!
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -570,13 +609,13 @@
         </div>
     </section>
 
-    <!-- 10-QUEST PROGRESSION SECTION -->
+    <!-- 5-QUEST PROGRESSION SECTION -->
     <section id="quests" class="section bg-light-blue">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">10 Quests · 5% Off Per Quest</span>
-                    <h2>Quest Progression (Video Verified)</h2>
+                    <span class="section-tag">5 Quests · 5% Off Per Quest</span>
+                    <h2>Quests (Video Verified)</h2>
                     <p>Start with <strong>Quest 1: Object Avoider Bot</strong> (hand in front of eye sensor stops it).
                         Upload a legitimate project recording to unlock the next quest and earn <strong>5% off</strong>.
                     </p>
@@ -608,14 +647,20 @@
         </div>
     </section>
 
-    <!-- YOUTUBE SHOWCASE SECTION -->
-    <section id="youtube" class="section bg-white-section">
+    <!-- SOCIAL SHOWCASE SECTION (YOUTUBE & INSTAGRAM) -->
+    <section id="social" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">YouTube Channel</span>
-                    <h2>Watch Roboventors on YouTube</h2>
-                    <p>Featured video player on the page plus direct links to more Roboventors videos.</p>
+                    <span class="section-tag">YouTube &amp; Instagram</span>
+                    <h2>Roboventors Social Hub</h2>
+                    <p>Watch our builds on YouTube and follow our daily lab reels on Instagram.</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="https://www.youtube.com/@Roboventors" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary btn-sm">▶ YouTube Channel</a>
+                    <a href="https://www.instagram.com/roboventors/" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-secondary btn-sm">📸 Instagram Channel</a>
                 </div>
             </div>
 
@@ -628,51 +673,61 @@
                 </div>
 
                 <div class="card">
-                    <span class="pill pill-orange">More Videos &amp; Channel</span>
-                    <h3 style="margin-top: 10px;">Explore More on YouTube</h3>
-                    <p>Open our channel or browse build and test videos below:</p>
+                    <span class="pill pill-orange">Channels &amp; Videos</span>
+                    <h3 style="margin-top: 10px;">Follow &amp; Watch Roboventors</h3>
+                    <p>Open our YouTube &amp; Instagram channels or browse build and test videos below:</p>
                     <ul class="yt-links-list">
-                        <li><a href="https://www.youtube.com/@Roboventors" target="_blank"
-                                rel="noopener noreferrer">Roboventors
-                                YouTube Channel ↗</a></li>
+                        <li><a href="https://www.instagram.com/roboventors/" target="_blank"
+                                rel="noopener noreferrer">📸 Roboventors Instagram Channel (@roboventors) ↗</a></li>
+                        <li><a href="https://www.youtube.com/@Roboventors" target="_blank" rel="noopener noreferrer">▶️
+                                Roboventors YouTube Channel ↗</a></li>
                         <li><a href="https://youtu.be/IK_ope2Crjs?si=ZXKPJuNy_Jp3apXq" target="_blank"
-                                rel="noopener noreferrer">RC PLANE DEMO CLAS ↗</a></li>
+                                rel="noopener noreferrer">RC PLANE DEMO CLASS ↗</a></li>
                         <li><a href="https://youtu.be/Z0hUkyYq3fQ?si=VkWtS88s6Ka6KPxa" target="_blank"
-                                rel="noopener noreferrer">RV workshop ↗</a></li>
-                        <li><a href="https://youtu.be/pTkRgdft1qU?si=7AnmyGu25AnN5c9J"
-                                target="_blank" rel="noopener noreferrer">Roboventors classes ↗</a></li>
+                                rel="noopener noreferrer">RV Workshop Highlights ↗</a></li>
+                        <li><a href="https://youtu.be/pTkRgdft1qU?si=7AnmyGu25AnN5c9J" target="_blank"
+                                rel="noopener noreferrer">Roboventors Classes ↗</a></li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- OUR COMPETITIONS — AVISHKAR 3X GOLD -->
+    <!-- OUR COMPETITIONS — AVISHKAR 3X GOLD WITH #YEAR -->
     <section id="competitions" class="section bg-light-orange">
         <div class="container">
             <div class="section-header">
                 <div>
                     <span class="section-tag">Our Competitions</span>
-                    <h2>Avishkar — 3× Gold Medal Winners</h2>
+                    <h2>Competitions — 3× Avishkar Gold Winners</h2>
                     <p>We won <strong>Gold 3 times at Avishkar</strong>. Watch our competition videos below.</p>
                 </div>
                 <span class="pill pill-gold">🏅 3× Avishkar Gold</span>
             </div>
 
-            <div class="cards-grid" style="margin-bottom: 24px;">
+            <div class="cards-grid" id="competitionsGrid" style="margin-bottom: 24px;">
                 <div class="gold-medal-card">
-                    <span class="pill pill-gold">Avishkar Gold #1</span>
-                    <h3 style="margin-top: 10px;">Gold Medal — First Avishkar Win</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span class="pill pill-gold">Avishkar Gold #1</span>
+                        <span class="pill pill-navy">#2023</span>
+                    </div>
+                    <h3 style="margin-top: 10px;">Gold Medal — First Avishkar Win (#2023)</h3>
                     <p>Recognized for reliable sensor response, clean build quality, and live task execution.</p>
                 </div>
                 <div class="gold-medal-card">
-                    <span class="pill pill-gold">Avishkar Gold #2</span>
-                    <h3 style="margin-top: 10px;">Gold Medal — Second Avishkar Win</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span class="pill pill-gold">Avishkar Gold #2</span>
+                        <span class="pill pill-navy">#2024</span>
+                    </div>
+                    <h3 style="margin-top: 10px;">Gold Medal — Second Avishkar Win (#2024)</h3>
                     <p>Awarded for strong obstacle navigation, control stability, and rapid adjustments.</p>
                 </div>
                 <div class="gold-medal-card">
-                    <span class="pill pill-gold">Avishkar Gold #3</span>
-                    <h3 style="margin-top: 10px;">Gold Medal — Third Avishkar Win</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span class="pill pill-gold">Avishkar Gold #3</span>
+                        <span class="pill pill-navy">#2025</span>
+                    </div>
+                    <h3 style="margin-top: 10px;">Gold Medal — Third Avishkar Win (#2025)</h3>
                     <p>Earned through teamwork, field-tested hardware, and problem-solving under pressure.</p>
                 </div>
             </div>
@@ -730,32 +785,35 @@
         </div>
     </section>
 
-    <!-- TESTIMONIALS -->
+    <!-- TESTIMONIALS (WITH DIRECT SUBMISSION + PHOTO UPLOAD + ADMIN VERIFICATION) -->
     <section id="testimonials" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
                 <div>
                     <span class="section-tag">Testimonials</span>
                     <h2>What Parents, Students &amp; Schools Say</h2>
+                    <p>Share your kid's or project's story—submissions go for quick verification before publishing.</p>
                 </div>
-                <span class="pill pill-gold">Community Feedback</span>
+                <button type="button" class="btn btn-primary" onclick="openTestimonialModal()">+ Add
+                    Testimonial</button>
             </div>
 
-            <div class="cards-grid">
+            <div class="cards-grid" id="testimonialsGrid">
                 <div class="card interactive-card">
                     <p>“My son looks forward to his build sessions every week—he went from screen scrolling to wiring
                         sensors and testing real code.”</p>
-                    <strong style="display: block; margin-top: 10px; color: var(--navy);">Priya S.</strong>
+                    <strong style="display: block; margin-top: 10px; color: var(--navy);">Priya S. (Parent)</strong>
                 </div>
                 <div class="card interactive-card">
                     <p>“The school workshop and plane-building session kept every student engaged from start to finish
                         with real teamwork.”</p>
-                    <strong style="display: block; margin-top: 10px; color: var(--navy);">Anil V.</strong>
+                    <strong style="display: block; margin-top: 10px; color: var(--navy);">Anil V. (School
+                        Coordinator)</strong>
                 </div>
                 <div class="card interactive-card">
                     <p>“Using the 3D printer and laser cutter during my internship helped me turn rough sketches into a
                         working prototype.”</p>
-                    <strong style="display: block; margin-top: 10px; color: var(--navy);">Rohan K.</strong>
+                    <strong style="display: block; margin-top: 10px; color: var(--navy);">Rohan K. (Student)</strong>
                 </div>
             </div>
         </div>
@@ -802,15 +860,16 @@
         </div>
     </section>
 
-    <!-- STORE -->
+    <!-- STORE (KITS + ELECTRONIC COMPONENTS ORDER LIST) -->
     <section id="store" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">Products</span>
+                    <span class="section-tag">Products &amp; Electronics</span>
                     <h2>Roboventors Store</h2>
+                    <p>Order complete DIY kits or select electronic components with quantities below.</p>
                 </div>
-                <button type="button" class="btn btn-outline" onclick="openProductModal()">+ Add Product Link</button>
+                <span class="pill pill-navy">Components Sent Directly to Roboventors</span>
             </div>
 
             <div class="cards-grid" id="storeGrid">
@@ -851,16 +910,60 @@
                     </div>
                 </div>
             </div>
+
+            <!-- ELECTRONIC COMPONENTS ORDER SECTION -->
+            <div class="card components-order-box" style="margin-top: 32px;">
+                <div class="section-header" style="margin-bottom: 18px;">
+                    <div>
+                        <span class="pill pill-orange">Electronic Components Store</span>
+                        <h3 style="margin-top: 8px; font-size: 1.5rem;">Order Electronic Components</h3>
+                        <p>Select quantities for boards &amp; sensors—your itemized order list is emailed to
+                            Roboventors.</p>
+                    </div>
+                    <div class="score-pill">
+                        Estimated Total: <strong id="componentsOrderTotal">₹0</strong>
+                    </div>
+                </div>
+
+                <div id="componentsListContainer" class="components-grid"></div>
+
+                <form id="componentOrderForm" onsubmit="submitComponentOrder(event)" style="margin-top: 22px;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderCustName">Customer Name *</label>
+                            <input type="text" id="orderCustName" required placeholder="Parent or Student Name" />
+                        </div>
+                        <div class="form-group">
+                            <label for="orderCustPhone">Contact Number *</label>
+                            <input type="tel" id="orderCustPhone" required placeholder="+91 98765 43210" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderCustEmail">Email Address *</label>
+                            <input type="email" id="orderCustEmail" required placeholder="you@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label for="orderCustNotes">Delivery / Pickup Notes</label>
+                            <input type="text" id="orderCustNotes"
+                                placeholder="e.g., Lab pickup on Saturday or address" />
+                        </div>
+                    </div>
+                    <button type="submit" id="placeOrderBtn" class="btn btn-primary">Place Component Order &amp; Email
+                        Roboventors 🚀</button>
+                    <p id="componentOrderStatus" class="mail-status"></p>
+                </form>
+            </div>
         </div>
     </section>
 
-    <!-- CONTACT TEACHER -->
+    <!-- CONTACT US -->
     <section id="contact-teacher" class="section bg-light-blue">
         <div class="container">
             <div class="section-header">
                 <div>
                     <span class="section-tag">Roboventors Contact</span>
-                    <h2>Send Mail Directly to Roboventors</h2>
+                    <h2>Contact Us — Send Mail to Roboventors</h2>
                 </div>
                 <button type="button" class="btn btn-outline" onclick="copyTeacherEmail()">Copy Email</button>
             </div>
@@ -886,7 +989,7 @@
                     <div class="form-group">
                         <label for="mailMessage">Message *</label>
                         <textarea id="mailMessage" name="message" rows="4" required
-                            placeholder="Write your message for the teacher..."></textarea>
+                            placeholder="Write your message for Roboventors..."></textarea>
                     </div>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         <button type="submit" id="sendMailBtn" class="btn btn-primary">Send Mail Directly 🚀</button>
@@ -909,7 +1012,9 @@
             <div class="footer-contact-links">
                 <a href="tel:+919100147430" class="footer-pill-link">📞 9100147430</a>
                 <a href="https://maps.app.goo.gl/aBHog8U5MUz8xuXs5" target="_blank" rel="noopener noreferrer"
-                    class="footer-pill-link" id="visitLabLink">📍 directions to our lab</a>
+                    class="footer-pill-link" id="visitLabLink">📍 Directions to our lab</a>
+                <a href="https://www.instagram.com/roboventors/" target="_blank" rel="noopener noreferrer"
+                    class="footer-pill-link">📸 Instagram</a>
             </div>
             <p class="copyright">© 2026 Roboventors</p>
         </div>
@@ -926,6 +1031,152 @@
                     ✕</button>
             </div>
             <canvas id="easterEggCanvas" width="700" height="320"></canvas>
+        </div>
+    </div>
+
+    <!-- BOOKING / FREE TRIAL FORM MODAL -->
+    <div class="modal-backdrop" id="bookingModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="bookingModalTitle">Book a Class</h3>
+                <button type="button" class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <form onsubmit="submitBookingForm(event)">
+                <div class="form-group">
+                    <label for="bookSessionType">Selected Mode / Option *</label>
+                    <input type="text" id="bookSessionType" required readonly />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookStudentName">Student Name *</label>
+                        <input type="text" id="bookStudentName" required placeholder="Child's Name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="bookStudentAge">Student Age / Grade *</label>
+                        <input type="text" id="bookStudentAge" required placeholder="e.g., 11 yrs / Grade 6" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookParentPhone">Parent Phone Number *</label>
+                        <input type="tel" id="bookParentPhone" required placeholder="+91 98765 43210" />
+                    </div>
+                    <div class="form-group">
+                        <label for="bookParentEmail">Parent Email *</label>
+                        <input type="email" id="bookParentEmail" required placeholder="parent@example.com" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bookPreferredBatch">Preferred Batch *</label>
+                    <select id="bookPreferredBatch" required>
+                        <option value="Weekday Batch (Mon / Wed / Fri)">Weekday Batch (Mon / Wed / Fri)</option>
+                        <option value="Weekend Batch (Sat & Sun)">Weekend Batch (Sat &amp; Sun)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookNotes">Anything else we should know?</label>
+                    <textarea id="bookNotes" rows="2"
+                        placeholder="Prior robotics experience or preferred day..."></textarea>
+                </div>
+                <button type="submit" id="bookSubmitBtn" class="btn btn-primary full-width">Submit Booking Request
+                    🚀</button>
+                <p id="bookingStatusMsg" class="mail-status"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD TESTIMONIAL MODAL (GOES FOR VERIFICATION) -->
+    <div class="modal-backdrop" id="testimonialModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Share Your Testimonial</h3>
+                <button type="button" class="close-btn" onclick="closeModal('testimonialModal')">&times;</button>
+            </div>
+            <form onsubmit="submitTestimonial(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="testiAuthor">Your Name *</label>
+                        <input type="text" id="testiAuthor" required placeholder="Parent or Kid's Name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="testiRole">Role *</label>
+                        <select id="testiRole" required>
+                            <option value="Parent">Parent</option>
+                            <option value="Student">Student</option>
+                            <option value="School">School</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="testiText">Your Experience *</label>
+                    <textarea id="testiText" rows="3" required
+                        placeholder="Tell us what your kid built or loved at Roboventors..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="testiPhoto">Picture of Kid / Project (Optional)</label>
+                    <input type="file" id="testiPhoto" accept="image/*" />
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Submit for Verification</button>
+                <p id="testiStatusMsg" class="mail-status"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN CONSOLE MODAL -->
+    <div class="modal-backdrop" id="adminModal">
+        <div class="modal-box" style="max-width: 780px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3>🛠️ Roboventors Admin Console</h3>
+                <button type="button" class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+            </div>
+
+            <div id="adminLoginBox">
+                <form onsubmit="loginAdmin(event)">
+                    <div class="form-group">
+                        <label for="adminPassInput">Admin Password *</label>
+                        <input type="password" id="adminPassInput" required placeholder="Enter admin password" />
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Unlock Admin Console</button>
+                    <p id="adminLoginStatus" class="mail-status"></p>
+                </form>
+            </div>
+
+            <div id="adminDashboardBox" style="display:none;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminData()">↻ Refresh
+                        Data</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="logoutAdmin()">Lock Admin</button>
+                </div>
+
+                <h4>1. Pending Quest Videos (Verify to Unlock 5% Off)</h4>
+                <div id="adminPendingQuests" class="admin-list-section">Loading...</div>
+
+                <h4 style="margin-top: 18px;">2. Pending Testimonials (Verify to Publish)</h4>
+                <div id="adminPendingTestimonials" class="admin-list-section">Loading...</div>
+
+                <h4 style="margin-top: 18px;">3. Add Project to Gallery</h4>
+                <form onsubmit="adminAddGalleryItem(event)" class="admin-subform">
+                    <div class="form-row">
+                        <input type="text" id="admProjTitle" placeholder="Project Title" required />
+                        <input type="text" id="admProjTag" placeholder="Tag (e.g. Robotics)" required />
+                    </div>
+                    <input type="file" id="admProjImg" accept="image/*" required style="margin:8px 0;" />
+                    <input type="text" id="admProjDesc" placeholder="Short project description" required />
+                    <button type="submit" class="btn btn-primary btn-sm" style="margin-top:8px;">Publish
+                        Project</button>
+                </form>
+
+                <h4 style="margin-top: 18px;">4. Add Store Kit / Component</h4>
+                <form onsubmit="adminAddStoreItem(event)" class="admin-subform">
+                    <div class="form-row">
+                        <input type="text" id="admStoreName" placeholder="Component / Kit Name" required />
+                        <input type="number" id="admStorePrice" placeholder="Price in ₹ (e.g. 450)" required />
+                    </div>
+                    <input type="text" id="admStoreDesc" placeholder="Short specs" required style="margin-top:8px;" />
+                    <button type="submit" class="btn btn-primary btn-sm" style="margin-top:8px;">Add to Components
+                        List</button>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -990,48 +1241,25 @@
         </div>
     </div>
 
-    <!-- ADD PRODUCT MODAL -->
-    <div class="modal-backdrop" id="productModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>Add Product &amp; Buy Link</h3>
-                <button type="button" class="close-btn" onclick="closeModal('productModal')">&times;</button>
-            </div>
-            <form onsubmit="addStoreProduct(event)">
-                <div class="form-group">
-                    <label for="prodName">Product Name *</label>
-                    <input type="text" id="prodName" required placeholder="Product name" />
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="prodBadge">Tag *</label>
-                        <input type="text" id="prodBadge" required placeholder="e.g., Kit" />
-                    </div>
-                    <div class="form-group">
-                        <label for="prodPrice">Price *</label>
-                        <input type="text" id="prodPrice" required placeholder="e.g., ₹1,999" />
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="prodLink">Buy Link (URL) *</label>
-                    <input type="url" id="prodLink" required placeholder="https://your-link.com" />
-                </div>
-                <div class="form-group">
-                    <label for="prodDesc">Description *</label>
-                    <textarea id="prodDesc" rows="2" required placeholder="Short description"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary full-width">Add Product</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- FLOATING AI CHATBOT -->
+    <!-- FLOATING AI CHATBOT WITH ROBOVENTORS LOGO -->
     <div class="chatbot-wrapper">
         <div class="chat-window" id="chatWindow">
             <div class="chat-header">
-                <div>
-                    <strong>Roboventors AI</strong>
-                    <span class="chat-status">Robotics Helper</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <svg width="30" height="36" viewBox="0 0 120 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="57" y="4" width="6" height="16" rx="3" fill="#F58220" />
+                        <circle cx="60" cy="30" r="7" fill="#FFFFFF" />
+                        <path
+                            d="M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z"
+                            fill="#FFB84D" />
+                        <rect x="32" y="66" width="56" height="24" rx="12" fill="#03254C" />
+                        <circle cx="46" cy="78" r="6" fill="#38BDF8" />
+                        <circle cx="74" cy="78" r="6" fill="#38BDF8" />
+                    </svg>
+                    <div>
+                        <strong>Roboventors AI</strong>
+                        <span class="chat-status">Robotics Helper</span>
+                    </div>
                 </div>
                 <div class="chat-header-actions">
                     <button type="button" onclick="toggleChat(false)" title="Close">&times;</button>
@@ -1040,7 +1268,8 @@
 
             <div class="chat-messages" id="chatMessages">
                 <div class="msg bot-msg">
-                    Hey! Ask me about classes, lab tools, 10 quests, robot games, YouTube, or Avishkar!
+                    Hey! Ask me about classes, free trials, lab tools, 5 quests, robot games, social channels, or
+                    Avishkar!
                 </div>
             </div>
 
@@ -1050,8 +1279,19 @@
             </form>
         </div>
 
-        <button type="button" class="chat-launcher" onclick="toggleChat()">
-            🤖 Ask Roboventors AI
+        <button type="button" class="chat-launcher" onclick="toggleChat()"
+            style="display:inline-flex; align-items:center; gap:9px;">
+            <svg width="24" height="28" viewBox="0 0 120 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="57" y="4" width="6" height="16" rx="3" fill="#F58220" />
+                <circle cx="60" cy="30" r="7" fill="#FFB84D" />
+                <path
+                    d="M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z"
+                    fill="#FFB84D" />
+                <rect x="32" y="66" width="56" height="24" rx="12" fill="#03254C" />
+                <circle cx="46" cy="78" r="6" fill="#38BDF8" />
+                <circle cx="74" cy="78" r="6" fill="#38BDF8" />
+            </svg>
+            <span>Ask Roboventors AI</span>
         </button>
     </div>
 

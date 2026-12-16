@@ -16,12 +16,24 @@ app.use(express.static(__dirname));
 
 const DATA_DIR = path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(__dirname, 'uploads', 'quests');
+const PUBLIC_UPLOAD_DIR = path.join(__dirname, 'uploads', 'public');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+fs.mkdirSync(PUBLIC_UPLOAD_DIR, { recursive: true });
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const CONTENT_FILE = path.join(DATA_DIR, 'site-content.json');
+
 if (!fs.existsSync(USERS_FILE)) {
   fs.writeFileSync(USERS_FILE, JSON.stringify([], null, 2));
+}
+if (!fs.existsSync(CONTENT_FILE)) {
+  fs.writeFileSync(CONTENT_FILE, JSON.stringify({
+    testimonials: [],
+    gallery: [],
+    components: []
+  }, null, 2));
 }
 
 function readUsers() {
@@ -37,8 +49,19 @@ function readUsers() {
 }
 
 function writeUsers(users) {
-  const safeArray = Array.isArray(users) ? users : [];
-  fs.writeFileSync(USERS_FILE, JSON.stringify(safeArray, null, 2));
+  fs.writeFileSync(USERS_FILE, JSON.stringify(Array.isArray(users) ? users : [], null, 2));
+}
+
+function readSiteContent() {
+  try {
+    return JSON.parse(fs.readFileSync(CONTENT_FILE, 'utf8'));
+  } catch {
+    return { testimonials: [], gallery: [], components: [] };
+  }
+}
+
+function writeSiteContent(content) {
+  fs.writeFileSync(CONTENT_FILE, JSON.stringify(content, null, 2));
 }
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
@@ -55,9 +78,7 @@ function verifyPassword(password, stored) {
 
 function formatDisplayName(rawName, email) {
   const cleaned = (rawName || '').trim();
-  if (cleaned && !cleaned.includes('@')) {
-    return cleaned;
-  }
+  if (cleaned && !cleaned.includes('@')) return cleaned;
   const localPart = (email || cleaned || 'Student').split('@')[0];
   const words = localPart
     .replace(/[._-]+/g, ' ')
@@ -74,12 +95,7 @@ const QUEST_LIST = [
   { id: 2, title: 'Stop, Reverse & Turn', prompt: 'Show your robot detecting an obstacle, stopping, reversing, and turning into a clear path.' },
   { id: 3, title: 'Line Follower Track', prompt: 'Record your robot following a line around a turn without going off-track.' },
   { id: 4, title: 'Edge-Safe Table Rover', prompt: 'Show your robot stopping before falling off a table edge.' },
-  { id: 5, title: 'Light-Seeking Bot', prompt: 'Guide your robot toward a bright light source using sensors.' },
-  { id: 6, title: 'Clap / Sound Trigger', prompt: 'Show your robot starting or switching modes on a sound cue.' },
-  { id: 7, title: 'Servo Gripper Pick & Place', prompt: 'Record a robotic gripper/arm picking up and moving an object.' },
-  { id: 8, title: 'Wireless Remote Control', prompt: 'Demonstrate smooth remote steering and speed control.' },
-  { id: 9, title: 'Proximity Alert Guard', prompt: 'Show an alarm/LED trigger when someone approaches the sensor.' },
-  { id: 10, title: 'Autonomous Maze Solver', prompt: 'Record a full autonomous run through a multi-turn maze.' }
+  { id: 5, title: 'Autonomous Maze Solver', prompt: 'Record a full autonomous run through a multi-turn maze.' }
 ];
 
 const upload = multer({
@@ -92,6 +108,18 @@ const upload = multer({
   }
 });
 
+const imageUpload = multer({
+  storage: multer.diskStorage({
+    destination: PUBLIC_UPLOAD_DIR,
+    filename: (req, file, cb) => {
+      const ext = path.extname(file.originalname || '.jpg');
+      cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`);
+    }
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 }
+});
+
+/* AUTH ROUTES */
 app.post('/api/auth/register', (req, res) => {
   const { name, email, password } = req.body || {};
   if (!name || !email || !password) {
@@ -111,6 +139,8 @@ app.post('/api/auth/register', (req, res) => {
     passwordHash: hashPassword(password),
     token,
     completedQuests: [],
+    pendingQuests: [],
+    questVideos: {},
     usedVideoHashes: []
   };
   users.push(user);
@@ -129,9 +159,7 @@ app.post('/api/auth/login', (req, res) => {
   if (!user || !verifyPassword(password || '', user.passwordHash)) {
     return res.status(401).json({ error: 'Invalid email or password.' });
   }
-  if (!user.token) {
-    user.token = crypto.randomBytes(32).toString('hex');
-  }
+  if (!user.token) user.token = crypto.randomBytes(32).toString('hex');
   if (name && name.trim() && !name.trim().includes('@')) {
     user.name = name.trim();
   } else if (!user.name || user.name.includes('@')) {
@@ -151,10 +179,6 @@ app.get('/api/auth/me', (req, res) => {
   const users = readUsers();
   const user = users.find((u) => u.token === token);
   if (!user) return res.status(401).json({ error: 'Session not found.' });
-  if (!user.name || user.name.includes('@')) {
-    user.name = formatDisplayName(user.name, user.email);
-    writeUsers(users);
-  }
   res.json({
     ok: true,
     quests: QUEST_LIST,
@@ -172,11 +196,7 @@ app.post('/api/quests/submit', upload.single('video'), (req, res) => {
     if (req.file && fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
     return res.status(401).json({ error: 'Sign in first so your quest submission is saved.' });
   }
-
-  if (!req.file) {
-    return res.status(400).json({ error: 'Please attach a project video recording.' });
-  }
-
+  if (!req.file) return res.status(400).json({ error: 'Please attach a project video recording.' });
   if (req.file.size < 300 * 1024) {
     fs.unlinkSync(req.file.path);
     return res.status(400).json({ error: 'Recording is too short/small. Upload a real robot test video.' });
@@ -188,36 +208,163 @@ app.post('/api/quests/submit', upload.single('video'), (req, res) => {
   user.usedVideoHashes = Array.isArray(user.usedVideoHashes) ? user.usedVideoHashes : [];
   user.pendingQuests = Array.isArray(user.pendingQuests) ? user.pendingQuests : [];
   user.completedQuests = Array.isArray(user.completedQuests) ? user.completedQuests : [];
+  user.questVideos = user.questVideos || {};
 
   if (user.usedVideoHashes.includes(hash)) {
     fs.unlinkSync(req.file.path);
     return res.status(400).json({ error: 'This video was already submitted. Record a new quest video.' });
   }
-
   if (user.completedQuests.includes(questId)) {
     fs.unlinkSync(req.file.path);
     return res.status(400).json({ error: `Quest ${questId} is already verified and completed.` });
   }
 
-  if (!user.pendingQuests.includes(questId)) {
-    user.pendingQuests.push(questId);
-  }
+  if (!user.pendingQuests.includes(questId)) user.pendingQuests.push(questId);
+  user.questVideos[questId] = `/uploads/quests/${path.basename(req.file.path)}`;
   user.usedVideoHashes.push(hash);
   writeUsers(users);
 
-  // IMPORTANT: Do NOT add questId to completedQuests here.
-  // The 5% discount only applies once a quest is in completedQuests (verified).
   res.json({
     ok: true,
-    message: `Quest ${questId} recording uploaded for verification. Discount stays locked until verified (random clips like music/edits won't auto-grant discount).`,
+    message: `Quest ${questId} recording uploaded for verification. Discount unlocks once verified in Admin.`,
     completedQuests: user.completedQuests,
     pendingQuests: user.pendingQuests
   });
 });
 
+/* TESTIMONIALS & SITE CONTENT */
+app.get('/api/site-content', (req, res) => {
+  const content = readSiteContent();
+  res.json({
+    ok: true,
+    testimonials: (content.testimonials || []).filter((t) => t.approved),
+    gallery: content.gallery || [],
+    components: content.components || []
+  });
+});
+
+app.post('/api/testimonials', imageUpload.single('photo'), (req, res) => {
+  const { author, role, text } = req.body || {};
+  if (!author || !text) {
+    return res.status(400).json({ error: 'Name and testimonial text are required.' });
+  }
+  const content = readSiteContent();
+  content.testimonials = content.testimonials || [];
+  content.testimonials.push({
+    id: crypto.randomUUID(),
+    author: author.trim(),
+    role: (role || 'Parent').trim(),
+    text: text.trim(),
+    photoUrl: req.file ? `/uploads/public/${req.file.filename}` : '',
+    approved: false,
+    createdAt: new Date().toISOString()
+  });
+  writeSiteContent(content);
+  res.json({ ok: true });
+});
+
+/* ADMIN CONSOLE ROUTES */
+const ADMIN_PASSWORD = (process.env.ADMIN_PASSWORD || 'roboventors-admin').trim();
+const activeAdminTokens = new Set();
+
+function requireAdmin(req, res, next) {
+  const token = (req.headers['x-admin-token'] || '').trim();
+  if (!token || !activeAdminTokens.has(token)) {
+    return res.status(401).json({ error: 'Unauthorized admin session.' });
+  }
+  next();
+}
+
+app.post('/api/admin/login', (req, res) => {
+  const { password } = req.body || {};
+  if (password !== ADMIN_PASSWORD) {
+    return res.status(401).json({ error: 'Incorrect admin password.' });
+  }
+  const adminToken = crypto.randomBytes(24).toString('hex');
+  activeAdminTokens.add(adminToken);
+  res.json({ ok: true, adminToken });
+});
+
+app.get('/api/admin/overview', requireAdmin, (req, res) => {
+  const users = readUsers();
+  const pendingQuests = [];
+  users.forEach((u) => {
+    (u.pendingQuests || []).forEach((qId) => {
+      pendingQuests.push({
+        userId: u.id,
+        userName: u.name,
+        userEmail: u.email,
+        questId: qId,
+        videoUrl: u.questVideos?.[qId] || ''
+      });
+    });
+  });
+  const content = readSiteContent();
+  const pendingTestimonials = (content.testimonials || []).filter((t) => !t.approved);
+  res.json({ ok: true, pendingQuests, pendingTestimonials });
+});
+
+app.post('/api/admin/quests/verify', requireAdmin, (req, res) => {
+  const { userId, questId } = req.body || {};
+  const users = readUsers();
+  const user = users.find((u) => u.id === userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  const qNum = Number(questId);
+  user.pendingQuests = (user.pendingQuests || []).filter((id) => id !== qNum);
+  user.completedQuests = user.completedQuests || [];
+  if (!user.completedQuests.includes(qNum)) user.completedQuests.push(qNum);
+  writeUsers(users);
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/testimonials/verify', requireAdmin, (req, res) => {
+  const { id, approve } = req.body || {};
+  const content = readSiteContent();
+  if (approve) {
+    const item = (content.testimonials || []).find((t) => t.id === id);
+    if (item) item.approved = true;
+  } else {
+    content.testimonials = (content.testimonials || []).filter((t) => t.id !== id);
+  }
+  writeSiteContent(content);
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/gallery', requireAdmin, imageUpload.single('image'), (req, res) => {
+  const { title, tag, desc } = req.body || {};
+  if (!title || !req.file) return res.status(400).json({ error: 'Title and image required.' });
+  const content = readSiteContent();
+  content.gallery = content.gallery || [];
+  content.gallery.push({
+    id: crypto.randomUUID(),
+    title: title.trim(),
+    tag: (tag || 'Project').trim(),
+    desc: (desc || '').trim(),
+    imageUrl: `/uploads/public/${req.file.filename}`
+  });
+  writeSiteContent(content);
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/components', requireAdmin, (req, res) => {
+  const { name, price, desc } = req.body || {};
+  if (!name || !price) return res.status(400).json({ error: 'Name and price required.' });
+  const content = readSiteContent();
+  content.components = content.components || [];
+  content.components.push({
+    id: `custom_${Date.now()}`,
+    name: name.trim(),
+    price: Number(price),
+    desc: (desc || '').trim()
+  });
+  writeSiteContent(content);
+  res.json({ ok: true });
+});
+
+/* EMAIL & COMPONENT ORDERS */
 const gmailUser = (process.env.GMAIL_USER || '').trim();
 const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-const teacherEmail = (process.env.TEACHER_EMAIL || 'info@roboventors.in').trim();
+const teacherEmail = (process.env.TEACHER_EMAIL || 'roboventors@roboventors.in').trim();
 const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim();
 
 const mailTransporter = nodemailer.createTransport({
@@ -225,6 +372,45 @@ const mailTransporter = nodemailer.createTransport({
   port: 465,
   secure: true,
   auth: { user: gmailUser, pass: gmailAppPassword }
+});
+
+app.post('/api/store/order', async (req, res) => {
+  const { customerName, customerPhone, customerEmail, notes, items, total } = req.body || {};
+  if (!customerName || !customerPhone || !customerEmail || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Customer details and at least 1 component are required.' });
+  }
+  if (!gmailUser || !gmailAppPassword) {
+    return res.status(500).json({ error: 'Missing GMAIL_USER or GMAIL_APP_PASSWORD in .env.' });
+  }
+
+  const itemLines = items.map((i) => `- ${i.name} × ${i.qty} @ ₹${i.price} = ₹${i.subtotal}`).join('\n');
+  const orderText = [
+    `New Electronic Components Order from Roboventors Store`,
+    `-----------------------------------------------------`,
+    `Customer Name: ${customerName}`,
+    `Contact Number: ${customerPhone}`,
+    `Customer Email: ${customerEmail}`,
+    `Notes: ${notes || 'None'}`,
+    ``,
+    `Ordered Components:`,
+    itemLines,
+    ``,
+    `Grand Total: ₹${total}`
+  ].join('\n');
+
+  try {
+    await mailTransporter.sendMail({
+      from: `"Roboventors Store" <${gmailUser}>`,
+      to: 'roboventors@roboventors.in',
+      cc: teacherEmail !== 'roboventors@roboventors.in' ? teacherEmail : undefined,
+      replyTo: customerEmail,
+      subject: `[Roboventors Store Order] ${customerName} — ₹${total}`,
+      text: orderText
+    });
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to email order.' });
+  }
 });
 
 app.post('/api/contact', async (req, res) => {
@@ -243,7 +429,7 @@ app.post('/api/contact', async (req, res) => {
       subject: `[Roboventors] ${subject}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`
     });
-    res.json({ ok: true, message: 'Mail sent to teacher.' });
+    res.json({ ok: true, message: 'Mail sent to Roboventor.' });
   } catch (err) {
     console.error('Mail error:', err.message || err);
     res.status(500).json({ error: err.message || 'Failed to send mail from server.' });
@@ -260,9 +446,8 @@ app.post('/api/chat', async (req, res) => {
     : typeof message === 'string' && message.trim()
       ? [{ role: 'user', content: message.trim() }]
       : null;
-  if (!rawMessages) {
-    return res.status(400).json({ error: 'Message is required.' });
-  }
+  if (!rawMessages) return res.status(400).json({ error: 'Message is required.' });
+
   const cleanedMessages = rawMessages
     .filter((m) => m && typeof m.content === 'string' && m.content.trim())
     .slice(-8)
@@ -270,9 +455,6 @@ app.post('/api/chat', async (req, res) => {
       role: ['system', 'user', 'assistant'].includes(m.role) ? m.role : 'user',
       content: m.content.trim()
     }));
-  if (cleanedMessages.length === 0) {
-    return res.status(400).json({ error: 'Message is required.' });
-  }
 
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -286,7 +468,7 @@ app.post('/api/chat', async (req, res) => {
         messages: [
           {
             role: 'system',
-            content: 'Give short, direct, and clear answers. Use 2-4 brief sentences or short bullet points unless asked for more detail.'
+            content: 'Give short, direct, and clear answers about Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Use 2-4 brief sentences.'
           },
           ...cleanedMessages
         ],
@@ -297,8 +479,7 @@ app.post('/api/chat', async (req, res) => {
     });
     const data = await response.json();
     if (!response.ok) {
-      const errMsg = data?.error?.message || 'Groq API request failed.';
-      return res.status(response.status).json({ error: errMsg });
+      return res.status(response.status).json({ error: data?.error?.message || 'Groq API request failed.' });
     }
     const reply = data?.choices?.[0]?.message?.content?.trim() || '';
     res.json({ ok: true, reply });

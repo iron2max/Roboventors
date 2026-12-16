@@ -1503,3 +1503,118 @@ body {
         display: none;
     }
 }
+
+/* NEW: Story Visuals & Distinct Transitions */
+.story-visual-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 22px;
+    align-items: center;
+}
+
+.story-visual-box svg {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    display: block;
+}
+
+@keyframes storySlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes storyFlipIn {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateX(-16deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg);
+    }
+}
+
+@keyframes storyZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.93);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.story-anim-slide {
+    animation: storySlideIn 0.35s ease;
+}
+
+.story-anim-flip {
+    animation: storyFlipIn 0.4s ease;
+}
+
+.story-anim-zoom {
+    animation: storyZoomIn 0.35s ease;
+}
+
+/* Electronic Components Store List */
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+}
+
+.component-row-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg-warm);
+    border: 1.5px solid var(--border-light);
+    border-left: 4px solid var(--orange);
+    border-radius: 12px;
+}
+
+.component-row-card strong {
+    color: var(--navy);
+    display: block;
+}
+
+.component-row-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.component-qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    font-family: inherit;
+    background: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+    .story-visual-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,5 +1,6 @@
 const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
 const AUTH_TOKEN_KEY = 'roboventors_token';
+const ADMIN_TOKEN_KEY = 'roboventors_admin_token';
 const GAME_DISCOUNT_KEY = 'roboventors_game_discounts';
 
 const PROMPTS = [
@@ -14,37 +15,74 @@ const DEFAULT_QUESTS = [
   { id: 2, title: 'Stop, Reverse & Turn', prompt: 'Show your robot stopping at an obstacle, reversing, and turning toward a clear path.' },
   { id: 3, title: 'Line Follower Track', prompt: 'Record your robot following a line around a curve.' },
   { id: 4, title: 'Edge-Safe Table Rover', prompt: 'Show your robot stopping before falling off a table edge.' },
-  { id: 5, title: 'Light-Seeking Bot', prompt: 'Guide your robot toward a bright light source.' },
-  { id: 6, title: 'Clap / Sound Trigger', prompt: 'Show your robot starting or changing behavior on a sound cue.' },
-  { id: 7, title: 'Servo Gripper Pick & Place', prompt: 'Record a servo gripper/arm picking up and moving an object.' },
-  { id: 8, title: 'Wireless Remote Control', prompt: 'Demonstrate remote steering and speed control.' },
-  { id: 9, title: 'Proximity Alert Guard', prompt: 'Show an alert trigger when someone approaches the sensor.' },
-  { id: 10, title: 'Autonomous Maze Solver', prompt: 'Record a full autonomous maze run.' }
+  { id: 5, title: 'Autonomous Maze Solver', prompt: 'Record a full autonomous run through a multi-turn maze.' }
 ];
 
 const LAB_LIFE_SLIDES = [
   {
     pill: '1 / 3 • Project Problems',
     pillClass: 'pill pill-orange',
+    animClass: 'story-anim-slide',
     title: 'Real Bugs & Fixes',
     body: 'During projects, things rarely work on the first try: loose jumper wires, low batteries, sensors reading the wrong distance, or code typos stall a build—and kids love hunting down the bug and watching the fix click!',
-    nextHint: 'Click to switch to "Work Together" →'
+    nextHint: 'Click to switch to "Work Together" →',
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C"/>
+      <rect x="34" y="42" width="66" height="46" rx="8" fill="#0A3A70" stroke="#FFB84D" stroke-width="3"/>
+      <circle cx="52" cy="65" r="7" fill="#38BDF8"/><circle cx="82" cy="65" r="7" fill="#38BDF8"/>
+      <path d="M100 65 C125 65, 120 45, 145 45" stroke="#F58220" stroke-width="4" stroke-dasharray="6 4"/>
+      <circle cx="152" cy="45" r="9" fill="#EF4444"/><path d="M148 41 L156 49 M156 41 L148 49" stroke="#FFF" stroke-width="2.5"/>
+      <rect x="122" y="82" width="62" height="28" rx="8" fill="#22C55E"/>
+      <path d="M138 96 L148 104 L168 88" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`
   },
   {
     pill: '2 / 3 • Teamwork',
     pillClass: 'pill pill-navy',
+    animClass: 'story-anim-flip',
     title: 'Work Together',
     body: 'One student wires the board while another checks the code or tests the frame. Teammates share spare parts, back each other up when things get tricky, and celebrate together when a tough build finally moves.',
-    nextHint: 'Click to switch to "Screen Time to Build Time" →'
+    nextHint: 'Click to switch to "Screen Time to Build Time" →',
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="18" width="192" height="114" rx="16" fill="#0A3A70"/>
+      <circle cx="66" cy="56" r="18" fill="#FFB84D"/><rect x="44" y="80" width="44" height="36" rx="12" fill="#F58220"/>
+      <circle cx="154" cy="56" r="18" fill="#38BDF8"/><rect x="132" y="80" width="44" height="36" rx="12" fill="#22C55E"/>
+      <rect x="92" y="64" width="36" height="28" rx="6" fill="#FFFFFF"/>
+      <circle cx="110" cy="78" r="7" fill="#03254C"/>
+      <path d="M84 74 L92 74 M128 74 L136 74" stroke="#FFB84D" stroke-width="4" stroke-linecap="round"/>
+    </svg>`
   },
   {
     pill: '3 / 3 • Lab Fun',
     pillClass: 'pill pill-gold',
+    animClass: 'story-anim-zoom',
     title: 'Screen Time to Build Time',
     body: 'Students trade passive screen scrolling for hands-on building—connecting real sensors, testing physical movement, and creating working robots they can proudly show off.',
-    nextHint: 'Click to switch back to "Real Bugs & Fixes" →'
+    nextHint: 'Click to switch back to "Real Bugs & Fixes" →',
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C"/>
+      <rect x="34" y="44" width="52" height="62" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M52 67 L68 75 L52 83 Z" fill="#94A3B8"/>
+      <path d="M96 75 L122 75 M114 67 L122 75 L114 83" stroke="#FFB84D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="132" y="46" width="56" height="48" rx="12" fill="#FFB84D"/>
+      <rect x="142" y="58" width="36" height="14" rx="7" fill="#03254C"/>
+      <circle cx="151" cy="65" r="3.5" fill="#38BDF8"/><circle cx="169" cy="65" r="3.5" fill="#38BDF8"/>
+      <circle cx="145" cy="104" r="9" fill="#F58220"/><circle cx="175" cy="104" r="9" fill="#F58220"/>
+    </svg>`
   }
 ];
+
+let storeComponents = [
+  { id: 'nano', name: 'Arduino Nano (CH340 / USB-C)', price: 320, desc: 'Compact breadboard-friendly microcontroller board' },
+  { id: 'uno', name: 'Arduino Uno R3 with Cable', price: 480, desc: 'Standard ATmega328P robotics & prototyping board' },
+  { id: 'esp32', name: 'ESP32 Wi-Fi + Bluetooth Dev Board', price: 450, desc: 'Dual-core IoT & wireless robot controller' },
+  { id: 'ultrasonic', name: 'HC-SR04 Ultrasonic Distance Sensor', price: 95, desc: 'Obstacle detection & eye-sensor module' },
+  { id: 'servo', name: 'SG90 Micro Servo Motor (9g)', price: 110, desc: '180° robotic arm & gripper actuator' },
+  { id: 'l298n', name: 'L298N Dual H-Bridge Motor Driver', price: 160, desc: 'Drives 2 DC gear motors with speed control' },
+  { id: 'ir', name: 'IR Obstacle / Line Follower Sensor', price: 65, desc: 'Ideal for line-following & edge-detection bots' },
+  { id: 'breadboard', name: '830-Point Breadboard + 40 Jumper Wires', price: 180, desc: 'Solderless circuit building kit' }
+];
+const componentQuantities = {};
 
 let promptIdx = 0;
 let currentUser = null;
@@ -61,7 +99,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
 /* Live Clock */
@@ -73,10 +111,7 @@ function updateLiveClock() {
   if (clockEl) clockEl.textContent = now.toLocaleTimeString([], { hour12: false });
   if (dateEl) dateEl.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   if (statusEl) {
-    const day = now.getDay();
-    statusEl.textContent = (day === 0 || day === 6)
-      ? 'Weekend Batch Active • Sat/Sun 11 AM–1 PM & 3 PM–5 PM'
-      : 'Weekday Batches (Mon/Wed/Fri) & Weekend Sat/Sun Open';
+    statusEl.textContent = 'Weekday (Mon/Wed/Fri) & Weekend (Sat/Sun) Batches Open';
   }
 }
 
@@ -107,7 +142,7 @@ function askAIWithCurrentPrompt() {
   }
 }
 
-/* Key Projects Carousel (Arrow Buttons + Left/Right Arrow Keys) */
+/* Key Projects Carousel */
 function moveProjectCarousel(direction) {
   const viewport = document.getElementById('projectCarouselViewport');
   const slides = document.querySelectorAll('.project-carousel-slide');
@@ -128,7 +163,7 @@ function moveProjectCarousel(direction) {
 
 document.addEventListener('keydown', (e) => {
   const tag = document.activeElement?.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   if (typeof gameRunning !== 'undefined' && gameRunning) return;
 
   const projSection = document.getElementById('key-projects');
@@ -137,35 +172,434 @@ document.addEventListener('keydown', (e) => {
   const inView = rect.top < window.innerHeight && rect.bottom > 0;
   if (!inView) return;
 
-  if (e.key === 'ArrowRight') {
-    moveProjectCarousel(1);
-  } else if (e.key === 'ArrowLeft') {
-    moveProjectCarousel(-1);
-  }
+  if (e.key === 'ArrowRight') moveProjectCarousel(1);
+  else if (e.key === 'ArrowLeft') moveProjectCarousel(-1);
 });
 
-/* Single Click-to-Switch Card (Real Bugs & Fixes -> Work Together -> Screen Time to Build Time) */
+/* Single Click-to-Switch Card with Distinct Visuals & Transitions */
 function advanceLabLifeCard() {
   labLifeIdx = (labLifeIdx + 1) % LAB_LIFE_SLIDES.length;
   const item = LAB_LIFE_SLIDES[labLifeIdx];
 
+  const cardEl = document.getElementById('labLifeSingleCard');
   const pillEl = document.getElementById('labLifePill');
   const titleEl = document.getElementById('labLifeTitle');
   const bodyEl = document.getElementById('labLifeBody');
+  const visualEl = document.getElementById('labLifeVisualBox');
   const hintEl = document.querySelector('#labLifeSingleCard .click-next-hint');
   const indicatorEl = document.getElementById('labLifeStepIndicator');
 
+  if (cardEl) {
+    cardEl.classList.remove('story-anim-slide', 'story-anim-flip', 'story-anim-zoom');
+    void cardEl.offsetWidth;
+    cardEl.classList.add(item.animClass);
+  }
   if (pillEl) {
     pillEl.className = item.pillClass;
     pillEl.textContent = item.pill;
   }
   if (titleEl) titleEl.textContent = item.title;
   if (bodyEl) bodyEl.textContent = item.body;
+  if (visualEl) visualEl.innerHTML = item.svg;
   if (hintEl) hintEl.textContent = item.nextHint;
   if (indicatorEl) indicatorEl.textContent = `${labLifeIdx + 1} of 3 • Click card to switch`;
 }
 
-/* Discounts (5% per game + 5% per completed quest) */
+/* Booking / Free Trial Form Modal */
+function openBookingModal(sessionType) {
+  const modal = document.getElementById('bookingModal');
+  const title = document.getElementById('bookingModalTitle');
+  const typeInput = document.getElementById('bookSessionType');
+  const statusEl = document.getElementById('bookingStatusMsg');
+  if (title) title.textContent = `Book: ${sessionType}`;
+  if (typeInput) typeInput.value = sessionType;
+  if (statusEl) statusEl.textContent = '';
+  if (modal) modal.classList.add('open');
+}
+
+async function submitBookingForm(event) {
+  event.preventDefault();
+  const sessionType = document.getElementById('bookSessionType')?.value.trim();
+  const studentName = document.getElementById('bookStudentName')?.value.trim();
+  const studentAge = document.getElementById('bookStudentAge')?.value.trim();
+  const parentPhone = document.getElementById('bookParentPhone')?.value.trim();
+  const parentEmail = document.getElementById('bookParentEmail')?.value.trim();
+  const preferredBatch = document.getElementById('bookPreferredBatch')?.value;
+  const notes = document.getElementById('bookNotes')?.value.trim();
+  const statusEl = document.getElementById('bookingStatusMsg');
+  const btn = document.getElementById('bookSubmitBtn');
+
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = 'Submitting booking...';
+
+  const messageBody = [
+    `Booking Type: ${sessionType}`,
+    `Student Name: ${studentName}`,
+    `Student Age/Grade: ${studentAge}`,
+    `Parent Phone: ${parentPhone}`,
+    `Parent Email: ${parentEmail}`,
+    `Preferred Batch: ${preferredBatch}`,
+    `Notes: ${notes || 'None'}`
+  ].join('\n');
+
+  try {
+    const res = await fetch(`${API_BASE}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: studentName,
+        email: parentEmail,
+        subject: `Class Booking: ${sessionType} (${studentName})`,
+        message: messageBody
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      if (statusEl) statusEl.textContent = 'Booking request sent! We will contact you shortly.';
+      showToast('Booking submitted!');
+      event.target.reset();
+      setTimeout(() => closeModal('bookingModal'), 1200);
+    } else {
+      if (statusEl) statusEl.textContent = data.error || 'Could not submit booking.';
+    }
+  } catch {
+    if (statusEl) statusEl.textContent = 'Network error submitting booking.';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* Electronic Components Store & Order */
+function renderComponentsStore() {
+  const container = document.getElementById('componentsListContainer');
+  if (!container) return;
+  container.innerHTML = storeComponents.map((c) => {
+    const qty = componentQuantities[c.id] || 0;
+    return `
+      <div class="component-row-card">
+        <div>
+          <strong>${c.name}</strong>
+          <p>${c.desc}</p>
+        </div>
+        <div class="component-qty-controls">
+          <span class="price" style="font-size:1.1rem;">₹${c.price}</span>
+          <button type="button" class="ctrl-btn" style="width:34px;height:34px;" onclick="changeComponentQty('${c.id}', -1)">-</button>
+          <strong style="min-width:22px; text-align:center;">${qty}</strong>
+          <button type="button" class="ctrl-btn" style="width:34px;height:34px;" onclick="changeComponentQty('${c.id}', 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateComponentsTotal();
+}
+
+function changeComponentQty(id, delta) {
+  componentQuantities[id] = Math.max(0, (componentQuantities[id] || 0) + delta);
+  renderComponentsStore();
+}
+
+function updateComponentsTotal() {
+  let total = 0;
+  storeComponents.forEach((c) => {
+    total += (componentQuantities[c.id] || 0) * c.price;
+  });
+  const el = document.getElementById('componentsOrderTotal');
+  if (el) el.textContent = `₹${total}`;
+}
+
+async function submitComponentOrder(event) {
+  event.preventDefault();
+  const name = document.getElementById('orderCustName')?.value.trim();
+  const phone = document.getElementById('orderCustPhone')?.value.trim();
+  const email = document.getElementById('orderCustEmail')?.value.trim();
+  const notes = document.getElementById('orderCustNotes')?.value.trim();
+  const statusEl = document.getElementById('componentOrderStatus');
+  const btn = document.getElementById('placeOrderBtn');
+
+  const selectedItems = storeComponents
+    .filter((c) => (componentQuantities[c.id] || 0) > 0)
+    .map((c) => ({
+      name: c.name,
+      price: c.price,
+      qty: componentQuantities[c.id],
+      subtotal: c.price * componentQuantities[c.id]
+    }));
+
+  if (selectedItems.length === 0) {
+    if (statusEl) statusEl.textContent = 'Please select at least 1 electronic component quantity above.';
+    showToast('Select at least 1 component first.');
+    return;
+  }
+
+  const grandTotal = selectedItems.reduce((sum, item) => sum + item.subtotal, 0);
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = 'Sending order to Roboventors...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/store/order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: email,
+        notes,
+        items: selectedItems,
+        total: grandTotal
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      if (statusEl) statusEl.textContent = 'Order sent to Roboventors! We will confirm availability & delivery soon.';
+      showToast('Component order sent!');
+      Object.keys(componentQuantities).forEach((k) => { componentQuantities[k] = 0; });
+      renderComponentsStore();
+      event.target.reset();
+    } else {
+      if (statusEl) statusEl.textContent = data.error || 'Could not send order.';
+    }
+  } catch {
+    if (statusEl) statusEl.textContent = 'Network error sending component order.';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* Public Testimonials with Photo Upload & Verification */
+function openTestimonialModal() {
+  document.getElementById('testimonialModal')?.classList.add('open');
+}
+
+async function loadPublicSiteContent() {
+  try {
+    const res = await fetch(`${API_BASE}/api/site-content`);
+    const data = await res.json();
+    if (!res.ok || !data.ok) return;
+
+    if (Array.isArray(data.testimonials) && data.testimonials.length > 0) {
+      const grid = document.getElementById('testimonialsGrid');
+      if (grid) {
+        data.testimonials.forEach((t) => {
+          const card = document.createElement('div');
+          card.className = 'card interactive-card';
+          card.innerHTML = `
+            ${t.photoUrl ? `<img src="${t.photoUrl}" alt="${t.author}" style="width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />` : ''}
+            <p>“${t.text}”</p>
+            <strong style="display: block; margin-top: 10px; color: var(--navy);">${t.author} (${t.role})</strong>
+          `;
+          grid.appendChild(card);
+        });
+      }
+    }
+
+    if (Array.isArray(data.gallery) && data.gallery.length > 0) {
+      const gGrid = document.getElementById('galleryGrid');
+      if (gGrid) {
+        data.gallery.forEach((g) => {
+          const card = document.createElement('div');
+          card.className = 'gallery-card interactive-card';
+          card.innerHTML = `<img src="${g.imageUrl}" alt="${g.title}" /><div class="gallery-info"><span class="pill pill-orange">${g.tag}</span><h4>${g.title}</h4><p>${g.desc}</p></div>`;
+          gGrid.prepend(card);
+        });
+      }
+    }
+
+    if (Array.isArray(data.components) && data.components.length > 0) {
+      storeComponents = [...storeComponents, ...data.components];
+      renderComponentsStore();
+    }
+  } catch {
+    // Fallback to static content if backend offline
+  }
+}
+
+async function submitTestimonial(event) {
+  event.preventDefault();
+  const author = document.getElementById('testiAuthor')?.value.trim();
+  const role = document.getElementById('testiRole')?.value;
+  const text = document.getElementById('testiText')?.value.trim();
+  const photoFile = document.getElementById('testiPhoto')?.files?.[0];
+  const statusEl = document.getElementById('testiStatusMsg');
+
+  const fd = new FormData();
+  fd.append('author', author);
+  fd.append('role', role);
+  fd.append('text', text);
+  if (photoFile) fd.append('photo', photoFile);
+
+  if (statusEl) statusEl.textContent = 'Submitting testimonial...';
+  try {
+    const res = await fetch(`${API_BASE}/api/testimonials`, {
+      method: 'POST',
+      body: fd
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      if (statusEl) statusEl.textContent = 'Submitted! Your testimonial will appear once verified by Roboventors.';
+      showToast('Testimonial sent for verification!');
+      event.target.reset();
+      setTimeout(() => closeModal('testimonialModal'), 1400);
+    } else {
+      if (statusEl) statusEl.textContent = data.error || 'Submission failed.';
+    }
+  } catch {
+    if (statusEl) statusEl.textContent = 'Network error submitting testimonial.';
+  }
+}
+
+/* Admin Console */
+function openAdminModal() {
+  document.getElementById('adminModal')?.classList.add('open');
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  if (token) {
+    document.getElementById('adminLoginBox').style.display = 'none';
+    document.getElementById('adminDashboardBox').style.display = 'block';
+    loadAdminData();
+  }
+}
+
+async function loginAdmin(event) {
+  event.preventDefault();
+  const password = document.getElementById('adminPassInput')?.value || '';
+  const statusEl = document.getElementById('adminLoginStatus');
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      if (statusEl) statusEl.textContent = data.error || 'Invalid admin password.';
+      return;
+    }
+    localStorage.setItem(ADMIN_TOKEN_KEY, data.adminToken);
+    document.getElementById('adminLoginBox').style.display = 'none';
+    document.getElementById('adminDashboardBox').style.display = 'block';
+    loadAdminData();
+  } catch {
+    if (statusEl) statusEl.textContent = 'Cannot reach server.';
+  }
+}
+
+function logoutAdmin() {
+  localStorage.removeItem(ADMIN_TOKEN_KEY);
+  document.getElementById('adminLoginBox').style.display = 'block';
+  document.getElementById('adminDashboardBox').style.display = 'none';
+}
+
+async function loadAdminData() {
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/overview`, {
+      headers: { 'x-admin-token': token }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      logoutAdmin();
+      return;
+    }
+
+    const qEl = document.getElementById('adminPendingQuests');
+    if (qEl) {
+      qEl.innerHTML = data.pendingQuests.length === 0
+        ? '<p>No pending quest videos.</p>'
+        : data.pendingQuests.map((item) => `
+            <div class="schedule-row" style="margin-bottom:8px;">
+              <div>
+                <strong>${item.userName} (${item.userEmail}) — Quest ${item.questId}</strong>
+                <span>${item.videoUrl ? `<a href="${item.videoUrl}" target="_blank">Watch Video ↗</a>` : 'Video uploaded'}</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="approveQuestVideo('${item.userId}', ${item.questId})">✓ Verify &amp; Grant 5% Off</button>
+            </div>
+          `).join('');
+    }
+
+    const tEl = document.getElementById('adminPendingTestimonials');
+    if (tEl) {
+      tEl.innerHTML = data.pendingTestimonials.length === 0
+        ? '<p>No pending testimonials.</p>'
+        : data.pendingTestimonials.map((t) => `
+            <div class="schedule-row" style="margin-bottom:8px;">
+              <div>
+                <strong>${t.author} (${t.role})</strong>
+                <span>${t.text}</span>
+                ${t.photoUrl ? `<br/><a href="${t.photoUrl}" target="_blank">View Attached Photo ↗</a>` : ''}
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="verifyTestimonial('${t.id}', true)">✓ Publish</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="verifyTestimonial('${t.id}', false)">✕ Reject</button>
+              </div>
+            </div>
+          `).join('');
+    }
+  } catch {
+    showToast('Failed to load admin items.');
+  }
+}
+
+async function approveQuestVideo(userId, questId) {
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  await fetch(`${API_BASE}/api/admin/quests/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+    body: JSON.stringify({ userId, questId })
+  });
+  showToast(`Verified Quest ${questId}!`);
+  loadAdminData();
+}
+
+async function verifyTestimonial(id, approve) {
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  await fetch(`${API_BASE}/api/admin/testimonials/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+    body: JSON.stringify({ id, approve })
+  });
+  showToast(approve ? 'Testimonial published!' : 'Testimonial removed.');
+  loadAdminData();
+}
+
+async function adminAddGalleryItem(event) {
+  event.preventDefault();
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  const fd = new FormData();
+  fd.append('title', document.getElementById('admProjTitle').value.trim());
+  fd.append('tag', document.getElementById('admProjTag').value.trim());
+  fd.append('desc', document.getElementById('admProjDesc').value.trim());
+  fd.append('image', document.getElementById('admProjImg').files[0]);
+
+  const res = await fetch(`${API_BASE}/api/admin/gallery`, {
+    method: 'POST',
+    headers: { 'x-admin-token': token },
+    body: fd
+  });
+  if (res.ok) {
+    showToast('Published project to gallery!');
+    event.target.reset();
+  }
+}
+
+async function adminAddStoreItem(event) {
+  event.preventDefault();
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  const res = await fetch(`${API_BASE}/api/admin/components`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+    body: JSON.stringify({
+      name: document.getElementById('admStoreName').value.trim(),
+      price: Number(document.getElementById('admStorePrice').value),
+      desc: document.getElementById('admStoreDesc').value.trim()
+    })
+  });
+  if (res.ok) {
+    showToast('Added component to store!');
+    event.target.reset();
+  }
+}
+
+/* Discounts & Account Sign In / Register / Log Out */
 function refreshTotalSavings() {
   const verifiedQuests = currentUser?.completedQuests?.length || 0;
   const gCount = gameDiscounts.size;
@@ -176,7 +610,6 @@ function refreshTotalSavings() {
   }
 }
 
-/* Persistent Account Sign In / Register */
 function openAccountModal(mode = 'login') {
   authTabMode = mode;
   const modal = document.getElementById('accountModal');
@@ -196,12 +629,22 @@ function closeModal(id) {
 function applyUserSession(user) {
   currentUser = user;
   const btn = document.getElementById('accountBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
   if (btn) {
-    btn.textContent = user ? `${user.name} (${user.completedQuests.length}/10 Quests)` : 'Sign In / Register';
+    btn.textContent = user ? `${user.name} (${user.completedQuests.length}/5 Quests)` : 'Sign In / Register';
   }
-  activeQuestId = Math.min(10, (user?.completedQuests?.length || 0) + 1);
+  if (logoutBtn) {
+    logoutBtn.style.display = user ? 'inline-flex' : 'none';
+  }
+  activeQuestId = Math.min(5, (user?.completedQuests?.length || 0) + 1);
   renderQuestsList();
   refreshTotalSavings();
+}
+
+function logoutUser() {
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  applyUserSession(null);
+  showToast('Logged out successfully.');
 }
 
 async function restoreUserSession() {
@@ -216,7 +659,7 @@ async function restoreUserSession() {
     });
     const data = await res.json();
     if (res.ok && data.ok) {
-      if (Array.isArray(data.quests) && data.quests.length === 10) quests = data.quests;
+      if (Array.isArray(data.quests) && data.quests.length === 5) quests = data.quests;
       applyUserSession(data.user);
     } else {
       localStorage.removeItem(AUTH_TOKEN_KEY);
@@ -257,7 +700,7 @@ async function saveAccount(event) {
   }
 }
 
-/* 10-Quest Progression */
+/* 5-Quest Progression */
 function renderQuestsList() {
   const container = document.getElementById('questListContainer');
   if (!container) return;
@@ -337,7 +780,7 @@ async function handleQuestVideoSubmit(event) {
   }
 }
 
-/* 3 Robot Games with Real Robot & Enemy Sprites + 5% Off Each */
+/* 3 Robot Games */
 const canvas = document.getElementById('roboCanvas');
 const ctx = canvas?.getContext('2d');
 const keysPressed = {};
@@ -622,10 +1065,8 @@ function gameStep() {
   requestAnimationFrame(gameStep);
 }
 
-/* Gallery & Store helpers */
+/* Gallery helpers */
 function openUploadModal() { document.getElementById('uploadModal')?.classList.add('open'); }
-function openProductModal() { document.getElementById('productModal')?.classList.add('open'); }
-function bookClass(label) { showToast(`Selected: ${label}`); }
 function prefillSchoolInquiry() {
   const subj = document.getElementById('mailSubject');
   if (subj) subj.value = 'School Partnership / Workshop Inquiry';
@@ -653,31 +1094,14 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-function addStoreProduct(event) {
-  event.preventDefault();
-  const name = document.getElementById('prodName')?.value.trim();
-  const badge = document.getElementById('prodBadge')?.value.trim();
-  const price = document.getElementById('prodPrice')?.value.trim();
-  const link = document.getElementById('prodLink')?.value.trim();
-  const desc = document.getElementById('prodDesc')?.value.trim();
-  if (!name || !badge || !price || !link || !desc) return;
-  const grid = document.getElementById('storeGrid');
-  if (grid) {
-    const card = document.createElement('div');
-    card.className = 'card interactive-card store-card';
-    card.innerHTML = `<div><div class="product-badge">${badge}</div><h3>${name}</h3><p>${desc}</p></div><div class="product-footer"><span class="price">${price}</span><a href="${link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy Now ↗</a></div>`;
-    grid.appendChild(card);
-  }
-  closeModal('productModal');
-  showToast('Added product!');
-}
-
 /* Init */
 updateLiveClock();
 setInterval(updateLiveClock, 1000);
 updateGameOverlayText();
 updateHud();
 renderQuestsList();
+renderComponentsStore();
 refreshTotalSavings();
 restoreUserSession();
+loadPublicSiteContent();
 gameStep();
