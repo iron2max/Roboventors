@@ -1,3 +1,4 @@
+// chat.js
 const chatHistory = [];
 const MAX_CHAT_HISTORY = 8;
 

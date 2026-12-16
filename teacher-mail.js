@@ -1,4 +1,5 @@
-const TEACHER_EMAIL = 'roboventors@roboventors.in';
+// teacher-mail.js
+const TEACHER_EMAIL = 'info@roboventors.in';
 
 function copyTeacherEmail() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
