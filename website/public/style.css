@@ -1,0 +1,756 @@
+/* ================================
+   ROBO VENTORS — MAIN STYLES
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #05070b;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    background: rgba(5, 7, 11, 0.85);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #00eaff;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: #b8c1cc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #00eaff;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.tour-button,
+.primary-button,
+.secondary-button,
+.submit-button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.tour-button {
+    background: #00eaff;
+    color: #020509;
+    padding: 11px 20px;
+    border-radius: 6px;
+}
+
+.tour-button:hover {
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #00eaff;
+    color: #020509;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.primary-button:hover {
+    box-shadow: 0 0 30px rgba(0, 234, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    padding: 14px 24px;
+    background: transparent;
+    color: white;
+    border: 1px solid #39434e;
+    border-radius: 6px;
+}
+
+.secondary-button:hover {
+    border-color: #00eaff;
+    color: #00eaff;
+}
+
+/* ================================
+   HERO
+================================ */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 130px 8% 80px;
+
+    background:
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(0, 234, 255, 0.13),
+            transparent 30%
+        ),
+        #05070b;
+
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #00eaff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 72px;
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -5px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #00eaff;
+    text-shadow:
+        0 0 15px rgba(0, 234, 255, 0.4),
+        0 0 40px rgba(0, 234, 255, 0.15);
+}
+
+.hero-text {
+    margin-top: 30px;
+    max-width: 560px;
+    color: #9ca8b5;
+    font-size: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+/* ================================
+   ROBOT
+================================ */
+
+.hero-robot {
+    position: relative;
+    width: 330px;
+    height: 400px;
+    margin-right: 5%;
+}
+
+.robot-head {
+    position: absolute;
+    top: 35px;
+    left: 65px;
+
+    width: 200px;
+    height: 150px;
+
+    background: #101820;
+    border: 2px solid #00eaff;
+    border-radius: 35px;
+
+    box-shadow:
+        0 0 30px rgba(0, 234, 255, 0.25),
+        inset 0 0 25px rgba(0, 234, 255, 0.08);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+}
+
+.robot-eye {
+    width: 25px;
+    height: 25px;
+
+    background: #00eaff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px #00eaff,
+        0 0 35px rgba(0, 234, 255, 0.5);
+
+    animation: blink 3s infinite;
+}
+
+.robot-body {
+    position: absolute;
+    top: 210px;
+    left: 45px;
+
+    width: 240px;
+    height: 150px;
+
+    background: #101820;
+    border: 2px solid #00eaff;
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 35px rgba(0, 234, 255, 0.2);
+}
+
+.robot-screen {
+    position: absolute;
+    top: 35px;
+    left: 70px;
+
+    width: 100px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #00eaff;
+    color: #00eaff;
+
+    font-weight: bold;
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 234, 255, 0.15);
+}
+
+.robot-arm {
+    position: absolute;
+
+    width: 25px;
+    height: 125px;
+
+    background: #101820;
+    border: 2px solid #00eaff;
+
+    border-radius: 20px;
+}
+
+.robot-arm-left {
+    top: 220px;
+    left: 5px;
+    transform: rotate(15deg);
+}
+
+.robot-arm-right {
+    top: 220px;
+    right: 5px;
+    transform: rotate(-15deg);
+}
+
+@keyframes blink {
+    0%, 45%, 50%, 100% {
+        opacity: 1;
+    }
+
+    47% {
+        opacity: 0.1;
+    }
+}
+
+/* ================================
+   SECTIONS
+================================ */
+
+.section {
+    padding: 120px 8%;
+    background: #080b10;
+}
+
+.section h2,
+.tech-lab h2,
+.contact-section h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.05;
+    margin-bottom: 55px;
+    max-width: 800px;
+}
+
+.section h2 span,
+.tech-lab h2 span,
+.contact-section h2 span {
+    color: #00eaff;
+}
+
+/* ================================
+   CARDS
+================================ */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.info-card,
+.course-card,
+.lab-card {
+    padding: 32px;
+
+    background: #0d1218;
+
+    border: 1px solid #202a34;
+    border-radius: 12px;
+
+    transition: 0.35s;
+}
+
+.info-card:hover,
+.course-card:hover,
+.lab-card:hover {
+    transform: translateY(-7px);
+    border-color: #00eaff;
+    box-shadow: 0 15px 40px rgba(0, 234, 255, 0.08);
+}
+
+.info-card small,
+.lab-card small {
+    color: #00eaff;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.info-card h3,
+.course-card h3,
+.lab-card h3 {
+    margin: 18px 0 12px;
+    font-size: 25px;
+}
+
+.info-card p,
+.course-card p,
+.lab-card p {
+    color: #8995a2;
+}
+
+/* ================================
+   COURSES
+================================ */
+
+.dark-section {
+    background: #05070b;
+}
+
+.course-card {
+    position: relative;
+}
+
+.course-card button {
+    margin-top: 25px;
+    padding: 10px 0;
+
+    background: none;
+    border: none;
+
+    color: #00eaff;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.featured-course {
+    border-color: #00eaff;
+    box-shadow: 0 0 30px rgba(0, 234, 255, 0.08);
+}
+
+.course-badge {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    padding: 5px 10px;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    color: #05070b;
+    background: #00eaff;
+
+    border-radius: 4px;
+}
+
+/* ================================
+   TECH LAB
+================================ */
+
+.tech-lab {
+    padding: 120px 8%;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 234, 255, 0.08),
+            transparent 30%
+        ),
+        #070a0f;
+}
+
+.lab-intro {
+    max-width: 750px;
+    margin-bottom: 60px;
+}
+
+.lab-intro > p:not(.eyebrow) {
+    color: #929eaa;
+    margin-bottom: 30px;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.lab-highlight {
+    border-color: #00eaff;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0, 234, 255, 0.1),
+            #0d1218
+        );
+}
+
+/* ================================
+   ABOUT
+================================ */
+
+.about-text {
+    max-width: 750px;
+    color: #929eaa;
+    font-size: 18px;
+}
+
+.stats {
+    display: flex;
+    gap: 80px;
+    margin-top: 60px;
+}
+
+.stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats strong {
+    font-size: 55px;
+    color: #00eaff;
+}
+
+.stats span {
+    color: #8995a2;
+}
+
+/* ================================
+   CONTACT
+================================ */
+
+.contact-section {
+    padding: 130px 8%;
+    text-align: center;
+    background: #05070b;
+}
+
+.contact-section h2 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-section p {
+    color: #8995a2;
+    margin-bottom: 20px;
+}
+
+.contact-section a {
+    color: #00eaff;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    padding: 35px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid #1b222b;
+
+    color: #6f7b87;
+}
+
+footer .logo {
+    color: white;
+}
+
+/* ================================
+   MODAL
+================================ */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    backdrop-filter: blur(8px);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 2000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 40px;
+
+    background: #0b1016;
+
+    border: 1px solid #00eaff;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 60px rgba(0, 234, 255, 0.15);
+}
+
+.modal-box h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.modal-box h2 span {
+    color: #00eaff;
+}
+
+.modal-box > p:not(.eyebrow) {
+    color: #8995a2;
+    margin-bottom: 25px;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: #00eaff;
+}
+
+/* ================================
+   FORM
+================================ */
+
+#tourForm {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#tourForm input,
+#tourForm textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    background: #06090d;
+
+    color: white;
+
+    border: 1px solid #26313c;
+    border-radius: 6px;
+
+    outline: none;
+
+    font-family: inherit;
+}
+
+#tourForm input:focus,
+#tourForm textarea:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.08);
+}
+
+#tourForm textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.submit-button {
+    padding: 14px;
+
+    background: #00eaff;
+    color: #020509;
+
+    border-radius: 6px;
+}
+
+.submit-button:hover {
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.4);
+}
+
+#formMessage {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 130px;
+    }
+
+    .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-robot {
+        margin: 60px 0 0;
+        transform: scale(0.8);
+    }
+
+    .card-grid,
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .hero h1 {
+        font-size: 52px;
+        letter-spacing: -3px;
+    }
+
+    .section,
+    .tech-lab,
+    .contact-section {
+        padding: 80px 6%;
+    }
+
+    .modal-box {
+        padding: 30px 20px;
+    }
+
+    .modal-box h2 {
+        font-size: 32px;
+    }
+}

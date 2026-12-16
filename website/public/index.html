@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RoboVentors | Robotics & Innovation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span>ROBO</span>VENTORS
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#courses">Courses</a>
+            <a href="#tech-lab">Tech Lab</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+            class="tour-button"
+            onclick="openTour()">
+            Free Tour
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+    <main>
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    // ROBOTICS • AI • INNOVATION
+                </p>
+
+                <h1>
+                    BUILD.
+                    <span>CODE.</span>
+                    INNOVATE.
+                </h1>
+
+                <p class="hero-text">
+                    Empowering young innovators to build
+                    the technology of tomorrow through
+                    hands-on robotics and engineering.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#courses"
+                       class="primary-button">
+                        Explore Courses
+                    </a>
+
+                    <button
+                        onclick="openTour()"
+                        class="secondary-button">
+                        Book a Free Tour →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROBOT -->
+            <div class="hero-robot">
+
+                <div class="robot-head">
+
+                    <div class="robot-eye"></div>
+                    <div class="robot-eye"></div>
+
+                </div>
+
+                <div class="robot-body">
+
+                    <div class="robot-screen">
+                        AI
+                    </div>
+
+                </div>
+
+                <div class="robot-arm robot-arm-left"></div>
+                <div class="robot-arm robot-arm-right"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+
+            <p class="eyebrow">// PROJECTS</p>
+
+            <h2>
+                From ideas to
+                <span>real robots.</span>
+            </h2>
+
+            <div class="card-grid">
+
+                <article class="info-card">
+
+                    <small>PROJECT 01</small>
+
+                    <h3>Humanoid Robotics</h3>
+
+                    <p>
+                        Explore mechanics, electronics,
+                        sensors and robotic control systems.
+                    </p>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <small>PROJECT 02</small>
+
+                    <h3>Smart Homes</h3>
+
+                    <p>
+                        Build intelligent automated
+                        environments using sensors,
+                        controllers and IoT.
+                    </p>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <small>PROJECT 03</small>
+
+                    <h3>Flying Aircraft</h3>
+
+                    <p>
+                        Learn about flight systems,
+                        electronics and autonomous
+                        control.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- COURSES -->
+        <section id="courses"
+                 class="section dark-section">
+
+            <p class="eyebrow">// COURSES</p>
+
+            <h2>
+                Learn robotics
+                <span>by building.</span>
+            </h2>
+
+            <div class="card-grid">
+
+                <article class="course-card">
+
+                    <h3>Beginner</h3>
+
+                    <p>
+                        Start your robotics journey with
+                        electronics, sensors,
+                        motors and programming.
+                    </p>
+
+                    <button>
+                        Learn More →
+                    </button>
+
+                </article>
+
+
+                <article class="course-card featured-course">
+
+                    <div class="course-badge">
+                        POPULAR
+                    </div>
+
+                    <h3>Advanced</h3>
+
+                    <p>
+                        Take your engineering skills
+                        further with advanced robotics,
+                        AI and automation.
+                    </p>
+
+                    <button>
+                        Learn More →
+                    </button>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <h3>Competition Prep</h3>
+
+                    <p>
+                        Design and build competition-ready
+                        robots while learning engineering
+                        strategies.
+                    </p>
+
+                    <button>
+                        Learn More →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECH LAB -->
+        <section id="tech-lab"
+                 class="tech-lab">
+
+            <div class="lab-intro">
+
+                <p class="eyebrow">
+                    // TECH-INNOVATION LAB
+                </p>
+
+                <h2>
+                    Where ideas become
+                    <span>working robots.</span>
+                </h2>
+
+                <p>
+                    Explore specialized spaces designed
+                    for robotics, electronics,
+                    fabrication, AI and innovation.
+                </p>
+
+                <button
+                    class="primary-button"
+                    onclick="openTour()">
+                    Book a Free Tour →
+                </button>
+
+            </div>
+
+
+            <div class="lab-grid">
+
+                <article class="lab-card">
+                    <small>01 // LZC</small>
+                    <h3>Laser Cutting</h3>
+                    <p>
+                        Precision cutting for prototypes
+                        and robotic components.
+                    </p>
+                </article>
+
+
+                <article class="lab-card">
+                    <small>02 // 3DP</small>
+                    <h3>3D Printing</h3>
+                    <p>
+                        Rapid prototyping and custom
+                        robot components.
+                    </p>
+                </article>
+
+
+                <article class="lab-card">
+                    <small>03 // FAB</small>
+                    <h3>Fabrication</h3>
+                    <p>
+                        Build physical structures using
+                        modern fabrication tools.
+                    </p>
+                </article>
+
+
+                <article class="lab-card">
+                    <small>04 // ELC</small>
+                    <h3>Electronics</h3>
+                    <p>
+                        Arduino, Raspberry Pi, sensors,
+                        circuits and soldering.
+                    </p>
+                </article>
+
+
+                <article class="lab-card lab-highlight">
+                    <small>05 // RAI</small>
+                    <h3>Robotics & AI</h3>
+                    <p>
+                        ROS, LiDAR, SLAM, machine vision,
+                        robotic systems and AI.
+                    </p>
+                </article>
+
+
+                <article class="lab-card">
+                    <small>06 // ARV</small>
+                    <h3>AR / VR</h3>
+                    <p>
+                        Immersive simulations and
+                        next-generation visualization.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about"
+                 class="section">
+
+            <p class="eyebrow">// ABOUT ROBOVENTORS</p>
+
+            <h2>
+                Creating the next generation
+                of <span>innovators.</span>
+            </h2>
+
+            <p class="about-text">
+                RoboVentors gives students the opportunity
+                to learn engineering through hands-on
+                robotics, experimentation and real-world
+                projects.
+            </p>
+
+            <div class="stats">
+
+                <div>
+                    <strong>3×</strong>
+                    <span>Avishkaar Gold</span>
+                </div>
+
+                <div>
+                    <strong>500+</strong>
+                    <span>Students</span>
+                </div>
+
+                <div>
+                    <strong>200+</strong>
+                    <span>Projects</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact"
+                 class="contact-section">
+
+            <p class="eyebrow">// CONTACT</p>
+
+            <h2>
+                Let's build something
+                <span>amazing.</span>
+            </h2>
+
+            <p>
+                Get in touch with the RoboVentors team.
+            </p>
+
+            <a href="mailto:hello@roboventors.in">
+                hello@roboventors.in
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="logo">
+            <span>ROBO</span>VENTORS
+        </div>
+
+        <p>
+            Build. Code. Innovate.
+        </p>
+
+        <p>
+            © 2026 RoboVentors
+        </p>
+
+    </footer>
+
+
+    <!-- FREE TOUR POPUP -->
+    <div id="tourModal"
+         class="modal">
+
+        <div class="modal-box">
+
+            <button
+                class="close-button"
+                onclick="closeTour()">
+                ×
+            </button>
+
+            <p class="eyebrow">// FREE TOUR</p>
+
+            <h2>
+                Visit the
+                <span>Tech Lab.</span>
+            </h2>
+
+            <p>
+                Fill in the form and our team
+                will contact you.
+            </p>
+
+
+            <form id="tourForm">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email address"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone number"
+                    required
+                >
+
+                <input
+                    type="date"
+                    name="date"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="students"
+                    placeholder="Number of students"
+                    min="1"
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Message (optional)">
+                </textarea>
+
+                <button
+                    type="submit"
+                    class="submit-button">
+                    Submit Tour Request →
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
