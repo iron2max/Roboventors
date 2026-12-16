@@ -26,7 +26,7 @@ const LAB_LIFE_SLIDES = [
     title: 'Real Bugs & Fixes',
     body: 'During projects, things rarely work on the first try: loose jumper wires, low batteries, sensors reading the wrong distance, or code typos stall a build—and kids love hunting down the bug and watching the fix click!',
     nextHint: 'Click to switch to "Work Together" →',
-    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
       <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C"/>
       <rect x="34" y="42" width="66" height="46" rx="8" fill="#0A3A70" stroke="#FFB84D" stroke-width="3"/>
       <circle cx="52" cy="65" r="7" fill="#38BDF8"/><circle cx="82" cy="65" r="7" fill="#38BDF8"/>
@@ -43,7 +43,7 @@ const LAB_LIFE_SLIDES = [
     title: 'Work Together',
     body: 'One student wires the board while another checks the code or tests the frame. Teammates share spare parts, back each other up when things get tricky, and celebrate together when a tough build finally moves.',
     nextHint: 'Click to switch to "Screen Time to Build Time" →',
-    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
       <rect x="14" y="18" width="192" height="114" rx="16" fill="#0A3A70"/>
       <circle cx="66" cy="56" r="18" fill="#FFB84D"/><rect x="44" y="80" width="44" height="36" rx="12" fill="#F58220"/>
       <circle cx="154" cy="56" r="18" fill="#38BDF8"/><rect x="132" y="80" width="44" height="36" rx="12" fill="#22C55E"/>
@@ -59,7 +59,7 @@ const LAB_LIFE_SLIDES = [
     title: 'Screen Time to Build Time',
     body: 'Students trade passive screen scrolling for hands-on building—connecting real sensors, testing physical movement, and creating working robots they can proudly show off.',
     nextHint: 'Click to switch back to "Real Bugs & Fixes" →',
-    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
       <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C"/>
       <rect x="34" y="44" width="52" height="62" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
       <path d="M52 67 L68 75 L52 83 Z" fill="#94A3B8"/>
@@ -73,14 +73,14 @@ const LAB_LIFE_SLIDES = [
 ];
 
 let storeComponents = [
-  { id: 'nano', name: 'Arduino Nano (CH340 / USB-C)', price: 320, desc: 'Compact breadboard-friendly microcontroller board' },
-  { id: 'uno', name: 'Arduino Uno R3 with Cable', price: 480, desc: 'Standard ATmega328P robotics & prototyping board' },
-  { id: 'esp32', name: 'ESP32 Wi-Fi + Bluetooth Dev Board', price: 450, desc: 'Dual-core IoT & wireless robot controller' },
-  { id: 'ultrasonic', name: 'HC-SR04 Ultrasonic Distance Sensor', price: 95, desc: 'Obstacle detection & eye-sensor module' },
-  { id: 'servo', name: 'SG90 Micro Servo Motor (9g)', price: 110, desc: '180° robotic arm & gripper actuator' },
-  { id: 'l298n', name: 'L298N Dual H-Bridge Motor Driver', price: 160, desc: 'Drives 2 DC gear motors with speed control' },
-  { id: 'ir', name: 'IR Obstacle / Line Follower Sensor', price: 65, desc: 'Ideal for line-following & edge-detection bots' },
-  { id: 'breadboard', name: '830-Point Breadboard + 40 Jumper Wires', price: 180, desc: 'Solderless circuit building kit' }
+  { id: 'nano', name: 'Arduino Nano (CH340 / USB-C)', price: 320, desc: 'Compact breadboard-friendly microcontroller board', imgUrl: 'lab-banner.jpeg' },
+  { id: 'uno', name: 'Arduino Uno R3 with Cable', price: 480, desc: 'Standard ATmega328P robotics & prototyping board', imgUrl: 'lab-banner.jpeg' },
+  { id: 'esp32', name: 'ESP32 Wi-Fi + Bluetooth Dev Board', price: 450, desc: 'Dual-core IoT & wireless robot controller', imgUrl: 'lab-banner.jpeg' },
+  { id: 'ultrasonic', name: 'HC-SR04 Ultrasonic Distance Sensor', price: 95, desc: 'Obstacle detection & eye-sensor module', imgUrl: 'robotic-hand-and-arm.jpeg' },
+  { id: 'servo', name: 'SG90 Micro Servo Motor (9g)', price: 110, desc: '180° robotic arm & gripper actuator', imgUrl: 'robotic-hand-and-arm.jpeg' },
+  { id: 'l298n', name: 'L298N Dual H-Bridge Motor Driver', price: 160, desc: 'Drives 2 DC gear motors with speed control', imgUrl: 'lab-shelves.jpeg' },
+  { id: 'ir', name: 'IR Obstacle / Line Follower Sensor', price: 65, desc: 'Ideal for line-following & edge-detection bots', imgUrl: 'lab-shelves.jpeg' },
+  { id: 'breadboard', name: '830-Point Breadboard + 40 Jumper Wires', price: 180, desc: 'Solderless circuit building kit', imgUrl: 'lab-banner.jpeg' }
 ];
 const componentQuantities = {};
 
@@ -205,26 +205,29 @@ function advanceLabLifeCard() {
   if (indicatorEl) indicatorEl.textContent = `${labLifeIdx + 1} of 3 • Click card to switch`;
 }
 
-/* Booking / Free Trial Form Modal */
-function openBookingModal(sessionType) {
+/* Free Trial Class Form Modal (Offline or Online selectable inside form) */
+function openBookingModal(sessionType = 'Free Trial Class') {
   const modal = document.getElementById('bookingModal');
   const title = document.getElementById('bookingModalTitle');
   const typeInput = document.getElementById('bookSessionType');
+  const modeSelect = document.getElementById('bookClassMode');
   const statusEl = document.getElementById('bookingStatusMsg');
-  if (title) title.textContent = `Book: ${sessionType}`;
+  if (title) title.textContent = sessionType;
   if (typeInput) typeInput.value = sessionType;
+  if (modeSelect) modeSelect.value = 'Offline Lab';
   if (statusEl) statusEl.textContent = '';
   if (modal) modal.classList.add('open');
 }
 
 async function submitBookingForm(event) {
   event.preventDefault();
-  const sessionType = document.getElementById('bookSessionType')?.value.trim();
+  const sessionType = document.getElementById('bookSessionType')?.value.trim() || 'Free Trial Class';
+  const classMode = document.getElementById('bookClassMode')?.value || 'Offline Lab';
+  const preferredBatch = document.getElementById('bookPreferredBatch')?.value || 'Weekday Batch (Mon / Wed / Fri)';
   const studentName = document.getElementById('bookStudentName')?.value.trim();
   const studentAge = document.getElementById('bookStudentAge')?.value.trim();
   const parentPhone = document.getElementById('bookParentPhone')?.value.trim();
   const parentEmail = document.getElementById('bookParentEmail')?.value.trim();
-  const preferredBatch = document.getElementById('bookPreferredBatch')?.value;
   const notes = document.getElementById('bookNotes')?.value.trim();
   const statusEl = document.getElementById('bookingStatusMsg');
   const btn = document.getElementById('bookSubmitBtn');
@@ -233,12 +236,13 @@ async function submitBookingForm(event) {
   if (statusEl) statusEl.textContent = 'Submitting booking...';
 
   const messageBody = [
-    `Booking Type: ${sessionType}`,
+    `Session: ${sessionType}`,
+    `Mode: ${classMode}`,
+    `Preferred Batch: ${preferredBatch}`,
     `Student Name: ${studentName}`,
     `Student Age/Grade: ${studentAge}`,
     `Parent Phone: ${parentPhone}`,
     `Parent Email: ${parentEmail}`,
-    `Preferred Batch: ${preferredBatch}`,
     `Notes: ${notes || 'None'}`
   ].join('\n');
 
@@ -249,14 +253,14 @@ async function submitBookingForm(event) {
       body: JSON.stringify({
         name: studentName,
         email: parentEmail,
-        subject: `Class Booking: ${sessionType} (${studentName})`,
+        subject: `${sessionType} (${classMode}) — ${studentName}`,
         message: messageBody
       })
     });
     const data = await res.json();
     if (res.ok && data.ok) {
-      if (statusEl) statusEl.textContent = 'Booking request sent! We will contact you shortly.';
-      showToast('Booking submitted!');
+      if (statusEl) statusEl.textContent = 'Free trial request sent! We will contact you shortly.';
+      showToast('Free trial booked!');
       event.target.reset();
       setTimeout(() => closeModal('bookingModal'), 1200);
     } else {
@@ -269,15 +273,17 @@ async function submitBookingForm(event) {
   }
 }
 
-/* Electronic Components Store & Order */
+/* Electronic Components Store & Order (With Image Slot per Component) */
 function renderComponentsStore() {
   const container = document.getElementById('componentsListContainer');
   if (!container) return;
   container.innerHTML = storeComponents.map((c) => {
     const qty = componentQuantities[c.id] || 0;
+    const imgSrc = c.imgUrl || 'lab-banner.jpeg';
     return `
       <div class="component-row-card">
-        <div>
+        <img src="${imgSrc}" alt="${c.name}" class="component-part-img" />
+        <div class="component-part-meta">
           <strong>${c.name}</strong>
           <p>${c.desc}</p>
         </div>
@@ -405,7 +411,11 @@ async function loadPublicSiteContent() {
     }
 
     if (Array.isArray(data.components) && data.components.length > 0) {
-      storeComponents = [...storeComponents, ...data.components];
+      const normalized = data.components.map((c) => ({
+        ...c,
+        imgUrl: c.imgUrl || 'lab-banner.jpeg'
+      }));
+      storeComponents = [...storeComponents, ...normalized];
       renderComponentsStore();
     }
   } catch {
@@ -590,6 +600,7 @@ async function adminAddStoreItem(event) {
     body: JSON.stringify({
       name: document.getElementById('admStoreName').value.trim(),
       price: Number(document.getElementById('admStorePrice').value),
+      imgUrl: document.getElementById('admStoreImg')?.value.trim() || 'lab-banner.jpeg',
       desc: document.getElementById('admStoreDesc').value.trim()
     })
   });

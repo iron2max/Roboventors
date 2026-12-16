@@ -4,329 +4,293 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Roboventors | Robotics, Coding &amp; Innovation</title>
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 144'%3E%3Crect x='57' y='4' width='6' height='16' rx='3' fill='%23F58220'/%3E%3Ccircle cx='60' cy='30' r='7' fill='%2303254C'/%3E%3Cpath d='M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z' fill='%2303254C'/%3E%3Cpath d='M60 49C40.7 49 25 64.1 25 82.5C25 94.6 31.8 105.2 42 111V115H78V111C88.2 105.2 95 94.6 95 82.5C95 64.1 79.3 49 60 49Z' fill='%23FFB84D'/%3E%3Crect x='32' y='66' width='56' height='24' rx='12' fill='%2303254C'/%3E%3Ccircle cx='46' cy='78' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='74' cy='78' r='6' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="style.css" />
+    <title>Roboventors — Turn Screen Time Into Build Time</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-
-    <!-- LIVE TIMINGS BAR -->
+    <!-- LIVE TIMINGS TICKER BAR & CLOCK -->
     <div class="live-ticker-bar">
         <div class="container ticker-inner">
             <div class="ticker-left">
                 <span class="pulse-dot"></span>
-                <span>LIVE CLOCK: <strong id="liveClock">--:--:--</strong></span>
+                <span id="liveClock">00:00:00</span>
                 <span class="divider">|</span>
                 <span id="liveDate">Loading date...</span>
             </div>
-            <div class="ticker-right" id="nextClassStatus">
-                Offline &amp; Online Robotics Sessions Open
+            <div class="ticker-right">
+                <span id="nextClassStatus">Weekday (Mon/Wed/Fri) &amp; Weekend (Sat/Sun) Batches Open</span>
             </div>
         </div>
     </div>
 
-    <!-- NAVBAR (CONSOLIDATED TO 7 LINKS) -->
+    <!-- NAVBAR -->
     <header class="navbar">
         <div class="container nav-container">
-            <a href="#home" class="brand">
-                <svg class="brand-logo" viewBox="0 0 120 144" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    aria-label="Roboventors Logo">
-                    <defs>
-                        <linearGradient id="rvGoldGrad" x1="25" y1="49" x2="95" y2="115" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFD07B" />
-                            <stop offset="100%" stop-color="#F58220" />
-                        </linearGradient>
-                    </defs>
-                    <rect x="57" y="4" width="6" height="16" rx="3" fill="#F58220" />
-                    <circle cx="60" cy="4" r="4" fill="#FFB84D" />
-                    <rect x="36" y="12" width="6" height="15" rx="3" transform="rotate(-35 36 12)" fill="#F58220" />
-                    <rect x="78" y="9" width="6" height="15" rx="3" transform="rotate(35 78 9)" fill="#F58220" />
-                    <rect x="24" y="29" width="14" height="5" rx="2.5" fill="#F58220" />
-                    <rect x="82" y="29" width="14" height="5" rx="2.5" fill="#F58220" />
-                    <circle cx="60" cy="30" r="7" fill="#03254C" />
-                    <rect x="57" y="34" width="6" height="12" fill="#03254C" />
-                    <path
-                        d="M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z"
-                        fill="#03254C" />
-                    <rect x="9" y="72" width="11" height="24" rx="5.5" fill="#F58220" />
-                    <rect x="100" y="72" width="11" height="24" rx="5.5" fill="#F58220" />
-                    <path
-                        d="M60 49C40.7 49 25 64.1 25 82.5C25 94.6 31.8 105.2 42 111V115H78V111C88.2 105.2 95 94.6 95 82.5C95 64.1 79.3 49 60 49Z"
-                        fill="url(#rvGoldGrad)" />
-                    <path d="M32 64C37.5 54.8 48 49 60 49C72 49 82.5 54.8 88 64H32Z" fill="#FFFFFF" opacity="0.9" />
-                    <rect x="32" y="66" width="56" height="24" rx="12" fill="#03254C" />
-                    <circle cx="46" cy="78" r="6" fill="#38BDF8" />
-                    <circle cx="44" cy="76" r="2" fill="#FFFFFF" />
-                    <circle cx="74" cy="78" r="6" fill="#38BDF8" />
-                    <circle cx="72" cy="76" r="2" fill="#FFFFFF" />
-                    <path d="M50 96C50 96 54.5 103 60 103C65.5 103 70 96 70 96H50Z" fill="#03254C" />
-                    <rect x="41" y="119" width="38" height="6" rx="3" fill="#03254C" />
-                    <rect x="45" y="128" width="30" height="6" rx="3" fill="#F58220" />
-                </svg>
-                <div class="brand-text">
+            <a href="#top" class="brand">
+                <img src="WhatsApp Image 2026-12-05 at 10.02.48 PM.jpeg" alt="Roboventors Logo"
+                    class="brand-logo-img" />
+                <span class="brand-text">
                     <span class="brand-title">Roboventors</span>
                     <span class="brand-sub">ROBOTICS LAB</span>
-                </div>
+                </span>
             </a>
 
-            <nav class="nav-links" id="navLinks">
+            <nav class="nav-links">
                 <a href="#classes">Classes</a>
-                <a href="#innovation-lab">Lab &amp; Projects</a>
-                <a href="#game">Robo Games</a>
-                <a href="#quests">Quests</a>
+                <a href="#lab">Tech Lab</a>
+                <a href="#key-projects">Key Projects</a>
+                <a href="#quests">5 Quests</a>
                 <a href="#social">Social</a>
-                <a href="#competitions">Competitions</a>
-                <a href="#contact-teacher">Contact Us</a>
+                <a href="#competitions">Avishkar</a>
+                <a href="#game">Robot Game</a>
+                <a href="#store">Store</a>
+                <a href="#contact-teacher">Contact</a>
             </nav>
 
             <div class="nav-actions">
-                <button id="accountBtn" type="button" class="btn btn-primary btn-sm"
-                    onclick="openAccountModal('login')">
-                    Sign In / Register
-                </button>
-                <button id="logoutBtn" type="button" class="btn btn-outline btn-sm" style="display:none;"
-                    onclick="logoutUser()">
-                    Log Out
-                </button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="openAdminModal()">
-                    Admin
-                </button>
+                <button type="button" id="accountBtn" class="btn btn-outline btn-sm"
+                    onclick="openAccountModal('login')">Sign In / Register</button>
+                <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" onclick="logoutUser()"
+                    style="display:none;">Log Out</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openAdminModal()">Admin</button>
+                <a href="#contact-teacher" class="btn btn-primary btn-sm">Book Class</a>
             </div>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <section id="home" class="hero">
+    <section id="top" class="hero">
         <div class="container hero-grid">
-            <div class="hero-content">
-                <span class="badge float-badge">⚡ Turn Screen Time Into Build Time</span>
-                <h1>Build Real <span class="highlight-orange">Bots</span> &amp; Bright <span
-                        class="highlight-gold">Ideas</span> with Robo.</h1>
+            <div>
+                <span class="badge float-badge">Offline &amp; Online Robotics Lab • 3× Avishkar Gold</span>
+                <h1>
+                    Turn <span class="highlight-orange">Screen Time</span> Into
+                    <span class="highlight-gold">Build Time</span>
+                </h1>
                 <p class="tagline-sub">
-                    <strong>Turn screen time into build time.</strong> Offline &amp; online classes, 3 robot games
-                    (<strong>5% off</strong> each), 5 video-verified quests (<strong>5% off</strong> each), and
-                    <strong>3× Avishkar Gold</strong> runs.
+                    Hands-on robotics, sensors, coding, 3D printing, and RC builds for curious students—at our lab or
+                    live online.
                 </p>
 
-                <div class="prompt-spotlight" id="promptSpotlight">
+                <div class="prompt-spotlight">
                     <div class="prompt-meta">
-                        <span class="pill pill-orange">💡 Next Prompt</span>
+                        <span class="pill pill-orange">Robo Spark Prompt</span>
                         <div class="prompt-controls">
-                            <button type="button" class="mini-link-btn" onclick="generateAiBuildIdea()">✨ AI
-                                Idea</button>
-                            <button type="button" class="mini-link-btn" onclick="cyclePromptManually()">Next Prompt
+                            <button type="button" class="mini-link-btn" onclick="cyclePromptManually()">Next Tip
                                 ↻</button>
+                            <button type="button" class="mini-link-btn" onclick="generateAiBuildIdea()">Random Build
+                                Idea ✨</button>
                         </div>
                     </div>
                     <p id="rotatingPromptText" class="prompt-text">
                         Build real bots and bright ideas with Robo — turn screen time into build time!
                     </p>
-                    <div class="prompt-actions">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="askAIWithCurrentPrompt()">Ask AI
-                            About This</button>
-                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="askAIWithCurrentPrompt()">
+                        Ask Roboventors AI About This →
+                    </button>
                 </div>
 
                 <div class="hero-buttons">
-                    <button type="button" class="btn btn-primary" onclick="openBookingModal('Free Trial Class')">🎓 Book
-                        a Free Trial Class</button>
-                    <a href="#quests" class="btn btn-secondary">Start Quest 1 (5% Off)</a>
-                    <a href="#store" class="btn btn-outline">Shop Kits &amp; Parts</a>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="openBookingModal('Free Trial Class')">
+                        Book Free Trial Class
+                    </button>
+                    <a href="#quests" class="btn btn-outline btn-lg">Start 5 Quests (Up to 25% Off)</a>
                 </div>
             </div>
 
             <div class="hero-card">
                 <div class="stat-box interactive-tilt">
-                    <h3>🏆 3× Avishkar Gold Medals</h3>
-                    <p>Proven competition builds tested across real challenges.</p>
+                    <h3>3× Avishkar Gold Winners</h3>
+                    <p>Proven competition builds across 2023, 2024, and 2025 with live sensor &amp; control execution.
+                    </p>
                 </div>
                 <div class="stat-box interactive-tilt">
-                    <h3>🎯 5 Quests · 5% Off Each</h3>
-                    <p>Start with the Object Avoider bot and verify each step by video.</p>
+                    <h3>Play, Build &amp; Earn Discounts</h3>
+                    <p>Score 150+ pts across 3 robot games and verify 5 video quests for up to 25% total savings.</p>
                 </div>
                 <div class="stat-box interactive-tilt">
-                    <h3>🎮 3 Robot Games · 5% Off Each</h3>
-                    <p>Pilot real robot sprites against drones, seekers, and sparks.</p>
+                    <h3>Real Lab Tools &amp; Kits</h3>
+                    <p>Work with microcontrollers, ultrasonic/IR sensors, servos, 3D printers, and custom DIY kits.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CLASSES SECTION -->
+    <!-- CLASSES & SCHEDULE SECTION -->
     <section id="classes" class="section bg-light-warm">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">Flexible Schedule &amp; Batches</span>
-                    <h2>Offline &amp; Online Classes</h2>
-                    <p>Choose <strong>Offline Lab</strong> or <strong>Live Online</strong> sessions across
-                        <strong>Weekday</strong> and <strong>Weekend</strong> batches.
-                    </p>
+                    <span class="section-tag">Learning Tracks</span>
+                    <h2>Classes &amp; Flexible Batches</h2>
+                    <p>Attend at our lab or join live online—pick your mode inside the Free Trial Class form.</p>
                 </div>
-                <button type="button" class="btn btn-primary" onclick="openBookingModal('Free Trial Class')">🎓 Book a
-                    Free Trial Class</button>
+                <button type="button" class="btn btn-primary btn-lg" onclick="openBookingModal('Free Trial Class')">
+                    Book Free Trial Class
+                </button>
             </div>
 
             <div class="classes-horizontal-row">
                 <div class="card interactive-card">
-                    <span class="pill pill-gold">Flexible Learning</span>
-                    <h3 style="margin-top: 10px;">Offline &amp; Online Modes</h3>
-                    <p style="margin-bottom: 14px;">Attend in person at our Tech Innovation Lab or join live online
-                        sessions with build kits.</p>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <button type="button" class="btn btn-primary btn-sm"
-                            onclick="openBookingModal('Offline Lab Session')">Book Offline</button>
-                        <button type="button" class="btn btn-outline btn-sm"
-                            onclick="openBookingModal('Live Online Session')">Book Online</button>
-                        <button type="button" class="btn btn-secondary btn-sm"
-                            onclick="openBookingModal('Free Trial Class')">Free Trial Class</button>
-                    </div>
-                </div>
-
-                <div class="card interactive-card">
-                    <span class="pill pill-navy">Batch Options</span>
-                    <h3 style="margin-top: 10px;">Weekday &amp; Weekend Batches</h3>
+                    <span class="pill pill-orange">Structured Tracks</span>
+                    <h3 style="margin-top: 12px; color: var(--navy);">Batch Timings</h3>
+                    <p style="color: var(--text-muted); margin-top: 6px;">Small-group guided sessions with real hardware
+                        and step-by-step projects.</p>
                     <div class="schedule-list">
                         <div class="schedule-row">
                             <div>
                                 <strong>Weekday Batch (Mon / Wed / Fri)</strong>
-                                <span>Hands-on lab &amp; live guided robotics sessions</span>
+                                <span>After-school robotics, electronics &amp; block/Python coding</span>
                             </div>
                         </div>
                         <div class="schedule-row">
                             <div>
                                 <strong>Weekend Batch (Sat &amp; Sun)</strong>
-                                <span>Deep-dive project builds, coding &amp; competition prep</span>
+                                <span>Extended build &amp; prototype sessions for busy school weeks</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="card interactive-card flexible-learning-card">
+                    <div>
+                        <span class="pill pill-navy">Offline + Online</span>
+                        <h3 style="margin-top: 12px; color: var(--navy);">Flexible Learning Box</h3>
+                        <p style="color: var(--text-muted); margin-top: 8px;">
+                            Learn in person at the Roboventors lab or join live online sessions from home. Click
+                            <strong>Book Free Trial Class</strong> below and choose Offline or Online right in the form.
+                        </p>
+                    </div>
+                    <div class="flexible-action-row">
+                        <button type="button" class="btn btn-primary btn-lg flexible-trial-btn"
+                            onclick="openBookingModal('Free Trial Class')">
+                            Book Free Trial Class →
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TECH INNOVATION LAB -->
-    <section id="innovation-lab" class="section bg-light-blue">
+    <!-- TECH INNOVATION LAB SECTION -->
+    <section id="lab" class="section bg-light-blue">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">Makerspace &amp; Fabrication</span>
+                    <span class="section-tag">Equipment &amp; Workspace</span>
                     <h2>Tech Innovation Lab</h2>
-                    <p>Hover over <strong>Laser Cutting</strong>, <strong>3D Printing</strong>, <strong>Vinyl
-                            Plotter</strong>, or <strong>Welding</strong> to flip and learn more about each tool.</p>
+                    <p>Hover or tap any tool card to see how students use it in class.</p>
                 </div>
-                <span class="pill pill-navy">Hover Tools to Flip ⇄</span>
             </div>
 
             <div class="lab-banner-card">
-                <img src="lab-room-wide.jpeg" alt="Roboventors Tech Innovation Lab" />
+                <img src="lab-banner.jpeg" alt="Roboventors Tech Innovation Lab" />
             </div>
 
             <div class="tool-grid">
                 <div class="flip-card lab-flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-inner">
-                        <div class="flip-face flip-front lab-tool-face">
-                            <div>
-                                <div class="tool-badge-row">
-                                    <span class="tool-icon">🔦</span>
-                                    <span class="pill pill-orange">Precision Cut</span>
-                                </div>
-                                <h3 class="lab-tool-heading">Laser Cutting</h3>
-                                <p>Precision cutting and engraving for custom acrylic panels, wooden frames, and
-                                    mechanical parts.</p>
-                            </div>
-                            <span class="flip-hint">Hover to learn more ⇄</span>
-                        </div>
-                        <div class="flip-face flip-back">
-                            <div>
-                                <span class="pill pill-gold">Tool Deep-Dive</span>
-                                <h3>Laser Cutting</h3>
-                                <p>Students convert 2D CAD sketches into exact chassis plates, gears, and sensor mounts
-                                    in minutes with clean repeatable edges.</p>
-                            </div>
-                            <span class="flip-hint">Move cursor away to flip back ⇄</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flip-card lab-flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-inner">
-                        <div class="flip-face flip-front lab-tool-face">
+                        <div class="flip-face">
                             <div>
                                 <div class="tool-badge-row">
                                     <span class="tool-icon">🖨️</span>
-                                    <span class="pill pill-navy">Additive Fab</span>
+                                    <span class="pill pill-navy">Prototyping</span>
                                 </div>
                                 <h3 class="lab-tool-heading">3D Printing</h3>
-                                <p>Custom 3D-printed brackets, robot enclosures, grippers, and humanoid components.</p>
+                                <p style="color: var(--text-muted);">Custom brackets, robot bodies, wheels, and mounts
+                                    printed in PLA.</p>
                             </div>
-                            <span class="flip-hint">Hover to learn more ⇄</span>
+                            <span class="flip-hint">Hover or tap to flip ↻</span>
                         </div>
                         <div class="flip-face flip-back">
                             <div>
-                                <span class="pill pill-gold">Tool Deep-Dive</span>
+                                <span class="pill pill-gold">In Action</span>
                                 <h3>3D Printing</h3>
-                                <p>Learners design 3D parts, slice layers, and print custom robotic fingers, servo
-                                    mounts, and CubeSat frames from scratch.</p>
+                                <p>Students turn CAD designs into physical robot chassis parts, mounts, and Otto-style
+                                    frames.</p>
                             </div>
-                            <span class="flip-hint">Move cursor away to flip back ⇄</span>
+                            <span class="flip-hint">Tap to flip back ↺</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="flip-card lab-flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-inner">
-                        <div class="flip-face flip-front lab-tool-face">
-                            <div>
-                                <div class="tool-badge-row">
-                                    <span class="tool-icon">✂️</span>
-                                    <span class="pill pill-gold">Decals &amp; Foil</span>
-                                </div>
-                                <h3 class="lab-tool-heading">Vinyl Plotter</h3>
-                                <p>Custom vinyl graphics, robot decals, team markings, and precision cutouts.</p>
-                            </div>
-                            <span class="flip-hint">Hover to learn more ⇄</span>
-                        </div>
-                        <div class="flip-face flip-back">
-                            <div>
-                                <span class="pill pill-gold">Tool Deep-Dive</span>
-                                <h3>Vinyl Plotter</h3>
-                                <p>Cuts crisp team emblems, sensor labels, and flexible mask templates so every
-                                    prototype looks competition-ready.</p>
-                            </div>
-                            <span class="flip-hint">Move cursor away to flip back ⇄</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flip-card lab-flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-inner">
-                        <div class="flip-face flip-front lab-tool-face">
+                        <div class="flip-face">
                             <div>
                                 <div class="tool-badge-row">
                                     <span class="tool-icon">⚡</span>
-                                    <span class="pill pill-navy">Metal Frame</span>
+                                    <span class="pill pill-orange">Controllers</span>
                                 </div>
-                                <h3 class="lab-tool-heading">Welding</h3>
-                                <p>Mentor-guided structural joining and frame fabrication for sturdy builds.</p>
+                                <h3 class="lab-tool-heading">Microcontrollers</h3>
+                                <p style="color: var(--text-muted);">Arduino Nano, Uno, and ESP32 boards for wired and
+                                    wireless control.</p>
                             </div>
-                            <span class="flip-hint">Hover to learn more ⇄</span>
+                            <span class="flip-hint">Hover or tap to flip ↻</span>
                         </div>
                         <div class="flip-face flip-back">
                             <div>
-                                <span class="pill pill-gold">Tool Deep-Dive</span>
-                                <h3>Welding</h3>
-                                <p>Under direct mentor supervision, students learn how heavy-duty metal frames are
-                                    joined for full-size rovers and rigs.</p>
+                                <span class="pill pill-gold">In Action</span>
+                                <h3>Microcontrollers</h3>
+                                <p>Read sensors, drive motors, and connect projects to Wi-Fi or Bluetooth.</p>
                             </div>
-                            <span class="flip-hint">Move cursor away to flip back ⇄</span>
+                            <span class="flip-hint">Tap to flip back ↺</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card lab-flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner">
+                        <div class="flip-face">
+                            <div>
+                                <div class="tool-badge-row">
+                                    <span class="tool-icon">👁️</span>
+                                    <span class="pill pill-gold">Sensing</span>
+                                </div>
+                                <h3 class="lab-tool-heading">Sensors &amp; Servos</h3>
+                                <p style="color: var(--text-muted);">Ultrasonic rangefinders, IR line sensors, motors,
+                                    and servo arms.</p>
+                            </div>
+                            <span class="flip-hint">Hover or tap to flip ↻</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div>
+                                <span class="pill pill-gold">In Action</span>
+                                <h3>Sensors &amp; Servos</h3>
+                                <p>Help robots detect obstacles, follow tracks, avoid edges, and move grippers.</p>
+                            </div>
+                            <span class="flip-hint">Tap to flip back ↺</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card lab-flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner">
+                        <div class="flip-face">
+                            <div>
+                                <div class="tool-badge-row">
+                                    <span class="tool-icon">✈️</span>
+                                    <span class="pill pill-navy">Aeromodelling</span>
+                                </div>
+                                <h3 class="lab-tool-heading">RC &amp; Rovers</h3>
+                                <p style="color: var(--text-muted);">Wheeled rovers, robotic arms, and RC aircraft build
+                                    sessions.</p>
+                            </div>
+                            <span class="flip-hint">Hover or tap to flip ↻</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div>
+                                <span class="pill pill-gold">In Action</span>
+                                <h3>RC &amp; Rovers</h3>
+                                <p>Test balance, steering, thrust, and field readiness through real builds.</p>
+                            </div>
+                            <span class="flip-hint">Tap to flip back ↺</span>
                         </div>
                     </div>
                 </div>
@@ -334,150 +298,118 @@
         </div>
     </section>
 
-    <!-- KEY PROJECTS -->
-    <section id="key-projects" class="section bg-white-section" tabindex="0">
+    <!-- KEY PROJECTS CAROUSEL SECTION -->
+    <section id="key-projects" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">Featured Builds</span>
-                    <h2>Key Projects</h2>
-                    <p>Use <strong>◀ / ▶ arrows</strong> (or keyboard Left/Right keys) to switch projects, and
-                        <strong>hover or click</strong> any project card to flip for full build details.
-                    </p>
+                    <span class="section-tag">Student Builds</span>
+                    <h2>Key Lab Projects</h2>
+                    <p>Flip cards for build details or use the arrows / left &amp; right keys to browse.</p>
                 </div>
                 <div class="carousel-nav-controls">
-                    <span id="projectCounterPill" class="pill pill-navy">1 / 5</span>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="moveProjectCarousel(-1)"
-                        aria-label="Previous Project">◀ Prev</button>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="moveProjectCarousel(1)"
-                        aria-label="Next Project">Next ▶</button>
+                    <span id="projectCounterPill" class="pill pill-navy">1 / 4</span>
+                    <button type="button" class="ctrl-btn" onclick="moveProjectCarousel(-1)"
+                        aria-label="Previous project">◀</button>
+                    <button type="button" class="ctrl-btn" onclick="moveProjectCarousel(1)"
+                        aria-label="Next project">▶</button>
                 </div>
             </div>
 
-            <div class="project-carousel-viewport" id="projectCarouselViewport">
-                <div class="project-carousel-track" id="projectCarouselTrack">
+            <div id="projectCarouselViewport" class="project-carousel-viewport">
+                <div class="project-carousel-track">
                     <div class="flip-card project-carousel-slide" onclick="this.classList.toggle('flipped')">
                         <div class="flip-inner">
-                            <div class="flip-face flip-front project-photo-face">
-                                <img src="humanoid-robot.jpeg" alt="Humanoid Robot" />
+                            <div class="flip-face project-photo-face">
+                                <img src="robotic-hand-and-arm.jpeg" alt="Robotic Hand and Arm" />
                                 <div class="project-photo-body">
                                     <div>
-                                        <span class="pill pill-orange">Robotics</span>
-                                        <h3>Humanoid Robot</h3>
-                                        <p>Articulated humanoid and robotic hand builds with multi-servo motion.</p>
+                                        <span class="pill pill-orange">Actuators</span>
+                                        <h3>Robotic Hand &amp; Arm</h3>
+                                        <p>Multi-joint mechanical arm and finger linkages controlled by servos.</p>
                                     </div>
-                                    <span class="flip-hint">Hover or click to flip &amp; know more ⇄</span>
+                                    <span class="flip-hint">Tap card for specs ↻</span>
                                 </div>
                             </div>
                             <div class="flip-face flip-back">
                                 <div>
-                                    <span class="pill pill-gold">Humanoid Details</span>
-                                    <h3>Humanoid Robot</h3>
-                                    <p>Built with 3D-printed joints, high-torque servo motors, ultrasonic vision, and
-                                        programmable limb sequences for wave, walk, and grip actions.</p>
+                                    <span class="pill pill-gold">Build Notes</span>
+                                    <h3>Robotic Hand &amp; Arm</h3>
+                                    <p>Focuses on angle calibration, linkage geometry, and smooth motion control.</p>
                                 </div>
-                                <span class="flip-hint">Hover away or click to flip back ⇄</span>
+                                <span class="flip-hint">Tap to flip back ↺</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flip-card project-carousel-slide" onclick="this.classList.toggle('flipped')">
                         <div class="flip-inner">
-                            <div class="flip-face flip-front project-photo-face">
-                                <img src="smart-home-fan.jpeg" alt="Smart Home Automation" />
+                            <div class="flip-face project-photo-face">
+                                <img src="lab-shelves.jpeg" alt="Rovers and Humanoids" />
                                 <div class="project-photo-body">
                                     <div>
-                                        <span class="pill pill-gold">IoT &amp; Sensors</span>
-                                        <h3>Smart Home Automation</h3>
-                                        <p>Automated switches, fan/light triggers, and sensor-driven home modules.</p>
+                                        <span class="pill pill-gold">Mobility</span>
+                                        <h3>Rovers &amp; Humanoids</h3>
+                                        <p>Custom wheeled rovers and biped/humanoid models built on lab shelves.</p>
                                     </div>
-                                    <span class="flip-hint">Hover or click to flip &amp; know more ⇄</span>
+                                    <span class="flip-hint">Tap card for specs ↻</span>
                                 </div>
                             </div>
                             <div class="flip-face flip-back">
                                 <div>
-                                    <span class="pill pill-gold">IoT Details</span>
-                                    <h3>Smart Home Automation</h3>
-                                    <p>Students wire relays, IR/temperature sensors, and microcontrollers to trigger
-                                        fans, lights, and security alerts automatically.</p>
+                                    <span class="pill pill-gold">Build Notes</span>
+                                    <h3>Rovers &amp; Humanoids</h3>
+                                    <p>Combines motor drivers, battery packs, sensor mounting, and test runs.</p>
                                 </div>
-                                <span class="flip-hint">Hover away or click to flip back ⇄</span>
+                                <span class="flip-hint">Tap to flip back ↺</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flip-card project-carousel-slide" onclick="this.classList.toggle('flipped')">
                         <div class="flip-inner">
-                            <div class="flip-face flip-front project-photo-face">
-                                <img src="cubesat-and-lab-gear.jpeg" alt="CubeSat" />
+                            <div class="flip-face project-photo-face">
+                                <img src="school-plane-testing.jpeg" alt="RC Plane Demo" />
                                 <div class="project-photo-body">
                                     <div>
-                                        <span class="pill pill-navy">Aerospace</span>
-                                        <h3>CubeSat</h3>
-                                        <p>Compact satellite payload models focused on power and sensor telemetry.</p>
+                                        <span class="pill pill-navy">Aeromodelling</span>
+                                        <h3>RC Plane &amp; Glider Builds</h3>
+                                        <p>Lightweight airframe assembly and outdoor flight testing with students.</p>
                                     </div>
-                                    <span class="flip-hint">Hover or click to flip &amp; know more ⇄</span>
+                                    <span class="flip-hint">Tap card for specs ↻</span>
                                 </div>
                             </div>
                             <div class="flip-face flip-back">
                                 <div>
-                                    <span class="pill pill-gold">CubeSat Details</span>
-                                    <h3>CubeSat Payload</h3>
-                                    <p>A 1U-style miniature satellite frame carrying altitude, temperature, and
-                                        orientation sensors that beam live telemetry to a ground station.</p>
+                                    <span class="pill pill-gold">Build Notes</span>
+                                    <h3>RC Plane &amp; Glider Builds</h3>
+                                    <p>Teaches center of gravity, control surfaces, and pre-flight checks.</p>
                                 </div>
-                                <span class="flip-hint">Hover away or click to flip back ⇄</span>
+                                <span class="flip-hint">Tap to flip back ↺</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flip-card project-carousel-slide" onclick="this.classList.toggle('flipped')">
                         <div class="flip-inner">
-                            <div class="flip-face flip-front project-photo-face">
-                                <img src="drone-and-rover-frame.jpeg" alt="Drone" />
+                            <div class="flip-face project-photo-face">
+                                <img src="lab-banner.jpeg" alt="Sensor & Automation Bots" />
                                 <div class="project-photo-body">
                                     <div>
-                                        <span class="pill pill-gold">UAV</span>
-                                        <h3>Drone</h3>
-                                        <p>Multi-rotor frame assembly, motor/ESC setup, and flight control basics.</p>
+                                        <span class="pill pill-orange">Automation</span>
+                                        <h3>Obstacle &amp; Line Bots</h3>
+                                        <p>Autonomous bots that react to distance and surface contrast in real time.</p>
                                     </div>
-                                    <span class="flip-hint">Hover or click to flip &amp; know more ⇄</span>
+                                    <span class="flip-hint">Tap card for specs ↻</span>
                                 </div>
                             </div>
                             <div class="flip-face flip-back">
                                 <div>
-                                    <span class="pill pill-gold">Drone Details</span>
-                                    <h3>Drone &amp; Rover Systems</h3>
-                                    <p>Covers brushless motor calibration, propeller balance, gyro stabilization, and
-                                        safe tethered flight plus rover chassis testing.</p>
+                                    <span class="pill pill-gold">Build Notes</span>
+                                    <h3>Obstacle &amp; Line Bots</h3>
+                                    <p>Core project for Quest 1–5 video verification and competition prep.</p>
                                 </div>
-                                <span class="flip-hint">Hover away or click to flip back ⇄</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flip-card project-carousel-slide" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-inner">
-                            <div class="flip-face flip-front project-photo-face">
-                                <img src="school-plane-team.jpeg" alt="Flying Plane" />
-                                <div class="project-photo-body">
-                                    <div>
-                                        <span class="pill pill-orange">Aeromodelling</span>
-                                        <h3>Flying Plane</h3>
-                                        <p>Lightweight fixed-wing aircraft builds exploring wing lift and flight
-                                            testing.</p>
-                                    </div>
-                                    <span class="flip-hint">Hover or click to flip &amp; know more ⇄</span>
-                                </div>
-                            </div>
-                            <div class="flip-face flip-back">
-                                <div>
-                                    <span class="pill pill-gold">Plane Details</span>
-                                    <h3>RC &amp; Glider Flying Plane</h3>
-                                    <p>Teams shape foam-board airfoils, balance center of gravity, link control
-                                        surfaces, and test outdoor glide and powered flight.</p>
-                                </div>
-                                <span class="flip-hint">Hover away or click to flip back ⇄</span>
+                                <span class="flip-hint">Tap to flip back ↺</span>
                             </div>
                         </div>
                     </div>
@@ -486,27 +418,26 @@
         </div>
     </section>
 
-    <!-- PROJECT PROBLEMS, TEAMWORK & LAB FUN (WITH VISUALS & CUSTOM TRANSITIONS) -->
-    <section id="lab-life" class="section bg-light-orange">
+    <!-- LAB LIFE CLICK-TO-SWITCH CARD -->
+    <section class="section bg-light-warm">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">Inside The Builds</span>
-                    <h2>Project Problems, Teamwork &amp; Lab Fun</h2>
-                    <p>Click the card below to step from <strong>Real Bugs &amp; Fixes</strong> → <strong>Work
-                            Together</strong> → <strong>Screen Time to Build Time</strong>.</p>
+                    <span class="section-tag">How Students Learn</span>
+                    <h2>Inside Roboventors Lab Life</h2>
+                    <p>Click the card below to cycle through what happens during build sessions.</p>
                 </div>
                 <span id="labLifeStepIndicator" class="pill pill-navy">1 of 3 • Click card to switch</span>
             </div>
 
-            <div id="labLifeSingleCard" class="single-story-card story-anim-slide" onclick="advanceLabLifeCard()"
-                role="button" tabindex="0">
+            <div id="labLifeSingleCard" class="single-story-card" onclick="advanceLabLifeCard()">
                 <div class="single-story-top">
                     <span id="labLifePill" class="pill pill-orange">1 / 3 • Project Problems</span>
                     <span class="click-next-hint">Click to switch to "Work Together" →</span>
                 </div>
-                <div class="story-visual-grid">
-                    <div id="labLifeVisualBox" class="story-visual-box">
+                <div
+                    style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; align-items: center;">
+                    <div id="labLifeVisualBox">
                         <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C" />
                             <rect x="34" y="42" width="66" height="46" rx="8" fill="#0A3A70" stroke="#FFB84D"
@@ -526,10 +457,8 @@
                         <h3 id="labLifeTitle">Real Bugs &amp; Fixes</h3>
                         <p id="labLifeBody">
                             During projects, things rarely work on the first try: loose jumper wires, low batteries,
-                            sensors
-                            reading the wrong distance, or code typos stall a build—and kids love hunting down the bug
-                            and
-                            watching the fix click!
+                            sensors reading the wrong distance, or code typos stall a build—and kids love hunting down
+                            the bug and watching the fix click!
                         </p>
                     </div>
                 </div>
@@ -537,15 +466,16 @@
         </div>
     </section>
 
-    <!-- 3 ROBOT GAMES -->
+    <!-- ROBOT GAME & 5% OFF REWARD SECTION -->
     <section id="game" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <span class="section-tag">3 Robot Games · 5% Off Each</span>
-                    <h2>Robo Games (Switch with ◀ / ▶)</h2>
-                    <p>Drive a tracked robot against enemy drones, seeker bots, and sparks. Score <strong>150
-                            pts</strong> per game for <strong>5% OFF</strong>.</p>
+                    <span class="section-tag">Play &amp; Save</span>
+                    <h2>Robot Arcade — 5% Off Per Game</h2>
+                    <p>Switch between 3 robot games with <strong>◀ / ▶</strong> before starting and score
+                        <strong>150+ points</strong> in a game to unlock <strong>5% off</strong>.
+                    </p>
                 </div>
                 <div class="game-scoreboard">
                     <div class="score-pill">Score: <strong id="gameScore">0</strong></div>
@@ -556,48 +486,63 @@
 
             <div class="game-arena-card">
                 <div class="canvas-wrapper">
-                    <canvas id="roboCanvas" width="860" height="420"></canvas>
-                    <div class="game-overlay" id="gameOverlay">
+                    <canvas id="roboCanvas" width="840" height="390"></canvas>
+                    <div id="gameOverlay" class="game-overlay">
                         <h3 id="overlayTitle">🤖 Bot Arena (Enemy Drones) — 5% Off Reward</h3>
-                        <p id="overlaySubtitle">Use <strong>◀ / ▶</strong> before starting to switch games •
-                            <strong>WASD / Arrows</strong> to drive • <strong>SPACE</strong> to fire/boost • Reach
-                            <strong>150 pts</strong> for <strong>5% OFF</strong>
+                        <p id="overlaySubtitle">
+                            Use <strong>◀ / ▶</strong> before starting to switch games • <strong>WASD / Arrows</strong>
+                            to
+                            drive • <strong>SPACE</strong> to fire/boost • Reach <strong>150 pts</strong> for <strong>5%
+                                OFF</strong>
                         </p>
-                        <button type="button" class="btn btn-primary btn-lg" onclick="startGame()">Start
-                            Mission</button>
+                        <button type="button" class="btn btn-primary btn-lg" onclick="startGame()">Start Game</button>
                     </div>
                 </div>
 
                 <div class="game-controls-bar">
                     <div class="dpad">
                         <button type="button" class="ctrl-btn" onmousedown="setKey('ArrowUp', true)"
-                            onmouseup="setKey('ArrowUp', false)">▲</button>
+                            onmouseup="setKey('ArrowUp', false)" onmouseleave="setKey('ArrowUp', false)"
+                            ontouchstart="setKey('ArrowUp', true)" ontouchend="setKey('ArrowUp', false)">▲</button>
                         <div class="dpad-mid">
                             <button type="button" class="ctrl-btn" onmousedown="setKey('ArrowLeft', true)"
-                                onmouseup="setKey('ArrowLeft', false)">◀</button>
+                                onmouseup="setKey('ArrowLeft', false)" onmouseleave="setKey('ArrowLeft', false)"
+                                ontouchstart="setKey('ArrowLeft', true)"
+                                ontouchend="setKey('ArrowLeft', false)">◀</button>
                             <button type="button" class="ctrl-btn" onmousedown="setKey('ArrowDown', true)"
-                                onmouseup="setKey('ArrowDown', false)">▼</button>
+                                onmouseup="setKey('ArrowDown', false)" onmouseleave="setKey('ArrowDown', false)"
+                                ontouchstart="setKey('ArrowDown', true)"
+                                ontouchend="setKey('ArrowDown', false)">▼</button>
                             <button type="button" class="ctrl-btn" onmousedown="setKey('ArrowRight', true)"
-                                onmouseup="setKey('ArrowRight', false)">▶</button>
+                                onmouseup="setKey('ArrowRight', false)" onmouseleave="setKey('ArrowRight', false)"
+                                ontouchstart="setKey('ArrowRight', true)"
+                                ontouchend="setKey('ArrowRight', false)">▶</button>
                         </div>
                     </div>
+
                     <div class="turbo-panel">
                         <div class="energy-bar-wrap">
-                            <span>Turbo Energy</span>
+                            <span>Turbo / Pulse Energy</span>
                             <div class="energy-track">
-                                <div class="energy-fill" id="turboBar"></div>
+                                <div id="turboBar" class="energy-fill"></div>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-secondary" onmousedown="setKey('Space', true)"
-                            onmouseup="setKey('Space', false)">⚡ TURBO / FIRE (SPACE)</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onmousedown="setKey('Space', true)"
+                            onmouseup="setKey('Space', false)">
+                            Fire / Boost (Space)
+                        </button>
+                        <span id="totalSavingsBadge" class="pill pill-gold">
+                            Total Savings: 0% OFF (0% Games · 0% Verified Quests)
+                        </span>
                     </div>
                 </div>
 
                 <div class="coupon-unlock-box">
                     <div>
-                        <strong>🎟️ 5% Off Game Reward</strong>
-                        <p id="couponStatusText">Reach <strong>150 pts</strong> in a game to unlock <strong>5%
-                                OFF</strong> (up to 15% across the 3 games).</p>
+                        <strong>Game Discount Code</strong>
+                        <p id="couponStatusText" style="font-size: 0.95rem; color: var(--text-muted);">
+                            Score 150 points in any game mode to unlock a 5% off coupon code.
+                        </p>
                     </div>
                     <div class="coupon-actions">
                         <span id="unlockedCouponCode" class="coupon-badge coupon-locked">LOCKED</span>
@@ -785,7 +730,7 @@
         </div>
     </section>
 
-    <!-- TESTIMONIALS (WITH DIRECT SUBMISSION + PHOTO UPLOAD + ADMIN VERIFICATION) -->
+    <!-- TESTIMONIALS -->
     <section id="testimonials" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
@@ -860,14 +805,14 @@
         </div>
     </section>
 
-    <!-- STORE (KITS + ELECTRONIC COMPONENTS ORDER LIST) -->
+    <!-- STORE (KITS + ELECTRONIC COMPONENTS WITH IMAGE SLOTS) -->
     <section id="store" class="section bg-white-section">
         <div class="container">
             <div class="section-header">
                 <div>
                     <span class="section-tag">Products &amp; Electronics</span>
                     <h2>Roboventors Store</h2>
-                    <p>Order complete DIY kits or select electronic components with quantities below.</p>
+                    <p>Order complete DIY kits or pick quantities from our electronic components list below.</p>
                 </div>
                 <span class="pill pill-navy">Components Sent Directly to Roboventors</span>
             </div>
@@ -917,8 +862,7 @@
                     <div>
                         <span class="pill pill-orange">Electronic Components Store</span>
                         <h3 style="margin-top: 8px; font-size: 1.5rem;">Order Electronic Components</h3>
-                        <p>Select quantities for boards &amp; sensors—your itemized order list is emailed to
-                            Roboventors.</p>
+                        <p>Select quantities for any parts you need—your order is emailed straight to Roboventors.</p>
                     </div>
                     <div class="score-pill">
                         Estimated Total: <strong id="componentsOrderTotal">₹0</strong>
@@ -957,47 +901,72 @@
         </div>
     </section>
 
-    <!-- CONTACT US -->
+    <!-- CONTACT US + RIGHT-SIDE GOOGLE MAP DIRECTIONS -->
     <section id="contact-teacher" class="section bg-light-blue">
         <div class="container">
             <div class="section-header">
                 <div>
                     <span class="section-tag">Roboventors Contact</span>
                     <h2>Contact Us — Send Mail to Roboventors</h2>
+                    <p>Send a message directly or open Google Maps on the right for directions to our lab.</p>
                 </div>
                 <button type="button" class="btn btn-outline" onclick="copyTeacherEmail()">Copy Email</button>
             </div>
 
-            <div class="card mail-card">
-                <form id="directMailForm" onsubmit="sendTeacherEmailDirect(event)">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="mailSenderName">Your Name *</label>
-                            <input type="text" id="mailSenderName" name="name" required placeholder="Enter your name" />
+            <div class="contact-split-grid">
+                <div class="card mail-card">
+                    <form id="directMailForm" onsubmit="sendTeacherEmailDirect(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mailSenderName">Your Name *</label>
+                                <input type="text" id="mailSenderName" name="name" required
+                                    placeholder="Enter your name" />
+                            </div>
+                            <div class="form-group">
+                                <label for="mailSenderEmail">Your Email (for reply) *</label>
+                                <input type="email" id="mailSenderEmail" name="email" required
+                                    placeholder="yourname@example.com" />
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label for="mailSenderEmail">Your Email (for reply) *</label>
-                            <input type="email" id="mailSenderEmail" name="email" required
-                                placeholder="yourname@example.com" />
+                            <label for="mailSubject">Subject *</label>
+                            <input type="text" id="mailSubject" name="_subject" required
+                                placeholder="e.g., Weekend Class Question" />
+                        </div>
+                        <div class="form-group">
+                            <label for="mailMessage">Message *</label>
+                            <textarea id="mailMessage" name="message" rows="4" required
+                                placeholder="Write your message for Roboventors..."></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button type="submit" id="sendMailBtn" class="btn btn-primary">Send Mail Directly
+                                🚀</button>
+                            <button type="button" class="btn btn-outline" onclick="openTeacherMailApp()">Open in Email
+                                App
+                                ✉️</button>
+                        </div>
+                        <p id="mailStatusMsg" class="mail-status"></p>
+                    </form>
+                </div>
+
+                <div class="card map-directions-card">
+                    <div>
+                        <span class="pill pill-orange">Google Maps Directions</span>
+                        <h3 style="margin-top: 10px;">Directions to Roboventors Lab</h3>
+                        <p style="margin-bottom: 12px;">Tap below to launch turn-by-turn Google Maps navigation to our
+                            lab location.</p>
+                        <div class="map-embed-frame">
+                            <iframe title="Roboventors Lab Location Map"
+                                src="https://maps.google.com/maps?q=Roboventors&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="mailSubject">Subject *</label>
-                        <input type="text" id="mailSubject" name="_subject" required
-                            placeholder="e.g., Weekend Class Question" />
+                    <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <a href="https://maps.app.goo.gl/aBHog8U5MUz8xuXs5" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary">🗺️ Get Google Map Directions ↗</a>
+                        <a href="tel:+919100147430" class="btn btn-outline">📞 Call 9100147430</a>
                     </div>
-                    <div class="form-group">
-                        <label for="mailMessage">Message *</label>
-                        <textarea id="mailMessage" name="message" rows="4" required
-                            placeholder="Write your message for Roboventors..."></textarea>
-                    </div>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <button type="submit" id="sendMailBtn" class="btn btn-primary">Send Mail Directly 🚀</button>
-                        <button type="button" class="btn btn-outline" onclick="openTeacherMailApp()">Open in Email App
-                            ✉️</button>
-                    </div>
-                    <p id="mailStatusMsg" class="mail-status"></p>
-                </form>
+                </div>
             </div>
         </div>
     </section>
@@ -1038,13 +1007,29 @@
     <div class="modal-backdrop" id="bookingModal">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="bookingModalTitle">Book a Class</h3>
+                <h3 id="bookingModalTitle">Book Free Trial Class</h3>
                 <button type="button" class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
             </div>
             <form onsubmit="submitBookingForm(event)">
                 <div class="form-group">
-                    <label for="bookSessionType">Selected Mode / Option *</label>
-                    <input type="text" id="bookSessionType" required readonly />
+                    <label for="bookSessionType">Session *</label>
+                    <input type="text" id="bookSessionType" value="Free Trial Class" required readonly />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookClassMode">Offline or Online *</label>
+                        <select id="bookClassMode" required>
+                            <option value="Offline Lab">Offline Lab</option>
+                            <option value="Live Online">Live Online</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookPreferredBatch">Preferred Batch *</label>
+                        <select id="bookPreferredBatch" required>
+                            <option value="Weekday Batch (Mon / Wed / Fri)">Weekday Batch (Mon / Wed / Fri)</option>
+                            <option value="Weekend Batch (Sat & Sun)">Weekend Batch (Sat &amp; Sun)</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
@@ -1067,13 +1052,6 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="bookPreferredBatch">Preferred Batch *</label>
-                    <select id="bookPreferredBatch" required>
-                        <option value="Weekday Batch (Mon / Wed / Fri)">Weekday Batch (Mon / Wed / Fri)</option>
-                        <option value="Weekend Batch (Sat & Sun)">Weekend Batch (Sat &amp; Sun)</option>
-                    </select>
-                </div>
-                <div class="form-group">
                     <label for="bookNotes">Anything else we should know?</label>
                     <textarea id="bookNotes" rows="2"
                         placeholder="Prior robotics experience or preferred day..."></textarea>
@@ -1085,7 +1063,7 @@
         </div>
     </div>
 
-    <!-- ADD TESTIMONIAL MODAL (GOES FOR VERIFICATION) -->
+    <!-- ADD TESTIMONIAL MODAL -->
     <div class="modal-backdrop" id="testimonialModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -1166,12 +1144,14 @@
                         Project</button>
                 </form>
 
-                <h4 style="margin-top: 18px;">4. Add Store Kit / Component</h4>
+                <h4 style="margin-top: 18px;">4. Add Store Component</h4>
                 <form onsubmit="adminAddStoreItem(event)" class="admin-subform">
                     <div class="form-row">
-                        <input type="text" id="admStoreName" placeholder="Component / Kit Name" required />
+                        <input type="text" id="admStoreName" placeholder="Component Name" required />
                         <input type="number" id="admStorePrice" placeholder="Price in ₹ (e.g. 450)" required />
                     </div>
+                    <input type="text" id="admStoreImg" placeholder="Image URL or filename (e.g. lab-shelves.jpeg)"
+                        style="margin-top:8px;" />
                     <input type="text" id="admStoreDesc" placeholder="Short specs" required style="margin-top:8px;" />
                     <button type="submit" class="btn btn-primary btn-sm" style="margin-top:8px;">Add to Components
                         List</button>
@@ -1241,21 +1221,13 @@
         </div>
     </div>
 
-    <!-- FLOATING AI CHATBOT WITH ROBOVENTORS LOGO -->
+    <!-- FLOATING AI CHATBOT WITH UPLOADED LOGO -->
     <div class="chatbot-wrapper">
         <div class="chat-window" id="chatWindow">
             <div class="chat-header">
                 <div style="display:flex; align-items:center; gap:10px;">
-                    <svg width="30" height="36" viewBox="0 0 120 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="57" y="4" width="6" height="16" rx="3" fill="#F58220" />
-                        <circle cx="60" cy="30" r="7" fill="#FFFFFF" />
-                        <path
-                            d="M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z"
-                            fill="#FFB84D" />
-                        <rect x="32" y="66" width="56" height="24" rx="12" fill="#03254C" />
-                        <circle cx="46" cy="78" r="6" fill="#38BDF8" />
-                        <circle cx="74" cy="78" r="6" fill="#38BDF8" />
-                    </svg>
+                    <img src="WhatsApp Image 2026-12-05 at 10.02.48 PM.jpeg" alt="Roboventors AI"
+                        class="chat-avatar-img" />
                     <div>
                         <strong>Roboventors AI</strong>
                         <span class="chat-status">Robotics Helper</span>
@@ -1281,16 +1253,7 @@
 
         <button type="button" class="chat-launcher" onclick="toggleChat()"
             style="display:inline-flex; align-items:center; gap:9px;">
-            <svg width="24" height="28" viewBox="0 0 120 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="57" y="4" width="6" height="16" rx="3" fill="#F58220" />
-                <circle cx="60" cy="30" r="7" fill="#FFB84D" />
-                <path
-                    d="M60 42C36.8 42 18 60.2 18 82.5C18 96.5 25.5 108.8 37 115.8V122H83V115.8C94.5 108.8 102 96.5 102 82.5C102 60.2 83.2 42 60 42Z"
-                    fill="#FFB84D" />
-                <rect x="32" y="66" width="56" height="24" rx="12" fill="#03254C" />
-                <circle cx="46" cy="78" r="6" fill="#38BDF8" />
-                <circle cx="74" cy="78" r="6" fill="#38BDF8" />
-            </svg>
+            <img src="WhatsApp Image 2026-12-05 at 10.02.48 PM.jpeg" alt="Roboventors AI" class="chat-btn-img" />
             <span>Ask Roboventors AI</span>
         </button>
     </div>
