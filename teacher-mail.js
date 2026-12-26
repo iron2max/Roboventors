@@ -1,5 +1,21 @@
 // teacher-mail.js
 const TEACHER_EMAIL = 'info@roboventors.in';
+const REMOTE_SERVER_ORIGIN = 'http://192.168.0.103:3000';
+
+function getContactApiUrl() {
+  const { hostname, port, protocol } = window.location;
+  if (
+    port === '3000' ||
+    hostname === 'www.roboventors.in' ||
+    hostname === 'roboventors.in'
+  ) {
+    return '/api/contact';
+  }
+  if (protocol === 'http:' || protocol === 'https:') {
+    return `${REMOTE_SERVER_ORIGIN}/api/contact`;
+  }
+  return 'https://www.roboventors.in/api/contact';
+}
 
 function copyTeacherEmail() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -46,10 +62,7 @@ async function sendTeacherEmailDirect(event) {
   if (btn) btn.disabled = true;
   if (statusEl) statusEl.textContent = 'Sending mail...';
 
-  const contactUrl =
-    window.location.port === '3000'
-      ? '/api/contact'
-      : 'http://localhost:3000/api/contact';
+  const contactUrl = getContactApiUrl();
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 15000);
