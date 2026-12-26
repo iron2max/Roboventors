@@ -19,7 +19,7 @@ function getContactApiUrl() {
 
 function copyTeacherEmail() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => { });
+    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => {});
   }
   const statusEl = document.getElementById('mailStatusMsg');
   if (statusEl) {
