@@ -9,6 +9,7 @@ const multer = require('multer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const HOST = (process.env.HOST || '0.0.0.0').trim();
 
 app.use(cors());
 app.use(express.json());
@@ -29,11 +30,18 @@ if (!fs.existsSync(USERS_FILE)) {
   fs.writeFileSync(USERS_FILE, JSON.stringify([], null, 2));
 }
 if (!fs.existsSync(CONTENT_FILE)) {
-  fs.writeFileSync(CONTENT_FILE, JSON.stringify({
-    testimonials: [],
-    gallery: [],
-    components: []
-  }, null, 2));
+  fs.writeFileSync(
+    CONTENT_FILE,
+    JSON.stringify(
+      {
+        testimonials: [],
+        gallery: [],
+        components: []
+      },
+      null,
+      2
+    )
+  );
 }
 
 function readUsers() {
@@ -368,7 +376,7 @@ app.post('/api/admin/components', requireAdmin, (req, res) => {
 const gmailUser = (process.env.GMAIL_USER || '').trim();
 const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
 const teacherEmail = (process.env.TEACHER_EMAIL || 'info@roboventors.in').trim();
-const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim();
+const groqModel = (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim();
 
 const mailTransporter = nodemailer.createTransport({
   host: 'smtp.gmail.com',
@@ -388,16 +396,16 @@ app.post('/api/store/order', async (req, res) => {
 
   const itemLines = items.map((i) => `- ${i.name} × ${i.qty} @ ₹${i.price} = ₹${i.subtotal}`).join('\n');
   const orderText = [
-    `New Electronic Components Order from Roboventors Store`,
-    `-----------------------------------------------------`,
+    'New Electronic Components Order from Roboventors Store',
+    '-----------------------------------------------------',
     `Customer Name: ${customerName}`,
     `Contact Number: ${customerPhone}`,
     `Customer Email: ${customerEmail}`,
     `Notes: ${notes || 'None'}`,
-    ``,
-    `Ordered Components:`,
+    '',
+    'Ordered Components:',
     itemLines,
-    ``,
+    '',
     `Grand Total: ₹${total}`
   ].join('\n');
 
@@ -440,15 +448,19 @@ app.post('/api/contact', async (req, res) => {
 });
 
 app.post('/api/chat', async (req, res) => {
-  const { message, messages } = req.body || {};
-  if (!process.env.GROQ_API_KEY) {
+  const apiKey = (process.env.GROQ_API_KEY || '').trim();
+  if (!apiKey) {
     return res.status(500).json({ error: 'Missing GROQ_API_KEY in .env.' });
   }
-  const rawMessages = Array.isArray(messages) && messages.length > 0
-    ? messages
-    : typeof message === 'string' && message.trim()
-      ? [{ role: 'user', content: message.trim() }]
-      : null;
+
+  const { message, messages } = req.body || {};
+  const rawMessages =
+    Array.isArray(messages) && messages.length > 0
+      ? messages
+      : typeof message === 'string' && message.trim()
+        ? [{ role: 'user', content: message.trim() }]
+        : null;
+
   if (!rawMessages) return res.status(400).json({ error: 'Message is required.' });
 
   const cleanedMessages = rawMessages
@@ -464,26 +476,29 @@ app.post('/api/chat', async (req, res) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`
+        Authorization: `Bearer ${apiKey}`
       },
       body: JSON.stringify({
         model: groqModel,
         messages: [
           {
             role: 'system',
-            content: 'Give short, direct, and clear answers about Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Use 2-4 brief sentences.'
+            content:
+              'Give short, direct, and clear answers about Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Use 2-4 brief sentences.'
           },
           ...cleanedMessages
         ],
-        max_tokens: 220,
+        max_completion_tokens: 220,
         temperature: 0.4
       }),
       signal: AbortSignal.timeout(15000)
     });
+
     const data = await response.json();
     if (!response.ok) {
       return res.status(response.status).json({ error: data?.error?.message || 'Groq API request failed.' });
     }
+
     const reply = data?.choices?.[0]?.message?.content?.trim() || '';
     res.json({ ok: true, reply });
   } catch (err) {
@@ -496,6 +511,6 @@ app.use((err, req, res, next) => {
   res.status(400).json({ error: err.message || 'Request failed.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Roboventors server running on http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Roboventors server running on http://${HOST}:${PORT}`);
 });
