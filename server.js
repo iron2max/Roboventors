@@ -154,9 +154,12 @@ app.post('/api/auth/register', (req, res) => {
 
 app.post('/api/auth/login', (req, res) => {
   const { email, password, name } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password are required.' });
+  }
   const users = readUsers();
-  const user = users.find((u) => u.email === (email || '').trim().toLowerCase());
-  if (!user || !verifyPassword(password || '', user.passwordHash)) {
+  const user = users.find((u) => u.email === email.trim().toLowerCase());
+  if (!user || !verifyPassword(password, user.passwordHash)) {
     return res.status(401).json({ error: 'Invalid email or password.' });
   }
   if (!user.token) user.token = crypto.randomBytes(32).toString('hex');
@@ -457,7 +460,7 @@ app.post('/api/chat', async (req, res) => {
     }));
 
   try {
-    const response = await fetch('[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -486,6 +489,11 @@ app.post('/api/chat', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to connect to chat service.' });
   }
+});
+
+app.use((err, req, res, next) => {
+  if (!err) return next();
+  res.status(400).json({ error: err.message || 'Request failed.' });
 });
 
 app.listen(PORT, () => {
