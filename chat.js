@@ -1,10 +1,19 @@
 // chat.js
 const chatHistory = [];
 const MAX_CHAT_HISTORY = 8;
+const REMOTE_SERVER_ORIGIN = 'http://192.168.0.103:3000';
 
 function getChatApiUrl() {
-  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+  const { hostname, port, protocol } = window.location;
+  if (
+    port === '3000' ||
+    hostname === 'www.roboventors.in' ||
+    hostname === 'roboventors.in'
+  ) {
     return '/api/chat';
+  }
+  if (protocol === 'http:' || protocol === 'https:') {
+    return `${REMOTE_SERVER_ORIGIN}/api/chat`;
   }
   return 'https://www.roboventors.in/api/chat';
 }
