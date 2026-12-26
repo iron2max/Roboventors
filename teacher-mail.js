@@ -1,6 +1,6 @@
 // teacher-mail.js
 const TEACHER_EMAIL = 'info@roboventors.in';
-const REMOTE_SERVER_ORIGIN = 'http://192.168.0.103:3000';
+const MAIL_REMOTE_ORIGIN = 'http://192.168.0.103:3000';
 
 function getContactApiUrl() {
   const { hostname, port, protocol } = window.location;
@@ -12,14 +12,14 @@ function getContactApiUrl() {
     return '/api/contact';
   }
   if (protocol === 'http:' || protocol === 'https:') {
-    return `${REMOTE_SERVER_ORIGIN}/api/contact`;
+    return `${MAIL_REMOTE_ORIGIN}/api/contact`;
   }
   return 'https://www.roboventors.in/api/contact';
 }
 
 function copyTeacherEmail() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => {});
+    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => { });
   }
   const statusEl = document.getElementById('mailStatusMsg');
   if (statusEl) {
@@ -49,7 +49,7 @@ function openTeacherMailApp() {
 async function sendTeacherEmailDirect(event) {
   event?.preventDefault?.();
 
-  const form = event.currentTarget || event.target;
+  const form = event?.target?.closest?.('form') || event?.currentTarget || null;
   const name = document.getElementById('mailSenderName')?.value.trim();
   const email = document.getElementById('mailSenderEmail')?.value.trim();
   const subject = document.getElementById('mailSubject')?.value.trim();
@@ -57,13 +57,15 @@ async function sendTeacherEmailDirect(event) {
   const statusEl = document.getElementById('mailStatusMsg');
   const btn = document.getElementById('sendMailBtn');
 
-  if (!name || !email || !subject || !message) return;
+  if (!name || !email || !subject || !message) {
+    if (statusEl) statusEl.textContent = 'Please fill in all fields.';
+    return false;
+  }
 
   if (btn) btn.disabled = true;
   if (statusEl) statusEl.textContent = 'Sending mail...';
 
   const contactUrl = getContactApiUrl();
-
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 15000);
 
@@ -101,4 +103,6 @@ async function sendTeacherEmailDirect(event) {
     clearTimeout(timeoutId);
     if (btn) btn.disabled = false;
   }
+
+  return false;
 }
