@@ -86,7 +86,6 @@ async function sendChatMessage(event) {
     chatHistory.push({ role: 'assistant', content: replyText });
     trimChatHistory();
   } catch (err) {
-    // Remove the failed user message from history so it isn't replayed on the next turn
     chatHistory.pop();
 
     const errorMessage = `Unable to reach Roboventors AI: ${err?.message || 'network error'}.`;

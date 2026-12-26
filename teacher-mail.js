@@ -19,7 +19,7 @@ function getContactApiUrl() {
 
 function copyTeacherEmail() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => { });
+    navigator.clipboard.writeText(TEACHER_EMAIL).catch(() => {});
   }
   const statusEl = document.getElementById('mailStatusMsg');
   if (statusEl) {
@@ -47,9 +47,9 @@ function openTeacherMailApp() {
 }
 
 async function sendTeacherEmailDirect(event) {
-  event.preventDefault();
+  event?.preventDefault?.();
 
-  const form = event.target;
+  const form = event.currentTarget || event.target;
   const name = document.getElementById('mailSenderName')?.value.trim();
   const email = document.getElementById('mailSenderEmail')?.value.trim();
   const subject = document.getElementById('mailSubject')?.value.trim();
@@ -80,22 +80,23 @@ async function sendTeacherEmailDirect(event) {
     if (res.ok && data.ok) {
       if (statusEl) statusEl.textContent = 'Mail sent to Roboventor.';
       if (typeof showToast === 'function') showToast('Mail sent to Roboventor.');
-      form.reset();
+      form?.reset?.();
     } else {
-      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-      const mailtoUrl = `mailto:${encodeURIComponent(TEACHER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const errMsg = data.error || `Could not send mail (${res.status}).`;
       if (statusEl) {
-        statusEl.innerHTML = `Server is offline—opening your email app instead. <a href="${mailtoUrl}" class="btn btn-outline btn-sm">Open Email App ✉️</a>`;
+        statusEl.textContent = `${errMsg} You can also email ${TEACHER_EMAIL} directly.`;
       }
-      window.location.href = mailtoUrl;
+      if (typeof showToast === 'function') showToast(errMsg);
     }
   } catch (err) {
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    const mailtoUrl = `mailto:${encodeURIComponent(TEACHER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const msg =
+      err?.name === 'AbortError'
+        ? 'Request timed out while sending mail.'
+        : `Unable to reach mail server. You can email ${TEACHER_EMAIL} directly.`;
     if (statusEl) {
-      statusEl.innerHTML = `Local server isn't started—opening your email app to send to ${TEACHER_EMAIL}. <a href="${mailtoUrl}" class="btn btn-outline btn-sm">Open Email App ✉️</a>`;
+      statusEl.textContent = msg;
     }
-    window.location.href = mailtoUrl;
+    if (typeof showToast === 'function') showToast(msg);
   } finally {
     clearTimeout(timeoutId);
     if (btn) btn.disabled = false;
