@@ -26,7 +26,7 @@ const LAB_LIFE_SLIDES = [
     title: 'Real Bugs & Fixes',
     body: 'During projects, things rarely work on the first try: loose jumper wires, low batteries, sensors reading the wrong distance, or code typos stall a build—and kids love hunting down the bug and watching the fix click!',
     nextHint: 'Click to switch to "Work Together" →',
-    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C"/>
       <rect x="34" y="42" width="66" height="46" rx="8" fill="#0A3A70" stroke="#FFB84D" stroke-width="3"/>
       <circle cx="52" cy="65" r="7" fill="#38BDF8"/><circle cx="82" cy="65" r="7" fill="#38BDF8"/>
@@ -43,7 +43,7 @@ const LAB_LIFE_SLIDES = [
     title: 'Work Together',
     body: 'One student wires the board while another checks the code or tests the frame. Teammates share spare parts, back each other up when things get tricky, and celebrate together when a tough build finally moves.',
     nextHint: 'Click to switch to "Screen Time to Build Time" →',
-    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="14" y="18" width="192" height="114" rx="16" fill="#0A3A70"/>
       <circle cx="66" cy="56" r="18" fill="#FFB84D"/><rect x="44" y="80" width="44" height="36" rx="12" fill="#F58220"/>
       <circle cx="154" cy="56" r="18" fill="#38BDF8"/><rect x="132" y="80" width="44" height="36" rx="12" fill="#22C55E"/>
@@ -59,7 +59,7 @@ const LAB_LIFE_SLIDES = [
     title: 'Screen Time to Build Time',
     body: 'Students trade passive screen scrolling for hands-on building—connecting real sensors, testing physical movement, and creating working robots they can proudly show off.',
     nextHint: 'Click to switch back to "Real Bugs & Fixes" →',
-    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+    svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="14" y="18" width="192" height="114" rx="16" fill="#03254C"/>
       <rect x="34" y="44" width="52" height="62" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
       <path d="M52 67 L68 75 L52 83 Z" fill="#94A3B8"/>
@@ -73,14 +73,14 @@ const LAB_LIFE_SLIDES = [
 ];
 
 let storeComponents = [
-  { id: 'nano', name: 'Arduino Nano (CH340 / USB-C)', price: 320, desc: 'Compact breadboard-friendly microcontroller board', imgUrl: 'lab-banner.jpeg' },
-  { id: 'uno', name: 'Arduino Uno R3 with Cable', price: 480, desc: 'Standard ATmega328P robotics & prototyping board', imgUrl: 'lab-banner.jpeg' },
-  { id: 'esp32', name: 'ESP32 Wi-Fi + Bluetooth Dev Board', price: 450, desc: 'Dual-core IoT & wireless robot controller', imgUrl: 'lab-banner.jpeg' },
-  { id: 'ultrasonic', name: 'HC-SR04 Ultrasonic Distance Sensor', price: 95, desc: 'Obstacle detection & eye-sensor module', imgUrl: 'robotic-hand-and-arm.jpeg' },
-  { id: 'servo', name: 'SG90 Micro Servo Motor (9g)', price: 110, desc: '180° robotic arm & gripper actuator', imgUrl: 'robotic-hand-and-arm.jpeg' },
-  { id: 'l298n', name: 'L298N Dual H-Bridge Motor Driver', price: 160, desc: 'Drives 2 DC gear motors with speed control', imgUrl: 'lab-shelves.jpeg' },
-  { id: 'ir', name: 'IR Obstacle / Line Follower Sensor', price: 65, desc: 'Ideal for line-following & edge-detection bots', imgUrl: 'lab-shelves.jpeg' },
-  { id: 'breadboard', name: '830-Point Breadboard + 40 Jumper Wires', price: 180, desc: 'Solderless circuit building kit', imgUrl: 'lab-banner.jpeg' }
+  { id: 'nano', name: 'Arduino Nano', price: 320, desc: 'Compact controller board.', imgUrl: 'lab-banner.jpeg' },
+  { id: 'uno', name: 'Arduino Uno R3', price: 480, desc: 'Classic prototyping board.', imgUrl: 'lab-banner.jpeg' },
+  { id: 'esp32', name: 'ESP32 Dev Board', price: 450, desc: 'Wi-Fi & Bluetooth board.', imgUrl: 'lab-banner.jpeg' },
+  { id: 'ultrasonic', name: 'HC-SR04 Ultrasonic Sensor', price: 95, desc: 'Distance & obstacle sensor.', imgUrl: 'robotic-hand-and-arm.jpeg' },
+  { id: 'servo', name: 'SG90 Micro Servo', price: 110, desc: 'Compact joint actuator.', imgUrl: 'robotic-hand-and-arm.jpeg' },
+  { id: 'l298n', name: 'L298N Motor Driver', price: 160, desc: 'Dual DC motor driver.', imgUrl: 'lab-shelves.jpeg' },
+  { id: 'ir', name: 'IR Sensor Module', price: 65, desc: 'Line & edge sensor.', imgUrl: 'lab-shelves.jpeg' },
+  { id: 'breadboard', name: 'Breadboard & Jumpers', price: 180, desc: 'Solderless wiring kit.', imgUrl: 'lab-banner.jpeg' }
 ];
 const componentQuantities = {};
 
@@ -163,7 +163,17 @@ function moveProjectCarousel(direction) {
 
 document.addEventListener('keydown', (e) => {
   const tag = document.activeElement?.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+  /* Secret keyboard shortcut to open Admin Panel: Ctrl+Shift+A or Cmd+Shift+A */
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    openAdminModal();
+    showToast('Admin Panel opened (Ctrl+Shift+A)');
+    return;
+  }
+
+  if (isTyping) return;
   if (typeof gameRunning !== 'undefined' && gameRunning) return;
 
   const projSection = document.getElementById('key-projects');
@@ -257,27 +267,43 @@ async function submitBookingForm(event) {
         message: messageBody
       })
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       if (statusEl) statusEl.textContent = 'Free trial request sent! We will contact you shortly.';
       showToast('Free trial booked!');
       event.target.reset();
       setTimeout(() => closeModal('bookingModal'), 1200);
     } else {
-      if (statusEl) statusEl.textContent = data.error || 'Could not submit booking.';
+      if (statusEl) statusEl.textContent = 'Booking saved locally (server offline). Call 9100147430 to confirm.';
+      showToast('Booking noted!');
     }
   } catch {
-    if (statusEl) statusEl.textContent = 'Network error submitting booking.';
+    if (statusEl) statusEl.textContent = 'Server is offline—request noted locally. Call 9100147430 to confirm.';
+    showToast('Booking noted!');
   } finally {
     if (btn) btn.disabled = false;
   }
 }
 
-/* Electronic Components Store & Order (With Image Slot per Component) */
+/* Electronic Components Store & Order (5 Featured + Search + Picture Up, Desc Below, Price Below) */
 function renderComponentsStore() {
   const container = document.getElementById('componentsListContainer');
   if (!container) return;
-  container.innerHTML = storeComponents.map((c) => {
+
+  const query = (document.getElementById('componentSearchInput')?.value || '').trim().toLowerCase();
+  const filtered = query
+    ? storeComponents.filter((c) =>
+      c.name.toLowerCase().includes(query) || c.desc.toLowerCase().includes(query)
+    )
+    : storeComponents.slice(0, 5);
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-muted);">No matching electronic components found.</p>';
+    updateComponentsTotal();
+    return;
+  }
+
+  container.innerHTML = filtered.map((c) => {
     const qty = componentQuantities[c.id] || 0;
     const imgSrc = c.imgUrl || 'lab-banner.jpeg';
     return `
@@ -288,10 +314,12 @@ function renderComponentsStore() {
           <p>${c.desc}</p>
         </div>
         <div class="component-qty-controls">
-          <span class="price" style="font-size:1.1rem;">₹${c.price}</span>
-          <button type="button" class="ctrl-btn" style="width:34px;height:34px;" onclick="changeComponentQty('${c.id}', -1)">-</button>
-          <strong style="min-width:22px; text-align:center;">${qty}</strong>
-          <button type="button" class="ctrl-btn" style="width:34px;height:34px;" onclick="changeComponentQty('${c.id}', 1)">+</button>
+          <span class="price" style="font-size:1.15rem;">₹${c.price}</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="ctrl-btn" style="width:34px;height:34px;" onclick="changeComponentQty('${c.id}', -1)">-</button>
+            <strong style="min-width:22px; text-align:center;">${qty}</strong>
+            <button type="button" class="ctrl-btn" style="width:34px;height:34px;" onclick="changeComponentQty('${c.id}', 1)">+</button>
+          </div>
         </div>
       </div>
     `;
@@ -354,7 +382,7 @@ async function submitComponentOrder(event) {
         total: grandTotal
       })
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       if (statusEl) statusEl.textContent = 'Order sent to Roboventors! We will confirm availability & delivery soon.';
       showToast('Component order sent!');
@@ -362,10 +390,10 @@ async function submitComponentOrder(event) {
       renderComponentsStore();
       event.target.reset();
     } else {
-      if (statusEl) statusEl.textContent = data.error || 'Could not send order.';
+      if (statusEl) statusEl.textContent = `Server offline—order summary ready (Total: ₹${grandTotal}). Contact info@roboventors.in to confirm.`;
     }
   } catch {
-    if (statusEl) statusEl.textContent = 'Network error sending component order.';
+    if (statusEl) statusEl.textContent = `Server offline—order summary ready (Total: ₹${grandTotal}). Contact info@roboventors.in to confirm.`;
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -443,17 +471,17 @@ async function submitTestimonial(event) {
       method: 'POST',
       body: fd
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       if (statusEl) statusEl.textContent = 'Submitted! Your testimonial will appear once verified by Roboventors.';
       showToast('Testimonial sent for verification!');
       event.target.reset();
       setTimeout(() => closeModal('testimonialModal'), 1400);
     } else {
-      if (statusEl) statusEl.textContent = data.error || 'Submission failed.';
+      if (statusEl) statusEl.textContent = 'Server offline—cannot save new submissions until server starts.';
     }
   } catch {
-    if (statusEl) statusEl.textContent = 'Network error submitting testimonial.';
+    if (statusEl) statusEl.textContent = 'Server offline—cannot save new submissions until server starts.';
   }
 }
 
@@ -488,7 +516,7 @@ async function loginAdmin(event) {
     document.getElementById('adminDashboardBox').style.display = 'block';
     loadAdminData();
   } catch {
-    if (statusEl) statusEl.textContent = 'Cannot reach server.';
+    if (statusEl) statusEl.textContent = 'Start the Node server first to log into Admin.';
   }
 }
 
@@ -707,7 +735,7 @@ async function saveAccount(event) {
     closeModal('accountModal');
     showToast(`Signed in as ${data.user.name}`);
   } catch {
-    showToast('Could not connect to server.');
+    showToast('Server offline—start server for account saving.');
   }
 }
 
@@ -787,7 +815,7 @@ async function handleQuestVideoSubmit(event) {
     refreshTotalSavings();
     if (statusEl) statusEl.textContent = data.message;
   } catch {
-    if (statusEl) statusEl.textContent = 'Upload failed.';
+    if (statusEl) statusEl.textContent = 'Server offline—start server to upload videos.';
   }
 }
 

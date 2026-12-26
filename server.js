@@ -364,7 +364,7 @@ app.post('/api/admin/components', requireAdmin, (req, res) => {
 /* EMAIL & COMPONENT ORDERS */
 const gmailUser = (process.env.GMAIL_USER || '').trim();
 const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-const teacherEmail = (process.env.TEACHER_EMAIL || 'roboventors@roboventors.in').trim();
+const teacherEmail = (process.env.TEACHER_EMAIL || 'info@roboventors.in').trim();
 const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim();
 
 const mailTransporter = nodemailer.createTransport({
@@ -401,8 +401,8 @@ app.post('/api/store/order', async (req, res) => {
   try {
     await mailTransporter.sendMail({
       from: `"Roboventors Store" <${gmailUser}>`,
-      to: 'roboventors@roboventors.in',
-      cc: teacherEmail !== 'roboventors@roboventors.in' ? teacherEmail : undefined,
+      to: teacherEmail,
+      cc: teacherEmail !== 'roboventors@roboventors.in' ? 'roboventors@roboventors.in' : undefined,
       replyTo: customerEmail,
       subject: `[Roboventors Store Order] ${customerName} — ₹${total}`,
       text: orderText
@@ -457,7 +457,7 @@ app.post('/api/chat', async (req, res) => {
     }));
 
   try {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const response = await fetch('[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

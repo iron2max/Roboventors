@@ -62,21 +62,27 @@ async function sendTeacherEmailDirect(event) {
       body: JSON.stringify({ name, email, subject, message })
     });
 
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
 
     if (res.ok && data.ok) {
       if (statusEl) statusEl.textContent = 'Mail sent to Roboventor.';
       if (typeof showToast === 'function') showToast('Mail sent to Roboventor.');
       form.reset();
     } else {
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(TEACHER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       if (statusEl) {
-        statusEl.textContent = data.error || 'Could not send mail.';
+        statusEl.innerHTML = `Server is offline—opening your email app instead. <a href="${mailtoUrl}" class="btn btn-outline btn-sm">Open Email App ✉️</a>`;
       }
+      window.location.href = mailtoUrl;
     }
   } catch (err) {
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(TEACHER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     if (statusEl) {
-      statusEl.innerHTML = `Server mail failed. <button type="button" class="btn btn-outline btn-sm" onclick="openTeacherMailApp()">Open in Email App</button>`;
+      statusEl.innerHTML = `Local server isn't started—opening your email app to send to ${TEACHER_EMAIL}. <a href="${mailtoUrl}" class="btn btn-outline btn-sm">Open Email App ✉️</a>`;
     }
+    window.location.href = mailtoUrl;
   } finally {
     clearTimeout(timeoutId);
     if (btn) btn.disabled = false;
