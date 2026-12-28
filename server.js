@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
- 
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = (process.env.HOST || '0.0.0.0').trim();
@@ -134,8 +134,8 @@ const imageUpload = multer({
 app.post('/api/auth/register', (req, res) => {
   const { name, email, password } = req.body || {};
   if (!user.name || user.name.includes('@')) {
-  user.name = formatDisplayName(name || user.name, user.email);
-}
+    user.name = formatDisplayName(name || user.name, user.email);
+  }
   const users = readUsers();
   const normEmail = email.trim().toLowerCase();
   if (users.some((u) => u.email === normEmail)) {
@@ -163,27 +163,39 @@ app.post('/api/auth/register', (req, res) => {
   });
 });
 
-app.post('/api/auth/login', (req, res) => {
-  const { email, password, name } = req.body || {};
-  if (!email || !password) {
-    return res.status(400).json({ error: 'Email and password are required.' });
+app.post('/api/auth/register', (req, res) => {
+  const { name, email, password } = req.body || {};
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: 'Name, email, and password are required.' });
   }
+
   const users = readUsers();
-  const user = users.find((u) => u.email === email.trim().toLowerCase());
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return res.status(401).json({ error: 'Invalid email or password.' });
+  const normEmail = email.trim().toLowerCase();
+  if (users.some((u) => u.email === normEmail)) {
+    return res.status(409).json({ error: 'Account already exists. Please sign in.' });
   }
-  if (!user.token) user.token = crypto.randomBytes(32).toString('hex');
-  if (name && name.trim() && !name.trim().includes('@')) {
-    user.name = name.trim();
-  } else if (!user.name || user.name.includes('@')) {
-    user.name = formatDisplayName(name || user.name, user.email);
-  }
+
+  const token = crypto.randomBytes(32).toString('hex');
+  const displayName = formatDisplayName(name, normEmail);
+  const newUser = {
+    id: crypto.randomUUID(),
+    name: displayName,
+    email: normEmail,
+    passwordHash: hashPassword(password),
+    token,
+    completedQuests: [],
+    pendingQuests: [],
+    questVideos: {},
+    usedVideoHashes: []
+  };
+
+  users.push(newUser);
   writeUsers(users);
+
   res.json({
     ok: true,
-    token: user.token,
-    user: { name: user.name, email: user.email, completedQuests: user.completedQuests }
+    token,
+    user: { name: newUser.name, email: newUser.email, completedQuests: newUser.completedQuests }
   });
 });
 
