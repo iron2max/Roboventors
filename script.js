@@ -1,4 +1,9 @@
-const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
+const API_BASE =
+  window.location.port === '3000' ||
+    window.location.hostname === 'www.roboventors.in' ||
+    window.location.hostname === 'roboventors.in'
+    ? ''
+    : 'http://localhost:3000';
 const AUTH_TOKEN_KEY = 'roboventors_token';
 const ADMIN_TOKEN_KEY = 'roboventors_admin_token';
 const GAME_DISCOUNT_KEY = 'roboventors_game_discounts';

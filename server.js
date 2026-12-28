@@ -11,6 +11,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = (process.env.HOST || '0.0.0.0').trim();
 
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
@@ -376,13 +377,16 @@ app.post('/api/admin/components', requireAdmin, (req, res) => {
 const gmailUser = (process.env.GMAIL_USER || '').trim();
 const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
 const teacherEmail = (process.env.TEACHER_EMAIL || 'info@roboventors.in').trim();
-const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim();
-const mailTransporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
-  port: 465,
-  secure: true,
-  auth: { user: gmailUser, pass: gmailAppPassword }
-});
+const groqModel = (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim();
+
+function getMailTransporter() {
+  return nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user: gmailUser, pass: gmailAppPassword }
+  });
+}
 
 app.post('/api/store/order', async (req, res) => {
   const { customerName, customerPhone, customerEmail, notes, items, total } = req.body || {};
@@ -409,6 +413,7 @@ app.post('/api/store/order', async (req, res) => {
   ].join('\n');
 
   try {
+    const mailTransporter = getMailTransporter();
     await mailTransporter.sendMail({
       from: `"Roboventors Store" <${gmailUser}>`,
       to: teacherEmail,
@@ -432,6 +437,7 @@ app.post('/api/contact', async (req, res) => {
     return res.status(500).json({ error: 'Missing GMAIL_USER or GMAIL_APP_PASSWORD in .env.' });
   }
   try {
+    const mailTransporter = getMailTransporter();
     await mailTransporter.sendMail({
       from: `"Roboventors Site" <${gmailUser}>`,
       to: teacherEmail,
