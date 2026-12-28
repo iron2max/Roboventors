@@ -133,9 +133,9 @@ const imageUpload = multer({
 /* AUTH ROUTES */
 app.post('/api/auth/register', (req, res) => {
   const { name, email, password } = req.body || {};
-  if (!name || !email || !password) {
-    return res.status(400).json({ error: 'Name, email, and password are required.' });
-  }
+  if (!user.name || user.name.includes('@')) {
+  user.name = formatDisplayName(name || user.name, user.email);
+}
   const users = readUsers();
   const normEmail = email.trim().toLowerCase();
   if (users.some((u) => u.email === normEmail)) {
