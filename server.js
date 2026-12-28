@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
-
+ 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = (process.env.HOST || '0.0.0.0').trim();
@@ -16,9 +16,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
-const DATA_DIR = path.join(__dirname, 'data');
-const UPLOAD_DIR = path.join(__dirname, 'uploads', 'quests');
-const PUBLIC_UPLOAD_DIR = path.join(__dirname, 'uploads', 'public');
+const BASE_WRITABLE_DIR = process.env.VERCEL ? path.join('/tmp', 'roboventors') : __dirname;
+const DATA_DIR = path.join(BASE_WRITABLE_DIR, 'data');
+const UPLOAD_DIR = path.join(BASE_WRITABLE_DIR, 'uploads', 'quests');
+const PUBLIC_UPLOAD_DIR = path.join(BASE_WRITABLE_DIR, 'uploads', 'public');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 fs.mkdirSync(PUBLIC_UPLOAD_DIR, { recursive: true });
