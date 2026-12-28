@@ -23,6 +23,7 @@ const PUBLIC_UPLOAD_DIR = path.join(BASE_WRITABLE_DIR, 'uploads', 'public');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 fs.mkdirSync(PUBLIC_UPLOAD_DIR, { recursive: true });
+app.use('/uploads', express.static(path.join(BASE_WRITABLE_DIR, 'uploads')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
