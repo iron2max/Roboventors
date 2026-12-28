@@ -377,7 +377,7 @@ app.post('/api/admin/components', requireAdmin, (req, res) => {
 const gmailUser = (process.env.GMAIL_USER || '').trim();
 const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
 const teacherEmail = (process.env.TEACHER_EMAIL || 'info@roboventors.in').trim();
-const groqModel = (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim();
+const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim();
 
 function getMailTransporter() {
   return nodemailer.createTransport({
