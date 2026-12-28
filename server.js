@@ -133,38 +133,6 @@ const imageUpload = multer({
 /* AUTH ROUTES */
 app.post('/api/auth/register', (req, res) => {
   const { name, email, password } = req.body || {};
-  if (!user.name || user.name.includes('@')) {
-    user.name = formatDisplayName(name || user.name, user.email);
-  }
-  const users = readUsers();
-  const normEmail = email.trim().toLowerCase();
-  if (users.some((u) => u.email === normEmail)) {
-    return res.status(409).json({ error: 'Account already exists. Please sign in.' });
-  }
-  const token = crypto.randomBytes(32).toString('hex');
-  const displayName = formatDisplayName(name, normEmail);
-  const user = {
-    id: crypto.randomUUID(),
-    name: displayName,
-    email: normEmail,
-    passwordHash: hashPassword(password),
-    token,
-    completedQuests: [],
-    pendingQuests: [],
-    questVideos: {},
-    usedVideoHashes: []
-  };
-  users.push(user);
-  writeUsers(users);
-  res.json({
-    ok: true,
-    token,
-    user: { name: user.name, email: user.email, completedQuests: user.completedQuests }
-  });
-});
-
-app.post('/api/auth/register', (req, res) => {
-  const { name, email, password } = req.body || {};
   if (!name || !email || !password) {
     return res.status(400).json({ error: 'Name, email, and password are required.' });
   }
@@ -195,7 +163,45 @@ app.post('/api/auth/register', (req, res) => {
   res.json({
     ok: true,
     token,
-    user: { name: newUser.name, email: newUser.email, completedQuests: newUser.completedQuests }
+    user: {
+      name: newUser.name,
+      email: newUser.email,
+      completedQuests: newUser.completedQuests
+    }
+  });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { email, password, name } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password are required.' });
+  }
+
+  const users = readUsers();
+  const normEmail = email.trim().toLowerCase();
+  const user = users.find((u) => u.email === normEmail);
+
+  if (!user || !verifyPassword(password, user.passwordHash)) {
+    return res.status(401).json({ error: 'Invalid email or password.' });
+  }
+
+  if (!user.token) {
+    user.token = crypto.randomBytes(32).toString('hex');
+  }
+  if (!user.name || !user.name.trim() || user.name.trim().includes('@')) {
+    user.name = formatDisplayName(name || user.name, user.email);
+  }
+
+  writeUsers(users);
+
+  res.json({
+    ok: true,
+    token: user.token,
+    user: {
+      name: user.name,
+      email: user.email,
+      completedQuests: user.completedQuests || []
+    }
   });
 });
 
