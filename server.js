@@ -516,6 +516,10 @@ app.use((err, req, res, next) => {
   res.status(400).json({ error: err.message || 'Request failed.' });
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Roboventors server running on http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Roboventors server running on http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;
