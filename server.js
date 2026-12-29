@@ -626,11 +626,11 @@ app.post('/api/chat', async (req, res) => {
           {
             role: 'system',
             content:
-              'Give short, direct, and clear answers about Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Use 2-4 brief sentences.'
+              'You are a helpful AI assistant on Roboventors.in. Answer every question clearly, directly, and accurately—whether about electronics, sensors (like IR, ultrasonic, servos), coding, robotics, school projects, general knowledge, or Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Keep answers concise and easy to follow.'
           },
           ...cleanedMessages
         ],
-        max_completion_tokens: 220,
+        max_completion_tokens: 500,
         temperature: 0.4
       }),
       signal: AbortSignal.timeout(15000)
@@ -646,11 +646,6 @@ app.post('/api/chat', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to connect to chat service.' });
   }
-});
-
-app.use((err, req, res, next) => {
-  if (!err) return next();
-  res.status(400).json({ error: err.message || 'Request failed.' });
 });
 
 if (require.main === module) {
