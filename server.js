@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
+const { MongoClient } = require('mongodb');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,19 +36,25 @@ if (!fs.existsSync(USERS_FILE)) {
 if (!fs.existsSync(CONTENT_FILE)) {
   fs.writeFileSync(
     CONTENT_FILE,
-    JSON.stringify(
-      {
-        testimonials: [],
-        gallery: [],
-        components: []
-      },
-      null,
-      2
-    )
+    JSON.stringify({ testimonials: [], gallery: [], components: [] }, null, 2)
   );
 }
 
-function readUsers() {
+/* STORAGE HELPERS (MongoDB when MONGODB_URI is set, file fallback otherwise) */
+const mongoUri = (process.env.MONGODB_URI || '').trim();
+let mongoClientPromise = null;
+
+async function getDb() {
+  if (!mongoUri) return null;
+  if (!mongoClientPromise) {
+    const client = new MongoClient(mongoUri);
+    mongoClientPromise = client.connect();
+  }
+  const client = await mongoClientPromise;
+  return client.db('roboventors');
+}
+
+function readUsersFile() {
   try {
     const raw = fs.readFileSync(USERS_FILE, 'utf8');
     const parsed = JSON.parse(raw);
@@ -59,11 +66,11 @@ function readUsers() {
   }
 }
 
-function writeUsers(users) {
+function writeUsersFile(users) {
   fs.writeFileSync(USERS_FILE, JSON.stringify(Array.isArray(users) ? users : [], null, 2));
 }
 
-function readSiteContent() {
+function readSiteContentFile() {
   try {
     return JSON.parse(fs.readFileSync(CONTENT_FILE, 'utf8'));
   } catch {
@@ -71,8 +78,79 @@ function readSiteContent() {
   }
 }
 
-function writeSiteContent(content) {
+function writeSiteContentFile(content) {
   fs.writeFileSync(CONTENT_FILE, JSON.stringify(content, null, 2));
+}
+
+async function readUsers() {
+  const db = await getDb();
+  if (!db) return readUsersFile();
+  return db.collection('users').find({}).toArray();
+}
+
+async function findUserByEmail(normEmail) {
+  const db = await getDb();
+  if (!db) return readUsersFile().find((u) => u.email === normEmail) || null;
+  return db.collection('users').findOne({ email: normEmail });
+}
+
+async function findUserByToken(token) {
+  const db = await getDb();
+  if (!db) return readUsersFile().find((u) => u.token === token) || null;
+  return db.collection('users').findOne({ token });
+}
+
+async function findUserById(id) {
+  const db = await getDb();
+  if (!db) return readUsersFile().find((u) => u.id === id) || null;
+  return db.collection('users').findOne({ id });
+}
+
+async function insertUser(user) {
+  const db = await getDb();
+  if (!db) {
+    const users = readUsersFile();
+    users.push(user);
+    writeUsersFile(users);
+    return;
+  }
+  await db.collection('users').insertOne(user);
+}
+
+async function updateUserFields(userId, fields) {
+  const db = await getDb();
+  if (!db) {
+    const users = readUsersFile();
+    const idx = users.findIndex((u) => u.id === userId);
+    if (idx !== -1) {
+      users[idx] = { ...users[idx], ...fields };
+      writeUsersFile(users);
+    }
+    return;
+  }
+  await db.collection('users').updateOne({ id: userId }, { $set: fields });
+}
+
+async function readSiteContent() {
+  const db = await getDb();
+  if (!db) return readSiteContentFile();
+  let doc = await db.collection('siteContent').findOne({ _id: 'main' });
+  if (!doc) {
+    doc = { _id: 'main', testimonials: [], gallery: [], components: [] };
+    await db.collection('siteContent').insertOne(doc);
+  }
+  return doc;
+}
+
+async function writeSiteContent(content) {
+  const db = await getDb();
+  if (!db) return writeSiteContentFile(content);
+  const { _id, ...fields } = content;
+  await db.collection('siteContent').updateOne(
+    { _id: 'main' },
+    { $set: fields },
+    { upsert: true }
+  );
 }
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
@@ -131,168 +209,188 @@ const imageUpload = multer({
 });
 
 /* AUTH ROUTES */
-app.post('/api/auth/register', (req, res) => {
-  const { name, email, password } = req.body || {};
-  if (!name || !email || !password) {
-    return res.status(400).json({ error: 'Name, email, and password are required.' });
-  }
-
-  const users = readUsers();
-  const normEmail = email.trim().toLowerCase();
-  if (users.some((u) => u.email === normEmail)) {
-    return res.status(409).json({ error: 'Account already exists. Please sign in.' });
-  }
-
-  const token = crypto.randomBytes(32).toString('hex');
-  const displayName = formatDisplayName(name, normEmail);
-  const newUser = {
-    id: crypto.randomUUID(),
-    name: displayName,
-    email: normEmail,
-    passwordHash: hashPassword(password),
-    token,
-    completedQuests: [],
-    pendingQuests: [],
-    questVideos: {},
-    usedVideoHashes: []
-  };
-
-  users.push(newUser);
-  writeUsers(users);
-
-  res.json({
-    ok: true,
-    token,
-    user: {
-      name: newUser.name,
-      email: newUser.email,
-      completedQuests: newUser.completedQuests
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { name, email, password } = req.body || {};
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Name, email, and password are required.' });
     }
-  });
-});
 
-app.post('/api/auth/login', (req, res) => {
-  const { email, password, name } = req.body || {};
-  if (!email || !password) {
-    return res.status(400).json({ error: 'Email and password are required.' });
-  }
-
-  const users = readUsers();
-  const normEmail = email.trim().toLowerCase();
-  const user = users.find((u) => u.email === normEmail);
-
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return res.status(401).json({ error: 'Invalid email or password.' });
-  }
-
-  if (!user.token) {
-    user.token = crypto.randomBytes(32).toString('hex');
-  }
-  if (!user.name || !user.name.trim() || user.name.trim().includes('@')) {
-    user.name = formatDisplayName(name || user.name, user.email);
-  }
-
-  writeUsers(users);
-
-  res.json({
-    ok: true,
-    token: user.token,
-    user: {
-      name: user.name,
-      email: user.email,
-      completedQuests: user.completedQuests || []
+    const normEmail = email.trim().toLowerCase();
+    const existing = await findUserByEmail(normEmail);
+    if (existing) {
+      return res.status(409).json({ error: 'Account already exists. Please sign in.' });
     }
-  });
+
+    const token = crypto.randomBytes(32).toString('hex');
+    const displayName = formatDisplayName(name, normEmail);
+    const newUser = {
+      id: crypto.randomUUID(),
+      name: displayName,
+      email: normEmail,
+      passwordHash: hashPassword(password),
+      token,
+      completedQuests: [],
+      pendingQuests: [],
+      questVideos: {},
+      usedVideoHashes: []
+    };
+
+    await insertUser(newUser);
+
+    res.json({
+      ok: true,
+      token,
+      user: {
+        name: newUser.name,
+        email: newUser.email,
+        completedQuests: newUser.completedQuests
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Registration failed.' });
+  }
 });
 
-app.get('/api/auth/me', (req, res) => {
-  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
-  if (!token) return res.status(401).json({ error: 'Not signed in.' });
-  const users = readUsers();
-  const user = users.find((u) => u.token === token);
-  if (!user) return res.status(401).json({ error: 'Session not found.' });
-  res.json({
-    ok: true,
-    quests: QUEST_LIST,
-    user: { name: user.name, email: user.email, completedQuests: user.completedQuests }
-  });
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { email, password, name } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required.' });
+    }
+
+    const normEmail = email.trim().toLowerCase();
+    const user = await findUserByEmail(normEmail);
+
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    const token = user.token || crypto.randomBytes(32).toString('hex');
+    let displayName = user.name;
+    if (!displayName || !displayName.trim() || displayName.trim().includes('@')) {
+      displayName = formatDisplayName(name || displayName, user.email);
+    }
+
+    await updateUserFields(user.id, { token, name: displayName });
+
+    res.json({
+      ok: true,
+      token,
+      user: {
+        name: displayName,
+        email: user.email,
+        completedQuests: user.completedQuests || []
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Login failed.' });
+  }
 });
 
-app.post('/api/quests/submit', upload.single('video'), (req, res) => {
-  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
-  const questId = Number(req.body?.questId);
-  const users = readUsers();
-  const user = users.find((u) => u.token === token);
-
-  if (!user) {
-    if (req.file && fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
-    return res.status(401).json({ error: 'Sign in first so your quest submission is saved.' });
+app.get('/api/auth/me', async (req, res) => {
+  try {
+    const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    if (!token) return res.status(401).json({ error: 'Not signed in.' });
+    const user = await findUserByToken(token);
+    if (!user) return res.status(401).json({ error: 'Session not found.' });
+    res.json({
+      ok: true,
+      quests: QUEST_LIST,
+      user: { name: user.name, email: user.email, completedQuests: user.completedQuests || [] }
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to load session.' });
   }
-  if (!req.file) return res.status(400).json({ error: 'Please attach a project video recording.' });
-  if (req.file.size < 300 * 1024) {
-    fs.unlinkSync(req.file.path);
-    return res.status(400).json({ error: 'Recording is too short/small. Upload a real robot test video.' });
+});
+
+app.post('/api/quests/submit', upload.single('video'), async (req, res) => {
+  try {
+    const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    const questId = Number(req.body?.questId);
+    const user = await findUserByToken(token);
+
+    if (!user) {
+      if (req.file && fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
+      return res.status(401).json({ error: 'Sign in first so your quest submission is saved.' });
+    }
+    if (!req.file) return res.status(400).json({ error: 'Please attach a project video recording.' });
+    if (req.file.size < 300 * 1024) {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: 'Recording is too short/small. Upload a real robot test video.' });
+    }
+
+    const buf = fs.readFileSync(req.file.path);
+    const hash = crypto.createHash('sha256').update(buf).digest('hex');
+
+    const usedVideoHashes = Array.isArray(user.usedVideoHashes) ? user.usedVideoHashes : [];
+    const pendingQuests = Array.isArray(user.pendingQuests) ? user.pendingQuests : [];
+    const completedQuests = Array.isArray(user.completedQuests) ? user.completedQuests : [];
+    const questVideos = user.questVideos || {};
+
+    if (usedVideoHashes.includes(hash)) {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: 'This video was already submitted. Record a new quest video.' });
+    }
+    if (completedQuests.includes(questId)) {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: `Quest ${questId} is already verified and completed.` });
+    }
+
+    if (!pendingQuests.includes(questId)) pendingQuests.push(questId);
+    questVideos[questId] = `/uploads/quests/${path.basename(req.file.path)}`;
+    usedVideoHashes.push(hash);
+
+    await updateUserFields(user.id, { pendingQuests, questVideos, usedVideoHashes });
+
+    res.json({
+      ok: true,
+      message: `Quest ${questId} recording uploaded for verification. Discount unlocks once verified in Admin.`,
+      completedQuests,
+      pendingQuests
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Quest upload failed.' });
   }
-
-  const buf = fs.readFileSync(req.file.path);
-  const hash = crypto.createHash('sha256').update(buf).digest('hex');
-
-  user.usedVideoHashes = Array.isArray(user.usedVideoHashes) ? user.usedVideoHashes : [];
-  user.pendingQuests = Array.isArray(user.pendingQuests) ? user.pendingQuests : [];
-  user.completedQuests = Array.isArray(user.completedQuests) ? user.completedQuests : [];
-  user.questVideos = user.questVideos || {};
-
-  if (user.usedVideoHashes.includes(hash)) {
-    fs.unlinkSync(req.file.path);
-    return res.status(400).json({ error: 'This video was already submitted. Record a new quest video.' });
-  }
-  if (user.completedQuests.includes(questId)) {
-    fs.unlinkSync(req.file.path);
-    return res.status(400).json({ error: `Quest ${questId} is already verified and completed.` });
-  }
-
-  if (!user.pendingQuests.includes(questId)) user.pendingQuests.push(questId);
-  user.questVideos[questId] = `/uploads/quests/${path.basename(req.file.path)}`;
-  user.usedVideoHashes.push(hash);
-  writeUsers(users);
-
-  res.json({
-    ok: true,
-    message: `Quest ${questId} recording uploaded for verification. Discount unlocks once verified in Admin.`,
-    completedQuests: user.completedQuests,
-    pendingQuests: user.pendingQuests
-  });
 });
 
 /* TESTIMONIALS & SITE CONTENT */
-app.get('/api/site-content', (req, res) => {
-  const content = readSiteContent();
-  res.json({
-    ok: true,
-    testimonials: (content.testimonials || []).filter((t) => t.approved),
-    gallery: content.gallery || [],
-    components: content.components || []
-  });
+app.get('/api/site-content', async (req, res) => {
+  try {
+    const content = await readSiteContent();
+    res.json({
+      ok: true,
+      testimonials: (content.testimonials || []).filter((t) => t.approved),
+      gallery: content.gallery || [],
+      components: content.components || []
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to load site content.' });
+  }
 });
 
-app.post('/api/testimonials', imageUpload.single('photo'), (req, res) => {
-  const { author, role, text } = req.body || {};
-  if (!author || !text) {
-    return res.status(400).json({ error: 'Name and testimonial text are required.' });
+app.post('/api/testimonials', imageUpload.single('photo'), async (req, res) => {
+  try {
+    const { author, role, text } = req.body || {};
+    if (!author || !text) {
+      return res.status(400).json({ error: 'Name and testimonial text are required.' });
+    }
+    const content = await readSiteContent();
+    content.testimonials = content.testimonials || [];
+    content.testimonials.push({
+      id: crypto.randomUUID(),
+      author: author.trim(),
+      role: (role || 'Parent').trim(),
+      text: text.trim(),
+      photoUrl: req.file ? `/uploads/public/${req.file.filename}` : '',
+      approved: false,
+      createdAt: new Date().toISOString()
+    });
+    await writeSiteContent(content);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to submit testimonial.' });
   }
-  const content = readSiteContent();
-  content.testimonials = content.testimonials || [];
-  content.testimonials.push({
-    id: crypto.randomUUID(),
-    author: author.trim(),
-    role: (role || 'Parent').trim(),
-    text: text.trim(),
-    photoUrl: req.file ? `/uploads/public/${req.file.filename}` : '',
-    approved: false,
-    createdAt: new Date().toISOString()
-  });
-  writeSiteContent(content);
-  res.json({ ok: true });
 });
 
 /* ADMIN CONSOLE ROUTES */
@@ -317,80 +415,99 @@ app.post('/api/admin/login', (req, res) => {
   res.json({ ok: true, adminToken });
 });
 
-app.get('/api/admin/overview', requireAdmin, (req, res) => {
-  const users = readUsers();
-  const pendingQuests = [];
-  users.forEach((u) => {
-    (u.pendingQuests || []).forEach((qId) => {
-      pendingQuests.push({
-        userId: u.id,
-        userName: u.name,
-        userEmail: u.email,
-        questId: qId,
-        videoUrl: u.questVideos?.[qId] || ''
+app.get('/api/admin/overview', requireAdmin, async (req, res) => {
+  try {
+    const users = await readUsers();
+    const pendingQuests = [];
+    users.forEach((u) => {
+      (u.pendingQuests || []).forEach((qId) => {
+        pendingQuests.push({
+          userId: u.id,
+          userName: u.name,
+          userEmail: u.email,
+          questId: qId,
+          videoUrl: u.questVideos?.[qId] || ''
+        });
       });
     });
-  });
-  const content = readSiteContent();
-  const pendingTestimonials = (content.testimonials || []).filter((t) => !t.approved);
-  res.json({ ok: true, pendingQuests, pendingTestimonials });
-});
-
-app.post('/api/admin/quests/verify', requireAdmin, (req, res) => {
-  const { userId, questId } = req.body || {};
-  const users = readUsers();
-  const user = users.find((u) => u.id === userId);
-  if (!user) return res.status(404).json({ error: 'User not found.' });
-  const qNum = Number(questId);
-  user.pendingQuests = (user.pendingQuests || []).filter((id) => id !== qNum);
-  user.completedQuests = user.completedQuests || [];
-  if (!user.completedQuests.includes(qNum)) user.completedQuests.push(qNum);
-  writeUsers(users);
-  res.json({ ok: true });
-});
-
-app.post('/api/admin/testimonials/verify', requireAdmin, (req, res) => {
-  const { id, approve } = req.body || {};
-  const content = readSiteContent();
-  if (approve) {
-    const item = (content.testimonials || []).find((t) => t.id === id);
-    if (item) item.approved = true;
-  } else {
-    content.testimonials = (content.testimonials || []).filter((t) => t.id !== id);
+    const content = await readSiteContent();
+    const pendingTestimonials = (content.testimonials || []).filter((t) => !t.approved);
+    res.json({ ok: true, pendingQuests, pendingTestimonials });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to load admin data.' });
   }
-  writeSiteContent(content);
-  res.json({ ok: true });
 });
 
-app.post('/api/admin/gallery', requireAdmin, imageUpload.single('image'), (req, res) => {
-  const { title, tag, desc } = req.body || {};
-  if (!title || !req.file) return res.status(400).json({ error: 'Title and image required.' });
-  const content = readSiteContent();
-  content.gallery = content.gallery || [];
-  content.gallery.push({
-    id: crypto.randomUUID(),
-    title: title.trim(),
-    tag: (tag || 'Project').trim(),
-    desc: (desc || '').trim(),
-    imageUrl: `/uploads/public/${req.file.filename}`
-  });
-  writeSiteContent(content);
-  res.json({ ok: true });
+app.post('/api/admin/quests/verify', requireAdmin, async (req, res) => {
+  try {
+    const { userId, questId } = req.body || {};
+    const user = await findUserById(userId);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+    const qNum = Number(questId);
+    const pendingQuests = (user.pendingQuests || []).filter((id) => id !== qNum);
+    const completedQuests = Array.isArray(user.completedQuests) ? [...user.completedQuests] : [];
+    if (!completedQuests.includes(qNum)) completedQuests.push(qNum);
+    await updateUserFields(user.id, { pendingQuests, completedQuests });
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to verify quest.' });
+  }
 });
 
-app.post('/api/admin/components', requireAdmin, (req, res) => {
-  const { name, price, desc } = req.body || {};
-  if (!name || !price) return res.status(400).json({ error: 'Name and price required.' });
-  const content = readSiteContent();
-  content.components = content.components || [];
-  content.components.push({
-    id: `custom_${Date.now()}`,
-    name: name.trim(),
-    price: Number(price),
-    desc: (desc || '').trim()
-  });
-  writeSiteContent(content);
-  res.json({ ok: true });
+app.post('/api/admin/testimonials/verify', requireAdmin, async (req, res) => {
+  try {
+    const { id, approve } = req.body || {};
+    const content = await readSiteContent();
+    if (approve) {
+      const item = (content.testimonials || []).find((t) => t.id === id);
+      if (item) item.approved = true;
+    } else {
+      content.testimonials = (content.testimonials || []).filter((t) => t.id !== id);
+    }
+    await writeSiteContent(content);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to update testimonial.' });
+  }
+});
+
+app.post('/api/admin/gallery', requireAdmin, imageUpload.single('image'), async (req, res) => {
+  try {
+    const { title, tag, desc } = req.body || {};
+    if (!title || !req.file) return res.status(400).json({ error: 'Title and image required.' });
+    const content = await readSiteContent();
+    content.gallery = content.gallery || [];
+    content.gallery.push({
+      id: crypto.randomUUID(),
+      title: title.trim(),
+      tag: (tag || 'Project').trim(),
+      desc: (desc || '').trim(),
+      imageUrl: `/uploads/public/${req.file.filename}`
+    });
+    await writeSiteContent(content);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to add gallery item.' });
+  }
+});
+
+app.post('/api/admin/components', requireAdmin, async (req, res) => {
+  try {
+    const { name, price, desc } = req.body || {};
+    if (!name || !price) return res.status(400).json({ error: 'Name and price required.' });
+    const content = await readSiteContent();
+    content.components = content.components || [];
+    content.components.push({
+      id: `custom_${Date.now()}`,
+      name: name.trim(),
+      price: Number(price),
+      desc: (desc || '').trim()
+    });
+    await writeSiteContent(content);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to add component.' });
+  }
 });
 
 /* EMAIL & COMPONENT ORDERS */
