@@ -626,11 +626,11 @@ app.post('/api/chat', async (req, res) => {
           {
             role: 'system',
             content:
-              'You are a helpful AI assistant on Roboventors.in. Answer every question clearly, directly, and accurately—whether about electronics, sensors (like IR, ultrasonic, servos), coding, robotics, school projects, general knowledge, or Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Keep answers concise and easy to follow.'
+              'You are a helpful AI assistant on Roboventors.in. Answer any question clearly and accurately—including electronics, sensors, robotics, coding, school projects, general knowledge, and Roboventors (offline/online classes, free trial class, 5 quests, 3 robot games, Avishkar 3x gold wins, and robotics kits). Keep every reply short and easy to read in 2-4 sentences, with no long essays or code blocks unless asked.'
           },
           ...cleanedMessages
         ],
-        max_completion_tokens: 500,
+        max_completion_tokens: 300,
         temperature: 0.4
       }),
       signal: AbortSignal.timeout(15000)
