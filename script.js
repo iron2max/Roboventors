@@ -80,9 +80,9 @@ const LAB_LIFE_SLIDES = [
 let storeComponents = [
   { id: 'nano', name: 'Arduino Nano', price: 320, desc: 'Compact controller board.', imgUrl: 'arduino nano.jpeg' },
   { id: 'uno', name: 'Arduino Uno R3', price: 480, desc: 'Classic prototyping board.', imgUrl: 'arduino uno.jpeg' },
-  { id: 'esp32', name: 'ESP32 Dev Board', price: 450, desc: 'Wi-Fi & Bluetooth board.', imgUrl: 'ESP32.jpeg' },
+  { id: 'esp32', name: 'ESP32 Dev Board', price: 450, desc: 'Wi-Fi & Bluetooth board.', imgUrl: 'ESP 32.jpeg' },
   { id: 'ultrasonic', name: 'HC-SR04 Ultrasonic Sensor', price: 95, desc: 'Distance & obstacle sensor.', imgUrl: 'Ultrasonic.jpeg' },
-  { id: 'servo', name: 'SG90 Micro Servo', price: 110, desc: 'Compact joint actuator.', imgUrl: 'servo motor.jpeg' },
+  { id: 'servo', name: 'SG90 Micro Servo', price: 110, desc: 'Compact joint actuator.', imgUrl: 'Servo motor.jpeg' },
   { id: 'l298n', name: 'L298N Motor Driver', price: 160, desc: 'Dual DC motor driver.', imgUrl: 'lab-shelves.jpeg' },
   { id: 'ir', name: 'IR Sensor Module', price: 65, desc: 'Line & edge sensor.', imgUrl: 'lab-shelves.jpeg' },
   { id: 'breadboard', name: 'Breadboard & Jumpers', price: 180, desc: 'Solderless wiring kit.', imgUrl: 'lab-banner.jpeg' }
