@@ -1138,14 +1138,157 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* Social Hub YouTube Playlist Switcher */
-function selectSocialVideo(tileBtn, embedUrl, index) {
-  const iframe = document.getElementById('featuredYtIframe');
-  const counter = document.getElementById('ytPlaylistCount');
-  if (iframe) iframe.src = embedUrl;
-  if (counter) counter.textContent = `${index} / 4`;
-  document.querySelectorAll('.yt-video-tile').forEach((el) => el.classList.remove('active'));
-  if (tileBtn) tileBtn.classList.add('active');
+/* Swipeable Video Stack */
+const SOCIAL_DECK_VIDEOS = [
+  {
+    id: 'pvNGwYkPP3s',
+    title: 'Roboventors Featured Build',
+    tag: 'YouTube Build',
+    embedUrl: 'https://www.youtube.com/embed/pvNGwYkPP3s?si=CPSKrYQculPLU-zj&autoplay=1'
+  },
+  {
+    id: 'IK_ope2Crjs',
+    title: 'RC Plane Demo Class',
+    tag: 'Aeromodelling',
+    embedUrl: 'https://www.youtube.com/embed/IK_ope2Crjs?si=ZXKPJuNy_Jp3apXq&autoplay=1'
+  },
+  {
+    id: 'Z0hUkyYq3fQ',
+    title: 'RV Workshop Highlights',
+    tag: 'Creation Lab',
+    embedUrl: 'https://www.youtube.com/embed/Z0hUkyYq3fQ?si=VkWtS88s6Ka6KPxa&autoplay=1'
+  },
+  {
+    id: 'pTkRgdft1qU',
+    title: 'Roboventors Classes',
+    tag: 'Inside Lab',
+    embedUrl: 'https://www.youtube.com/embed/pTkRgdft1qU?si=7AnmyGu25AnN5c9J&autoplay=1'
+  }
+];
+
+let socialDeckOrder = SOCIAL_DECK_VIDEOS.map((_, idx) => idx);
+let activeSocialIndex = 0;
+
+function playSocialCard(btn, embedUrl) {
+  const card = btn?.closest('.social-stack-card');
+  if (!card) return;
+  card.innerHTML = `<iframe src="${embedUrl}" title="Roboventors Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+}
+
+function renderSocialSwipeDeck() {
+  const deck = document.getElementById('socialSwipeDeck');
+  const counter = document.getElementById('socialStackCounter');
+  if (!deck) return;
+
+  const visibleCount = Math.min(3, socialDeckOrder.length);
+  deck.innerHTML = '';
+
+  for (let depth = visibleCount - 1; depth >= 0; depth--) {
+    const vid = SOCIAL_DECK_VIDEOS[socialDeckOrder[depth]];
+    const isTop = depth === 0;
+    const card = document.createElement('div');
+    card.className = `social-stack-card ${isTop ? 'is-top' : ''}`;
+    card.style.zIndex = String(30 - depth);
+    card.style.transform = `translate(${depth * 12}px, ${depth * 10}px) scale(${1 - depth * 0.035})`;
+    card.style.opacity = depth === 0 ? '1' : String(Math.max(0.65, 1 - depth * 0.16));
+
+    card.innerHTML = `
+      <div class="social-card-cover">
+        <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}" />
+        <div class="social-card-scrim">
+          <div class="social-card-top-row">
+            <span class="pill pill-gold">${vid.tag}</span>
+            <span class="pill pill-navy">Card ${depth + 1} of ${SOCIAL_DECK_VIDEOS.length}</span>
+          </div>
+          <div class="social-card-bottom-row">
+            <div>
+              <h4>${vid.title}</h4>
+              <span>${isTop ? 'Swipe card to reveal next video →' : 'Queued behind'}</span>
+            </div>
+            ${isTop ? `<button type="button" class="btn btn-primary btn-sm" onclick="playSocialCard(this, '${vid.embedUrl}')">▶ Watch Video</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (isTop) {
+      attachDeckSwipeHandlers(card);
+    }
+    deck.appendChild(card);
+  }
+
+  if (counter) {
+    counter.textContent = `${activeSocialIndex + 1} / ${SOCIAL_DECK_VIDEOS.length}`;
+  }
+}
+
+function swipeSocialDeck(direction = 1) {
+  if (socialDeckOrder.length <= 1) return;
+  if (direction >= 0) {
+    const topItem = socialDeckOrder.shift();
+    socialDeckOrder.push(topItem);
+    activeSocialIndex = (activeSocialIndex + 1) % SOCIAL_DECK_VIDEOS.length;
+  } else {
+    const lastItem = socialDeckOrder.pop();
+    socialDeckOrder.unshift(lastItem);
+    activeSocialIndex = (activeSocialIndex - 1 + SOCIAL_DECK_VIDEOS.length) % SOCIAL_DECK_VIDEOS.length;
+  }
+  renderSocialSwipeDeck();
+}
+
+function attachDeckSwipeHandlers(topCard) {
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let dragging = false;
+
+  const onStart = (e) => {
+    if (e.target.closest('button')) return;
+    const pt = e.touches ? e.touches[0] : e;
+    startX = pt.clientX;
+    startY = pt.clientY;
+    currentX = 0;
+    dragging = true;
+    topCard.classList.add('dragging');
+  };
+
+  const onMove = (e) => {
+    if (!dragging) return;
+    const pt = e.touches ? e.touches[0] : e;
+    const dx = pt.clientX - startX;
+    const dy = pt.clientY - startY;
+    if (Math.abs(dx) > Math.abs(dy) && e.cancelable) {
+      e.preventDefault();
+    }
+    currentX = dx;
+    const rotate = dx * 0.04;
+    topCard.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${rotate}deg)`;
+  };
+
+  const onEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    topCard.classList.remove('dragging');
+    if (Math.abs(currentX) > 85) {
+      const flyDir = currentX >= 0 ? 1 : -1;
+      topCard.style.transform = `translate(${flyDir * 520}px, 0px) rotate(${flyDir * 14}deg)`;
+      topCard.style.opacity = '0';
+      setTimeout(() => swipeSocialDeck(flyDir), 180);
+    } else {
+      topCard.style.transform = 'translate(0px, 0px) scale(1)';
+    }
+  };
+
+  topCard.addEventListener('mousedown', onStart);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onEnd);
+  topCard.addEventListener('touchstart', onStart, { passive: true });
+  window.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onEnd);
+}
+
+function initSocialSwipeDeck() {
+  renderSocialSwipeDeck();
 }
 
 /* Init */
