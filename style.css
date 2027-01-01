@@ -1802,9 +1802,10 @@ body {
 /* 3D STACKED CARD CAROUSEL WITH DEPTH TRANSITION (COVER FLOW) */
 .social-showcase-wrap {
     position: relative;
-    max-width: 1180px;
+    width: 100%;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 14px 28px;
+    padding: 14px 76px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1813,8 +1814,8 @@ body {
 .social-showcase-stage {
     position: relative;
     width: 100%;
-    max-width: 900px;
-    height: 375px;
+    max-width: 1020px;
+    height: 385px;
     perspective: 1500px;
     transform-style: preserve-3d;
     user-select: none;
@@ -1990,7 +1991,9 @@ body {
 }
 
 .social-arrow-btn {
-    position: relative;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     z-index: 30;
     width: 44px;
     height: 44px;
@@ -2011,18 +2014,22 @@ body {
 
 .social-arrow-btn:hover {
     background: var(--navy-tint);
-    transform: scale(1.06);
+    transform: translateY(-50%) scale(1.06);
 }
 
 .social-arrow-left {
-    margin-right: -22px;
+    left: 16px;
 }
 
 .social-arrow-right {
-    margin-left: -22px;
+    right: 16px;
 }
 
 @media (max-width: 768px) {
+    .social-showcase-wrap {
+        padding: 10px 52px;
+    }
+
     .social-showcase-stage {
         height: auto;
         min-height: 430px;
@@ -2041,5 +2048,19 @@ body {
 
     .social-info-pane {
         padding: 18px;
+    }
+
+    .social-arrow-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.3rem;
+    }
+
+    .social-arrow-left {
+        left: 8px;
+    }
+
+    .social-arrow-right {
+        right: 8px;
     }
 }
