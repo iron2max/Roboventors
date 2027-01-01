@@ -1138,41 +1138,44 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* Swipeable Video Stack */
+/* Swipeable Video Showcase with Peeking Neighbor Cards */
 const SOCIAL_DECK_VIDEOS = [
   {
     id: 'pvNGwYkPP3s',
     title: 'Roboventors Featured Build',
-    tag: 'YouTube Build',
+    tag: 'Featured Build',
+    desc: 'See how Roboventors students wire sensors, test prototypes, and turn screen time into real hands-on build time.',
     embedUrl: 'https://www.youtube.com/embed/pvNGwYkPP3s?si=CPSKrYQculPLU-zj&autoplay=1'
   },
   {
     id: 'IK_ope2Crjs',
     title: 'RC Plane Demo Class',
     tag: 'Aeromodelling',
+    desc: 'Students assemble lightweight airframes, check balance and control surfaces, and test RC flight sessions.',
     embedUrl: 'https://www.youtube.com/embed/IK_ope2Crjs?si=ZXKPJuNy_Jp3apXq&autoplay=1'
   },
   {
     id: 'Z0hUkyYq3fQ',
     title: 'RV Workshop Highlights',
     tag: 'Creation Lab',
+    desc: 'Highlights from workshop sessions using 3D printing, laser cutting, electronics, and team troubleshooting.',
     embedUrl: 'https://www.youtube.com/embed/Z0hUkyYq3fQ?si=VkWtS88s6Ka6KPxa&autoplay=1'
   },
   {
     id: 'pTkRgdft1qU',
     title: 'Roboventors Classes',
     tag: 'Inside Lab',
+    desc: 'A look inside offline and online batches where students build, debug, and test real robotics projects.',
     embedUrl: 'https://www.youtube.com/embed/pTkRgdft1qU?si=7AnmyGu25AnN5c9J&autoplay=1'
   }
 ];
 
-let socialDeckOrder = SOCIAL_DECK_VIDEOS.map((_, idx) => idx);
 let activeSocialIndex = 0;
 
 function playSocialCard(btn, embedUrl) {
-  const card = btn?.closest('.social-stack-card');
-  if (!card) return;
-  card.innerHTML = `<iframe src="${embedUrl}" title="Roboventors Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  const pane = btn?.closest('.social-media-pane');
+  if (!pane) return;
+  pane.innerHTML = `<iframe src="${embedUrl}" title="Roboventors Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
 
 function renderSocialSwipeDeck() {
@@ -1180,59 +1183,49 @@ function renderSocialSwipeDeck() {
   const counter = document.getElementById('socialStackCounter');
   if (!deck) return;
 
-  const visibleCount = Math.min(3, socialDeckOrder.length);
-  deck.innerHTML = '';
+  const total = SOCIAL_DECK_VIDEOS.length;
+  const prevIdx = (activeSocialIndex - 1 + total) % total;
+  const nextIdx = (activeSocialIndex + 1) % total;
+  const cur = SOCIAL_DECK_VIDEOS[activeSocialIndex];
+  const prev = SOCIAL_DECK_VIDEOS[prevIdx];
+  const next = SOCIAL_DECK_VIDEOS[nextIdx];
 
-  for (let depth = visibleCount - 1; depth >= 0; depth--) {
-    const vid = SOCIAL_DECK_VIDEOS[socialDeckOrder[depth]];
-    const isTop = depth === 0;
-    const card = document.createElement('div');
-    card.className = `social-stack-card ${isTop ? 'is-top' : ''}`;
-    card.style.zIndex = String(30 - depth);
-    card.style.transform = `translate(${depth * 12}px, ${depth * 10}px) scale(${1 - depth * 0.035})`;
-    card.style.opacity = depth === 0 ? '1' : String(Math.max(0.65, 1 - depth * 0.16));
+  deck.innerHTML = `
+    <div class="social-peek-card peek-prev" onclick="swipeSocialDeck(-1)" title="Previous: ${prev.title}">
+      <img src="https://img.youtube.com/vi/${prev.id}/hqdefault.jpg" alt="${prev.title}" />
+    </div>
 
-    card.innerHTML = `
-      <div class="social-card-cover">
-        <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}" />
-        <div class="social-card-scrim">
-          <div class="social-card-top-row">
-            <span class="pill pill-gold">${vid.tag}</span>
-            <span class="pill pill-navy">Card ${depth + 1} of ${SOCIAL_DECK_VIDEOS.length}</span>
-          </div>
-          <div class="social-card-bottom-row">
-            <div>
-              <h4>${vid.title}</h4>
-              <span>${isTop ? 'Swipe card to reveal next video →' : 'Queued behind'}</span>
-            </div>
-            ${isTop ? `<button type="button" class="btn btn-primary btn-sm" onclick="playSocialCard(this, '${vid.embedUrl}')">▶ Watch Video</button>` : ''}
-          </div>
-        </div>
+    <div class="social-active-card" id="socialActiveCard">
+      <div class="social-media-pane">
+        <img src="https://img.youtube.com/vi/${cur.id}/hqdefault.jpg" alt="${cur.title}" />
+        <button type="button" class="social-play-btn" onclick="playSocialCard(this, '${cur.embedUrl}')" aria-label="Play video">▶</button>
       </div>
-    `;
+      <div class="social-info-pane">
+        <span class="pill pill-orange">${cur.tag}</span>
+        <h4>${cur.title}</h4>
+        <p>${cur.desc}</p>
+      </div>
+    </div>
 
-    if (isTop) {
-      attachDeckSwipeHandlers(card);
-    }
-    deck.appendChild(card);
-  }
+    <div class="social-peek-card peek-next" onclick="swipeSocialDeck(1)" title="Next: ${next.title}">
+      <img src="https://img.youtube.com/vi/${next.id}/hqdefault.jpg" alt="${next.title}" />
+    </div>
+  `;
 
   if (counter) {
-    counter.textContent = `${activeSocialIndex + 1} / ${SOCIAL_DECK_VIDEOS.length}`;
+    counter.textContent = `${activeSocialIndex + 1} / ${total}`;
   }
+
+  const activeCard = document.getElementById('socialActiveCard');
+  if (activeCard) attachDeckSwipeHandlers(activeCard);
 }
 
 function swipeSocialDeck(direction = 1) {
-  if (socialDeckOrder.length <= 1) return;
-  if (direction >= 0) {
-    const topItem = socialDeckOrder.shift();
-    socialDeckOrder.push(topItem);
-    activeSocialIndex = (activeSocialIndex + 1) % SOCIAL_DECK_VIDEOS.length;
-  } else {
-    const lastItem = socialDeckOrder.pop();
-    socialDeckOrder.unshift(lastItem);
-    activeSocialIndex = (activeSocialIndex - 1 + SOCIAL_DECK_VIDEOS.length) % SOCIAL_DECK_VIDEOS.length;
-  }
+  const total = SOCIAL_DECK_VIDEOS.length;
+  if (total <= 1) return;
+  activeSocialIndex = direction >= 0
+    ? (activeSocialIndex + 1) % total
+    : (activeSocialIndex - 1 + total) % total;
   renderSocialSwipeDeck();
 }
 
@@ -1243,7 +1236,7 @@ function attachDeckSwipeHandlers(topCard) {
   let dragging = false;
 
   const onStart = (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button') || e.target.closest('iframe')) return;
     const pt = e.touches ? e.touches[0] : e;
     startX = pt.clientX;
     startY = pt.clientY;
@@ -1261,21 +1254,20 @@ function attachDeckSwipeHandlers(topCard) {
       e.preventDefault();
     }
     currentX = dx;
-    const rotate = dx * 0.04;
-    topCard.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${rotate}deg)`;
+    topCard.style.transform = `translate(${dx}px, ${dy * 0.08}px) rotate(${dx * 0.02}deg)`;
   };
 
   const onEnd = () => {
     if (!dragging) return;
     dragging = false;
     topCard.classList.remove('dragging');
-    if (Math.abs(currentX) > 85) {
-      const flyDir = currentX >= 0 ? 1 : -1;
-      topCard.style.transform = `translate(${flyDir * 520}px, 0px) rotate(${flyDir * 14}deg)`;
+    if (Math.abs(currentX) > 75) {
+      const flyDir = currentX >= 0 ? -1 : 1;
+      topCard.style.transform = `translate(${currentX > 0 ? 460 : -460}px, 0px)`;
       topCard.style.opacity = '0';
-      setTimeout(() => swipeSocialDeck(flyDir), 180);
+      setTimeout(() => swipeSocialDeck(flyDir), 160);
     } else {
-      topCard.style.transform = 'translate(0px, 0px) scale(1)';
+      topCard.style.transform = 'translate(0px, 0px) rotate(0deg)';
     }
   };
 
