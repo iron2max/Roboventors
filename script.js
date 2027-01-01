@@ -1138,7 +1138,7 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* Swipeable Video Showcase with Peeking Neighbor Cards & Slide Transition */
+/* Swipeable Video Showcase with Peeking Neighbor Cards & Smooth Slide */
 const SOCIAL_DECK_VIDEOS = [
   {
     id: 'pvNGwYkPP3s',
@@ -1245,7 +1245,7 @@ function swipeSocialDeck(direction = 1) {
     activeSocialIndex = (activeSocialIndex + dir + total) % total;
     renderSocialSwipeDeck(dir);
     isSocialTransitioning = false;
-  }, 240);
+  }, 300);
 }
 
 function attachDeckSwipeHandlers(topCard) {
