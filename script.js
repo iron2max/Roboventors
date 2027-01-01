@@ -1284,8 +1284,6 @@ function initSocialSwipeDeck() {
 }
 
 /* Init */
-
-/* Init */
 updateLiveClock();
 setInterval(updateLiveClock, 1000);
 updateGameOverlayText();
@@ -1295,4 +1293,5 @@ renderComponentsStore();
 refreshTotalSavings();
 restoreUserSession();
 loadPublicSiteContent();
+initSocialSwipeDeck();
 gameStep();
