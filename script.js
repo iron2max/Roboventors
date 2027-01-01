@@ -1138,7 +1138,7 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* Swipeable Video Showcase with Peeking Neighbor Cards */
+/* Swipeable Video Showcase with Peeking Neighbor Cards & Slide Transition */
 const SOCIAL_DECK_VIDEOS = [
   {
     id: 'pvNGwYkPP3s',
@@ -1171,14 +1171,16 @@ const SOCIAL_DECK_VIDEOS = [
 ];
 
 let activeSocialIndex = 0;
+let isSocialTransitioning = false;
 
 function playSocialCard(btn, embedUrl) {
   const pane = btn?.closest('.social-media-pane');
   if (!pane) return;
+  pane.classList.add('is-playing');
   pane.innerHTML = `<iframe src="${embedUrl}" title="Roboventors Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
 
-function renderSocialSwipeDeck() {
+function renderSocialSwipeDeck(enterDirection = 0) {
   const deck = document.getElementById('socialSwipeDeck');
   const counter = document.getElementById('socialStackCounter');
   if (!deck) return;
@@ -1190,12 +1192,18 @@ function renderSocialSwipeDeck() {
   const prev = SOCIAL_DECK_VIDEOS[prevIdx];
   const next = SOCIAL_DECK_VIDEOS[nextIdx];
 
+  const enterClass = enterDirection > 0
+    ? 'slide-in-from-right'
+    : enterDirection < 0
+      ? 'slide-in-from-left'
+      : '';
+
   deck.innerHTML = `
     <div class="social-peek-card peek-prev" onclick="swipeSocialDeck(-1)" title="Previous: ${prev.title}">
       <img src="https://img.youtube.com/vi/${prev.id}/hqdefault.jpg" alt="${prev.title}" />
     </div>
 
-    <div class="social-active-card" id="socialActiveCard">
+    <div class="social-active-card ${enterClass}" id="socialActiveCard">
       <div class="social-media-pane">
         <img src="https://img.youtube.com/vi/${cur.id}/hqdefault.jpg" alt="${cur.title}" />
         <button type="button" class="social-play-btn" onclick="playSocialCard(this, '${cur.embedUrl}')" aria-label="Play video">▶</button>
@@ -1222,11 +1230,22 @@ function renderSocialSwipeDeck() {
 
 function swipeSocialDeck(direction = 1) {
   const total = SOCIAL_DECK_VIDEOS.length;
-  if (total <= 1) return;
-  activeSocialIndex = direction >= 0
-    ? (activeSocialIndex + 1) % total
-    : (activeSocialIndex - 1 + total) % total;
-  renderSocialSwipeDeck();
+  if (total <= 1 || isSocialTransitioning) return;
+  isSocialTransitioning = true;
+
+  const dir = direction >= 0 ? 1 : -1;
+  const activeCard = document.getElementById('socialActiveCard');
+
+  if (activeCard) {
+    activeCard.classList.remove('slide-in-from-right', 'slide-in-from-left');
+    activeCard.classList.add(dir > 0 ? 'slide-out-left' : 'slide-out-right');
+  }
+
+  setTimeout(() => {
+    activeSocialIndex = (activeSocialIndex + dir + total) % total;
+    renderSocialSwipeDeck(dir);
+    isSocialTransitioning = false;
+  }, 240);
 }
 
 function attachDeckSwipeHandlers(topCard) {
@@ -1236,7 +1255,7 @@ function attachDeckSwipeHandlers(topCard) {
   let dragging = false;
 
   const onStart = (e) => {
-    if (e.target.closest('button') || e.target.closest('iframe')) return;
+    if (isSocialTransitioning || e.target.closest('button') || e.target.closest('iframe')) return;
     const pt = e.touches ? e.touches[0] : e;
     startX = pt.clientX;
     startY = pt.clientY;
@@ -1254,20 +1273,17 @@ function attachDeckSwipeHandlers(topCard) {
       e.preventDefault();
     }
     currentX = dx;
-    topCard.style.transform = `translate(${dx}px, ${dy * 0.08}px) rotate(${dx * 0.02}deg)`;
+    topCard.style.transform = `translateX(${dx}px)`;
   };
 
   const onEnd = () => {
     if (!dragging) return;
     dragging = false;
     topCard.classList.remove('dragging');
+    topCard.style.transform = '';
     if (Math.abs(currentX) > 75) {
-      const flyDir = currentX >= 0 ? -1 : 1;
-      topCard.style.transform = `translate(${currentX > 0 ? 460 : -460}px, 0px)`;
-      topCard.style.opacity = '0';
-      setTimeout(() => swipeSocialDeck(flyDir), 160);
-    } else {
-      topCard.style.transform = 'translate(0px, 0px) rotate(0deg)';
+      const nextDir = currentX < 0 ? 1 : -1;
+      swipeSocialDeck(nextDir);
     }
   };
 
@@ -1280,9 +1296,8 @@ function attachDeckSwipeHandlers(topCard) {
 }
 
 function initSocialSwipeDeck() {
-  renderSocialSwipeDeck();
+  renderSocialSwipeDeck(0);
 }
-
 /* Init */
 updateLiveClock();
 setInterval(updateLiveClock, 1000);
