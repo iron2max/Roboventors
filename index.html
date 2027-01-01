@@ -643,14 +643,12 @@
                         <h3>Roboventors Social Hub</h3>
                         <p>Swipe or click the arrows to browse our builds, or follow us on YouTube &amp; Instagram.</p>
                     </div>
-                    <div class="social-showcase-wrap">
-                        <button type="button" class="social-arrow-btn social-arrow-left" onclick="swipeSocialDeck(-1)"
-                            aria-label="Previous video">‹</button>
-
-                        <div id="socialSwipeDeck" class="social-showcase-stage"></div>
-
-                        <button type="button" class="social-arrow-btn social-arrow-right" onclick="swipeSocialDeck(1)"
-                            aria-label="Next video">›</button>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <span id="socialStackCounter" class="pill pill-navy">1 / 4</span>
+                        <a href="https://www.youtube.com/@Roboventors" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary btn-sm">▶ YouTube</a>
+                        <a href="https://www.instagram.com/roboventors/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary btn-sm">📸 Instagram</a>
                     </div>
                 </div>
 
