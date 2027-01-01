@@ -1138,6 +1138,18 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
+/* Social Hub YouTube Playlist Switcher */
+function selectSocialVideo(tileBtn, embedUrl, index) {
+  const iframe = document.getElementById('featuredYtIframe');
+  const counter = document.getElementById('ytPlaylistCount');
+  if (iframe) iframe.src = embedUrl;
+  if (counter) counter.textContent = `${index} / 4`;
+  document.querySelectorAll('.yt-video-tile').forEach((el) => el.classList.remove('active'));
+  if (tileBtn) tileBtn.classList.add('active');
+}
+
+/* Init */
+
 /* Init */
 updateLiveClock();
 setInterval(updateLiveClock, 1000);

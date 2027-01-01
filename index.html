@@ -652,32 +652,90 @@
                 </div>
 
                 <div class="yt-layout">
-                    <div class="video-embed-box">
-                        <iframe id="featuredYtIframe"
-                            src="https://www.youtube.com/embed/pvNGwYkPP3s?si=CPSKrYQculPLU-zj"
-                            title="Roboventors Featured YouTube Video"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
+                    <!-- Main video with stacked playlist outlines behind it -->
+                    <div class="yt-stack-wrapper">
+                        <div class="yt-stack-layer yt-stack-back-2" aria-hidden="true"></div>
+                        <div class="yt-stack-layer yt-stack-back-1" aria-hidden="true"></div>
+                        <div class="video-embed-box yt-stack-front">
+                            <iframe id="featuredYtIframe"
+                                src="https://www.youtube.com/embed/pvNGwYkPP3s?si=CPSKrYQculPLU-zj"
+                                title="Roboventors Featured YouTube Video"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                        </div>
                     </div>
 
-                    <div class="card">
-                        <span class="pill pill-orange">Channels &amp; Videos</span>
+                    <!-- Playlist video tiles -->
+                    <div class="card yt-playlist-card">
+                        <div class="yt-playlist-header">
+                            <span class="pill pill-orange">Channels &amp; Videos</span>
+                            <span id="ytPlaylistCount" class="pill pill-navy">1 / 4</span>
+                        </div>
                         <h4 style="margin-top: 10px; font-size: 1.25rem; color: var(--navy);">Follow &amp; Watch
                             Roboventors</h4>
-                        <p style="margin-top: 6px; color: var(--text-muted);">Open our YouTube &amp; Instagram channels
-                            or browse build and test videos below:</p>
-                        <ul class="yt-links-list">
-                            <li><a href="https://www.instagram.com/roboventors/" target="_blank"
-                                    rel="noopener noreferrer">📸 Roboventors Instagram Channel (@roboventors) ↗</a></li>
-                            <li><a href="https://www.youtube.com/@Roboventors" target="_blank"
-                                    rel="noopener noreferrer">▶️ Roboventors YouTube Channel ↗</a></li>
-                            <li><a href="https://youtu.be/IK_ope2Crjs?si=ZXKPJuNy_Jp3apXq" target="_blank"
-                                    rel="noopener noreferrer">RC PLANE DEMO CLASS ↗</a></li>
-                            <li><a href="https://youtu.be/Z0hUkyYq3fQ?si=VkWtS88s6Ka6KPxa" target="_blank"
-                                    rel="noopener noreferrer">RV Workshop Highlights ↗</a></li>
-                            <li><a href="https://youtu.be/pTkRgdft1qU?si=7AnmyGu25AnN5c9J" target="_blank"
-                                    rel="noopener noreferrer">Roboventors Classes ↗</a></li>
-                        </ul>
+                        <p style="margin-top: 4px; color: var(--text-muted); font-size: 0.95rem;">Click a video tile to
+                            play it in the main window:</p>
+
+                        <div class="yt-playlist-tiles">
+                            <button type="button" class="yt-video-tile active"
+                                onclick="selectSocialVideo(this, 'https://www.youtube.com/embed/pvNGwYkPP3s?si=CPSKrYQculPLU-zj', 1)">
+                                <div class="yt-tile-thumb-stack">
+                                    <img src="https://img.youtube.com/vi/pvNGwYkPP3s/hqdefault.jpg"
+                                        alt="Featured Build" />
+                                </div>
+                                <div class="yt-tile-info">
+                                    <strong>Roboventors Featured Build</strong>
+                                    <span>Now Playing • YouTube</span>
+                                </div>
+                            </button>
+
+                            <button type="button" class="yt-video-tile"
+                                onclick="selectSocialVideo(this, 'https://www.youtube.com/embed/IK_ope2Crjs?si=ZXKPJuNy_Jp3apXq', 2)">
+                                <div class="yt-tile-thumb-stack">
+                                    <img src="https://img.youtube.com/vi/IK_ope2Crjs/hqdefault.jpg"
+                                        alt="RC Plane Demo Class" />
+                                </div>
+                                <div class="yt-tile-info">
+                                    <strong>RC Plane Demo Class</strong>
+                                    <span>YouTube • Watch Build</span>
+                                </div>
+                            </button>
+
+                            <button type="button" class="yt-video-tile"
+                                onclick="selectSocialVideo(this, 'https://www.youtube.com/embed/Z0hUkyYq3fQ?si=VkWtS88s6Ka6KPxa', 3)">
+                                <div class="yt-tile-thumb-stack">
+                                    <img src="https://img.youtube.com/vi/Z0hUkyYq3fQ/hqdefault.jpg"
+                                        alt="RV Workshop Highlights" />
+                                </div>
+                                <div class="yt-tile-info">
+                                    <strong>RV Workshop Highlights</strong>
+                                    <span>YouTube • Workshop</span>
+                                </div>
+                            </button>
+
+                            <button type="button" class="yt-video-tile"
+                                onclick="selectSocialVideo(this, 'https://www.youtube.com/embed/pTkRgdft1qU?si=7AnmyGu25AnN5c9J', 4)">
+                                <div class="yt-tile-thumb-stack">
+                                    <img src="https://img.youtube.com/vi/pTkRgdft1qU/hqdefault.jpg"
+                                        alt="Roboventors Classes" />
+                                </div>
+                                <div class="yt-tile-info">
+                                    <strong>Roboventors Classes</strong>
+                                    <span>YouTube • Inside Lab</span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="yt-channel-row">
+                            <a href="https://www.instagram.com/roboventors/" target="_blank" rel="noopener noreferrer"
+                                class="yt-channel-tile">
+                                📸 Instagram (@roboventors) ↗
+                            </a>
+                            <a href="https://www.youtube.com/@Roboventors" target="_blank" rel="noopener noreferrer"
+                                class="yt-channel-tile">
+                                ▶️ YouTube Channel ↗
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
