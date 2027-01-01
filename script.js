@@ -1138,7 +1138,7 @@ function addProjectPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* Swipeable Video Showcase with Seamless Cross-Slide */
+/* Swipeable Video Showcase with Front-to-Back Card Transition */
 const SOCIAL_DECK_VIDEOS = [
   {
     id: 'pvNGwYkPP3s',
@@ -1180,9 +1180,9 @@ function playSocialCard(btn, embedUrl) {
   pane.innerHTML = `<iframe src="${embedUrl}" title="Roboventors Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
 
-function buildActiveCardHtml(vid, idAttr = 'socialActiveCard') {
+function buildActiveCardHtml(vid, idAttr = 'socialActiveCard', extraClass = '') {
   return `
-    <div class="social-active-card" id="${idAttr}">
+    <div class="social-active-card ${extraClass}" id="${idAttr}">
       <div class="social-media-pane">
         <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}" />
         <button type="button" class="social-play-btn" onclick="playSocialCard(this, '${vid.embedUrl}')" aria-label="Play video">▶</button>
@@ -1196,7 +1196,7 @@ function buildActiveCardHtml(vid, idAttr = 'socialActiveCard') {
   `;
 }
 
-function renderSocialSwipeDeck() {
+function renderSocialSwipeDeck(enterDirection = 0) {
   const deck = document.getElementById('socialSwipeDeck');
   const counter = document.getElementById('socialStackCounter');
   if (!deck) return;
@@ -1208,12 +1208,18 @@ function renderSocialSwipeDeck() {
   const prev = SOCIAL_DECK_VIDEOS[prevIdx];
   const next = SOCIAL_DECK_VIDEOS[nextIdx];
 
+  const enterClass = enterDirection > 0
+    ? 'back-to-front-next'
+    : enterDirection < 0
+      ? 'back-to-front-prev'
+      : '';
+
   deck.innerHTML = `
     <div class="social-peek-card peek-prev" onclick="swipeSocialDeck(-1)" title="Previous: ${prev.title}">
       <img src="https://img.youtube.com/vi/${prev.id}/hqdefault.jpg" alt="${prev.title}" />
     </div>
-    <div class="social-track" id="socialCardTrack">
-      ${buildActiveCardHtml(cur, 'socialActiveCard')}
+    <div class="social-deck-frame" id="socialCardTrack">
+      ${buildActiveCardHtml(cur, 'socialActiveCard', enterClass)}
     </div>
     <div class="social-peek-card peek-next" onclick="swipeSocialDeck(1)" title="Next: ${next.title}">
       <img src="https://img.youtube.com/vi/${next.id}/hqdefault.jpg" alt="${next.title}" />
@@ -1230,37 +1236,21 @@ function renderSocialSwipeDeck() {
 
 function swipeSocialDeck(direction = 1) {
   const total = SOCIAL_DECK_VIDEOS.length;
-  const track = document.getElementById('socialCardTrack');
   const currentCard = document.getElementById('socialActiveCard');
-  if (total <= 1 || isSocialTransitioning || !track || !currentCard) return;
+  if (total <= 1 || isSocialTransitioning || !currentCard) return;
 
   isSocialTransitioning = true;
   const dir = direction >= 0 ? 1 : -1;
   const nextIndex = (activeSocialIndex + dir + total) % total;
-  const incomingVid = SOCIAL_DECK_VIDEOS[nextIndex];
 
-  track.insertAdjacentHTML('beforeend', buildActiveCardHtml(incomingVid, 'socialIncomingCard'));
-  const incomingCard = document.getElementById('socialIncomingCard');
-
-  if (incomingCard) {
-    incomingCard.style.transition = 'none';
-    incomingCard.style.transform = `translateX(${dir > 0 ? '104%' : '-104%'})`;
-    void incomingCard.offsetWidth;
-  }
-
-  requestAnimationFrame(() => {
-    currentCard.style.transform = `translateX(${dir > 0 ? '-104%' : '104%'})`;
-    if (incomingCard) {
-      incomingCard.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease';
-      incomingCard.style.transform = 'translateX(0)';
-    }
-  });
+  currentCard.classList.remove('back-to-front-next', 'back-to-front-prev');
+  currentCard.classList.add(dir > 0 ? 'front-to-back-next' : 'front-to-back-prev');
 
   setTimeout(() => {
     activeSocialIndex = nextIndex;
-    renderSocialSwipeDeck();
+    renderSocialSwipeDeck(dir);
     isSocialTransitioning = false;
-  }, 460);
+  }, 340);
 }
 
 function attachDeckSwipeHandlers(topCard) {
@@ -1288,7 +1278,7 @@ function attachDeckSwipeHandlers(topCard) {
       e.preventDefault();
     }
     currentX = dx;
-    topCard.style.transform = `translateX(${dx}px)`;
+    topCard.style.transform = `translateX(${dx}px) rotateY(${dx * 0.015}deg)`;
   };
 
   const onEnd = () => {
@@ -1311,7 +1301,7 @@ function attachDeckSwipeHandlers(topCard) {
 }
 
 function initSocialSwipeDeck() {
-  renderSocialSwipeDeck();
+  renderSocialSwipeDeck(0);
 }
 /* Init */
 updateLiveClock();
